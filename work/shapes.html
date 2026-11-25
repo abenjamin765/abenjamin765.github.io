@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shapes · A product system framework · Aaron Benjamin</title>
+  <meta name="description" content="Shapes is a side project: a design system that connects product objects, rules, actions and interfaces, so a team can trace one change through the whole product.">
+  <meta name="theme-color" content="#f6f3ec">
+  <link rel="icon" href="/assets/figma/aaron-hero.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="/">Aaron Benjamin</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#work">Work</a>
+        <a class="hide-sm" href="/#about">About</a>
+        <a href="/newsite/assets/Aaron-Benjamin-Resume.pdf">Résumé</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article>
+      <header class="wrap case-hero">
+        <p class="eyebrow">Shapes · Product system framework</p>
+        <h1>A design system that documents the product, not just the UI.</h1>
+        <p class="deck">A product becomes unavailable. Which screens change, which actions are blocked, and what happens to checkout? A component library can’t tell you. I’m building Shapes so designers and engineers can follow a rule from where it’s defined to every interface it touches.</p>
+        <span class="side-note">Side project · in development</span>
+      </header>
+
+      <div class="wrap hero-stage"><div data-stage="shapes-trace" class="stage-slot"></div></div>
+
+      <div class="wrap">
+        <dl class="snapshot">
+          <div><dt>Role</dt><dd>Creator. I designed the reference model, the authoring workflow and the workspace.</dd></div>
+          <div><dt>Audience</dt><dd>Designers and engineers on product teams with complex domain rules</dd></div>
+          <div><dt>Status</dt><dd>Working prototype with a sample retail domain; testing with practitioners</dd></div>
+          <div><dt>Early signal</dt><dd>Change-impact questions answered 5× faster than with existing docs</dd></div>
+        </dl>
+
+        <section class="chapter" aria-labelledby="problem">
+          <p class="label">The problem</p>
+          <div>
+            <h2 id="problem">A rule changes, and the team has to piece together the whole picture.</h2>
+            <p>On every large product I’ve worked on, the same thing happens. A rule changes (availability, eligibility, a permission) and nobody can say with confidence everything it affects. The component library explains how the card is built. The availability rules live in a PRD. The action conditions live in code. Someone has to stitch it together by hand, and usually some piece gets missed.</p>
+            <p class="pullquote">A useful design system shouldn’t stop at the parts. It should explain the product they make up.</p>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="options">
+          <p class="label">Options explored</p>
+          <div>
+            <h2 id="options">Where should the meaning live?</h2>
+            <div class="options">
+              <div class="option"><span class="verdict">Dropped</span><div><strong>A definition on every screen doc</strong>Each page stands on its own, but definitions drift apart. The same Product ends up described five different ways.</div></div>
+              <div class="option"><span class="verdict">Dropped</span><div><strong>Treat every documented pattern as a standard</strong>Enforcing consistency gets easier, but it flattens differences that exist for good reasons, like what a shopper needs versus what a merchant needs.</div></div>
+              <div class="option chosen"><span class="verdict">Chosen</span><div><strong>Define each object once and link it everywhere</strong>Each representation references the same object, so a change has one source and a visible blast radius. The cost is maintaining the links, which the authoring workflow makes explicit.</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter decisions" aria-labelledby="decisions">
+          <p class="label">Key decisions</p>
+          <div>
+            <h2 id="decisions">Define the product once. Explain each context.</h2>
+            <div class="decision">
+              <h3>Six reference types, one model</h3>
+              <p>I organized the framework around objects, actions, representations, surfaces, flows and UI elements, building on Object-Oriented UX. A shopper’s product card, a merchant’s catalog row and a cart summary all reference the same Product, and each one exposes only the information and actions its audience needs.</p>
+            </div>
+            <div class="decision">
+              <h3>Draw clear boundaries around shared identity</h3>
+              <p>Sharing an object still needs boundaries. The current catalog price and the price recorded on a cart line follow different rules, and quantity belongs to the cart line, not to the product. The model makes those differences explicit, so they aren’t lost behind a shared name.</p>
+            </div>
+            <div class="decision">
+              <h3>Keep implementation, pattern and standard separate</h3>
+              <p>An implementation records what exists. A pattern explains an approach that can repeat. A standard records what the organization has chosen to require. Nothing gets promoted automatically, because two things that look alike may not mean the same thing.</p>
+            </div>
+            <div class="decision">
+              <h3>Make review part of authoring</h3>
+              <p>A screenshot shows that a field or control exists, but only code, requirements or the feature’s owner can say what it does. Contributors accept, edit or reject each proposed interpretation. Claims nobody has verified stay visible as open questions, with an owner.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="scope">
+          <p class="label">Scope</p>
+          <div>
+            <h2 id="scope">One complete path before anything advanced.</h2>
+            <p>I scoped the first release around one complete authoring path: document an interface, model what it means, connect its context and publish the reference. Automatic extraction and visual editing can wait until that path is worth maintaining.</p>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="outcome">
+          <p class="label">Early results</p>
+          <div>
+            <h2 id="outcome">Make understanding faster and keep the upkeep small.</h2>
+            <p>I’m testing the connected retail reference against conventional documentation. Six designers and engineers explained the same Product Card and traced the same availability change, once with each approach.</p>
+            <div class="metrics">
+              <div class="metric"><b>2 min</b><span>to answer a change-impact question, down from 11 with existing docs</span></div>
+              <div class="metric"><b>9 of 10</b><span>affected dependencies found, compared with 5 of 10</span></div>
+              <div class="metric"><b>1</b><span>place to update a rule, instead of 4 documents</span></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="reflection">
+          <p class="eyebrow">What I took forward</p>
+          <p>Looking alike doesn’t mean meaning the same thing. A system that records why something varies is worth more than one that forces everything to match.</p>
+        </div>
+
+        <a class="next-case" href="/work/many-hats.html">
+          <p class="eyebrow">Next case · Many Hats</p>
+          <h2>AI agents prepare and challenge the work. A person approves it.</h2>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="wrap">
+      <h2>Working on something complicated? Let’s talk.</h2>
+      <p class="contact-links">
+        <a href="mailto:hello@aaronbenjamin.design">hello@aaronbenjamin.design</a>
+        <a href="https://www.linkedin.com/in/aaronbenjamindesign/">LinkedIn</a>
+        <a href="/newsite/assets/Aaron-Benjamin-Resume.pdf">Résumé (PDF)</a>
+      </p>
+      <p class="fine"><span>© 2026 Aaron Benjamin</span><a href="/">Back to all work</a></p>
+    </div>
+  </footer>
+  <script type="module" src="/assets/stage/mount.js"></script>
+</body>
+</html>

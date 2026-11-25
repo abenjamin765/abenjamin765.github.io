@@ -6,8 +6,11 @@
     <title>Aaron Benjamin — Product designer</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%2710%27 fill=%27%23faf9f5%27/%3E%3Ctext x=%2720%27 y=%2728%27 text-anchor=%27middle%27 font-family=%27Arial%27 font-size=%2727%27 fill=%27%23cf3a4e%27%3Ea%3C/text%3E%3C/svg%3E">
     <meta name="description" content="Questions, decisions, and real product work. Explore how Aaron Benjamin approaches complex software, from research and shared models to usable experiences and post-launch learning.">
-    <link rel="stylesheet" href="style.css?v=quote-stagger" />
-    <link rel="stylesheet" href="narrative.css?v=meow-invitation-20261026" />
+    <link rel="stylesheet" href="style.css?v=classroom-preview" />
+    <link rel="stylesheet" href="narrative.css?v=experience-title-2line" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <svg class="nav-glass-filter" aria-hidden="true" width="0" height="0">
@@ -544,9 +547,191 @@
       <article class="story-section" id="classroom" aria-labelledby="classroom-question">
         <div class="project-spotlight story-shell" data-project-spotlight>
 
+          <div class="classroom-comparison-toggle" role="group" aria-label="Classroom design comparison">
+            <button type="button" class="is-active" data-classroom-view="before" aria-pressed="true">Before</button>
+            <button type="button" data-classroom-view="after" aria-pressed="false">After</button>
+          </div>
+
           <figure class="project-frame asset-browser-frame" aria-label="Classroom browser preview">
             <div class="frame-chrome" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img class="asset-placeholder" src="img/placeholders/classroom.svg" alt="Placeholder for the upcoming Classroom project image." width="1600" height="900" loading="lazy" decoding="async">
+            <div class="classroom-stage">
+              <div class="classroom-app" aria-hidden="true">
+                <header class="classroom-header">
+                  <img class="classroom-wordmark" src="img/classroom/product-name.svg" alt="" width="281" height="24">
+                  <div class="classroom-header-tools">
+                    <span class="classroom-icon-btn">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="8.25" stroke="#707070" stroke-width="1.5"/>
+                        <path d="M10.1 9.2c.35-1.05 1.2-1.7 2.4-1.7 1.35 0 2.4.85 2.4 2.1 0 1.05-.55 1.55-1.5 2.1-.95.55-1.3 1-1.3 1.95" stroke="#707070" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="12.05" cy="16.7" r="1" fill="#707070"/>
+                      </svg>
+                    </span>
+                    <span class="classroom-icon-btn">
+                      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                        <g fill="#707070">
+                          <rect x="10.6" y="2" width="2.8" height="4.4" rx=".7"/>
+                          <rect x="10.6" y="17.6" width="2.8" height="4.4" rx=".7"/>
+                          <rect x="2" y="10.6" width="4.4" height="2.8" rx=".7"/>
+                          <rect x="17.6" y="10.6" width="4.4" height="2.8" rx=".7"/>
+                          <rect x="10.6" y="2" width="2.8" height="4.4" rx=".7" transform="rotate(45 12 12)"/>
+                          <rect x="10.6" y="2" width="2.8" height="4.4" rx=".7" transform="rotate(-45 12 12)"/>
+                        </g>
+                        <circle cx="12" cy="12" r="5.3" fill="#fff"/>
+                        <circle cx="12" cy="12" r="3.15" fill="none" stroke="#707070" stroke-width="1.6"/>
+                      </svg>
+                    </span>
+                    <span class="classroom-icon-btn">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="7" cy="7" r="1.7" fill="#707070"/>
+                        <circle cx="12" cy="7" r="1.7" fill="#707070"/>
+                        <circle cx="17" cy="7" r="1.7" fill="#707070"/>
+                        <circle cx="7" cy="12" r="1.7" fill="#707070"/>
+                        <circle cx="12" cy="12" r="1.7" fill="#707070"/>
+                        <circle cx="17" cy="12" r="1.7" fill="#707070"/>
+                        <circle cx="7" cy="17" r="1.7" fill="#707070"/>
+                        <circle cx="12" cy="17" r="1.7" fill="#707070"/>
+                        <circle cx="17" cy="17" r="1.7" fill="#707070"/>
+                      </svg>
+                    </span>
+                    <span class="classroom-avatar">JD</span>
+                  </div>
+                </header>
+                <nav class="classroom-rail">
+                  <span class="classroom-rail__item"><img src="img/classroom/summary.svg" alt="" width="15.7203" height="16"></span>
+                  <span class="classroom-rail__item classroom-rail__item--current"><img src="img/classroom/assignments-results.svg" alt="" width="15" height="20"></span>
+                  <span class="classroom-rail__item"><img src="img/classroom/curriculum-standards.svg" alt="" width="14" height="16"></span>
+                  <span class="classroom-rail__item"><img src="img/classroom/student-progress.svg" alt="" width="16.0004" height="13.9986"></span>
+                  <span class="classroom-rail__item"><img src="img/classroom/student-groups.svg" alt="" width="22" height="16"></span>
+                  <span class="classroom-rail__item"><img src="img/classroom/lessons.svg" alt="" width="22" height="16"></span>
+                  <span class="classroom-rail__item"><img src="img/classroom/celebrate-students.svg" alt="" width="18" height="15.9969"></span>
+                  <span class="classroom-rail__item"><img src="img/classroom/teacher-ai-tools.svg" alt="" width="18" height="16"></span>
+                  <span class="classroom-rail__item"><img src="img/classroom/hide-menu.svg" alt="" width="14" height="16"></span>
+                </nav>
+                <div class="classroom-main">
+                  <div class="classroom-page-header">
+                    <h2 class="classroom-heading">Assignments &amp; Assessments</h2>
+                    <span class="classroom-create">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.25v9.5M3.25 8h9.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+                      Create New Assignment
+                    </span>
+                  </div>
+                  <div class="classroom-scope">
+                    <div class="classroom-select classroom-select--fixed">
+                      <span class="classroom-select__label">Class</span>
+                      <span class="classroom-select__field"><span class="classroom-select__value">1st Period Algebra</span><svg class="classroom-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.25 8 10.25 12 6.25" stroke="#202020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </div>
+                    <div class="classroom-select classroom-select--fixed">
+                      <span class="classroom-select__label">Student</span>
+                      <span class="classroom-select__field"><span class="classroom-select__value">All students</span><svg class="classroom-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.25 8 10.25 12 6.25" stroke="#202020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </div>
+                  </div>
+                  <div class="classroom-tabs">
+                    <span class="classroom-tab classroom-tab--current">Assignments</span>
+                    <span class="classroom-tab">Assessments</span>
+                    <img class="classroom-tabs-rule" src="img/classroom/tabs-bottom-border.svg" alt="" width="1078" height="1">
+                  </div>
+                  <div class="classroom-filters">
+                    <div class="classroom-select">
+                      <span class="classroom-select__label">Subject</span>
+                      <span class="classroom-select__field"><span class="classroom-select__value">All subjects</span><svg class="classroom-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.25 8 10.25 12 6.25" stroke="#202020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </div>
+                    <div class="classroom-select">
+                      <span class="classroom-select__label">Type</span>
+                      <span class="classroom-select__field"><span class="classroom-select__value">All types</span><svg class="classroom-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.25 8 10.25 12 6.25" stroke="#202020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </div>
+                    <div class="classroom-select">
+                      <span class="classroom-select__label">Status</span>
+                      <span class="classroom-select__field"><span class="classroom-select__value">Any status</span><svg class="classroom-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.25 8 10.25 12 6.25" stroke="#202020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </div>
+                    <div class="classroom-select">
+                      <span class="classroom-select__label">Date range</span>
+                      <span class="classroom-select__field"><span class="classroom-select__value">Last 7 days</span><svg class="classroom-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.25 8 10.25 12 6.25" stroke="#202020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </div>
+                    <div class="classroom-select">
+                      <span class="classroom-select__label">Assigned by</span>
+                      <span class="classroom-select__field"><span class="classroom-select__value">Anyone</span><svg class="classroom-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.25 8 10.25 12 6.25" stroke="#202020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </div>
+                  </div>
+                  <div class="classroom-table">
+                    <div class="classroom-row classroom-row--head">
+                      <span>Name</span>
+                      <span>Type</span>
+                      <span>Assigned</span>
+                      <span class="classroom-sort">Status<img src="img/classroom/arrow-down.svg" alt="" width="7.5" height="20"></span>
+                      <span>Assigned by</span>
+                      <span></span>
+                    </div>
+                    <div class="classroom-row">
+                      <span class="classroom-name">Long Division Practice</span>
+                      <span>Skills Practice</span>
+                      <span>Feb 2, 2026</span>
+                      <span class="classroom-status"><span class="classroom-badge classroom-badge--assigned"><img src="img/classroom/assigned-dot.svg" alt="" width="8" height="8">Assigned</span>0/16</span>
+                      <span>Me (Jane Doe)</span>
+                      <span class="classroom-row-action">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="M5.5 3.5h5M4 5h8M6.25 5v6.25M8 5v6.25M9.75 5v6.25M5.25 5l.4 7.25h4.7l.4-7.25" stroke="#146eb3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </span>
+                    </div>
+                    <div class="classroom-row classroom-row--alt">
+                      <span class="classroom-name">Fractions Practice</span>
+                      <span>Skills Practice</span>
+                      <span>Feb 20, 2026</span>
+                      <span class="classroom-status"><span class="classroom-badge classroom-badge--progress"><img src="img/classroom/progress-dot.svg" alt="" width="8" height="8">In progress</span>11/16</span>
+                      <span>Me (Jane Doe)</span>
+                      <span></span>
+                    </div>
+                    <div class="classroom-row classroom-row--alt">
+                      <span class="classroom-name">Multiplication Fluency</span>
+                      <span>Skills Practice</span>
+                      <span>Feb 15, 2026</span>
+                      <span class="classroom-status"><span class="classroom-badge classroom-badge--progress"><img src="img/classroom/progress-dot.svg" alt="" width="8" height="8">In progress</span>9/25</span>
+                      <span>Fredrick Crane</span>
+                      <span></span>
+                    </div>
+                    <div class="classroom-row">
+                      <span class="classroom-name">Algebra: Basic Quiz</span>
+                      <span>Knowledge Check</span>
+                      <span>Feb 25, 2026</span>
+                      <span class="classroom-status"><span class="classroom-badge classroom-badge--complete"><img src="img/classroom/complete-dot.svg" alt="" width="8" height="8">Complete</span>25/25</span>
+                      <span>Me (Jane Doe)</span>
+                      <span></span>
+                    </div>
+                    <div class="classroom-row">
+                      <span class="classroom-name">Place Value Review</span>
+                      <span>Knowledge Check</span>
+                      <span>Feb 9, 2026</span>
+                      <span class="classroom-status"><span class="classroom-badge classroom-badge--complete"><img src="img/classroom/complete-dot.svg" alt="" width="8" height="8">Complete</span>25/25</span>
+                      <span>Kelly Green</span>
+                      <span></span>
+                    </div>
+                  </div>
+                  <div class="classroom-after" aria-hidden="true">
+                    <div class="classroom-after__content">
+                      <h2 class="classroom-after__title">Student Work</h2>
+                      <div class="classroom-after__tabs"><strong>Assignments</strong><span>Assessments</span></div>
+                      <div class="classroom-after__toolbar">
+                        <div class="classroom-after__field"><img src="img/classroom/after-homeroom.svg" alt="" width="16" height="16"><span>Homeroom</span><img class="classroom-after__field-arrow" src="img/classroom/after-chevron.svg" alt="" width="16" height="16"></div>
+                        <div class="classroom-after__field"><img src="img/classroom/after-students.svg" alt="" width="16" height="16"><span>All Students</span><img class="classroom-after__field-arrow" src="img/classroom/after-chevron-alt.svg" alt="" width="16" height="16"></div>
+                        <div class="classroom-after__field classroom-after__search"><span>Search assignments...</span><img src="img/classroom/after-search.svg" alt="" width="16" height="16"></div>
+                        <span class="classroom-after__create">New assignment</span>
+                        <img class="classroom-after__print" src="img/classroom/after-print.svg" alt="" width="16" height="16">
+                      </div>
+                      <div class="classroom-after__groups">
+                        <div class="classroom-after__group"><span class="classroom-after__caret">⌄</span><strong>New assignments (1)</strong></div>
+                        <div class="classroom-after__assignment"><span class="classroom-after__icon classroom-after__icon--lightbulb"><img src="img/classroom/after-lightbulb.svg" alt="" width="24" height="24"></span><span class="classroom-after__assignment-copy"><strong>Skill Practice: Symmetry &amp; Transformations</strong><small>3 complete, 17 in progress, 8 not started</small></span><span class="classroom-after__due">Due 9/27</span><img class="classroom-after__ellipsis" src="img/classroom/after-ellipsis.svg" alt="" width="16" height="16"></div>
+                        <div class="classroom-after__group"><span class="classroom-after__caret">⌄</span><strong>Overdue (2)</strong></div>
+                        <div class="classroom-after__assignment classroom-after__assignment--highlight"><span class="classroom-after__icon classroom-after__icon--book"><img src="img/classroom/after-book.svg" alt="" width="24" height="24"></span><span class="classroom-after__assignment-copy"><strong>Reading: The Long Winter — Chapter 4</strong><small>14 complete, 3 in progress, 11 not started</small></span><span class="classroom-after__due classroom-after__due--overdue">Due 9/17</span><img class="classroom-after__ellipsis" src="img/classroom/after-ellipsis-alt.svg" alt="" width="16" height="16"></div>
+                        <div class="classroom-after__assignment"><span class="classroom-after__icon classroom-after__icon--calculator"><img src="img/classroom/after-calculator.svg" alt="" width="24" height="24"></span><span class="classroom-after__assignment-copy"><strong>Math Challenge: Area &amp; Perimeter</strong><small>9 complete, 6 in progress, 13 not started</small></span><span class="classroom-after__due classroom-after__due--overdue">Due 9/19</span><img class="classroom-after__ellipsis" src="img/classroom/after-ellipsis.svg" alt="" width="16" height="16"></div>
+                        <div class="classroom-after__group classroom-after__group--collapsed"><span class="classroom-after__caret">›</span><strong>Due soon (3)</strong></div>
+                        <div class="classroom-after__group classroom-after__group--collapsed"><span class="classroom-after__caret">›</span><strong>In progress (5)</strong></div>
+                        <div class="classroom-after__group classroom-after__group--collapsed"><span class="classroom-after__caret">›</span><strong>Done (12)</strong></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </figure>
 
           <div class="case-invitation"><a class="intro-case-study-link" href="classroom-assignment-management.html"><span class="intro-case-study-label">Case study</span><span class="intro-case-study-title" id="classroom-question">How do teachers find the students who need help?</span><span class="intro-case-study-action">Find out <svg aria-hidden="true" focusable="false"

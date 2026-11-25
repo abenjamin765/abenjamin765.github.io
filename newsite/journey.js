@@ -380,6 +380,22 @@
     } else if (duplicate) playStory();
   }
 
+  const classroom = document.getElementById('classroom');
+  if (classroom) {
+    const controls = [...classroom.querySelectorAll('[data-classroom-view]')];
+    const after = classroom.querySelector('.classroom-after');
+    controls.forEach(button => button.addEventListener('click', () => {
+      const isAfter = button.dataset.classroomView === 'after';
+      classroom.classList.toggle('is-after', isAfter);
+      after.setAttribute('aria-hidden', String(!isAfter));
+      controls.forEach(control => {
+        const active = control === button;
+        control.classList.toggle('is-active', active);
+        control.setAttribute('aria-pressed', String(active));
+      });
+    }));
+  }
+
   const links = [...document.querySelectorAll('.site-nav--item')];
   const panels = [...document.querySelectorAll('main > .panel')];
   let navigationFrame = null;

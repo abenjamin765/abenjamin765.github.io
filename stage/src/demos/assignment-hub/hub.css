@@ -1,0 +1,61 @@
+.ah .ss-stage { overflow: hidden; background: transparent; --ss-accent: #2747d6; --ss-accent-soft: #e6eafb; }
+
+/* One window, inset top, off the bottom: only filler rows run under the crop */
+.ah-win { position: absolute; top: 24px; left: 40px; width: 880px; box-shadow: var(--ss-shadow-hero); }
+.ah .ss-stage[data-layout='compact'] .ah-win { top: 8px; left: 8px; width: 380px; }
+
+.ah-body { min-height: 560px; padding: 4px 0 0; background: var(--ss-surface); color: var(--ss-text-strong); font-size: 13px; }
+
+.ah-group { padding: 14px 20px 8px; font-size: 12px; font-weight: 600; color: var(--ss-text); }
+.ah-group:not(:first-child) { border-top: 1px solid var(--ss-line-faint); margin-top: 4px; }
+
+.ah-row { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 18px 20px; }
+.ah-main { display: grid; gap: 2px; min-width: 0; }
+.ah-title { font-size: 14px; font-weight: 500; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ah-meter { display: flex; align-items: center; gap: 12px; min-height: 24px; }
+.ah-seg { display: flex; gap: 2px; width: 240px; height: 6px; flex: none; }
+.ah-seg i { border-radius: 3px; min-width: 3px; }
+.ah-seg [data-k='done'] { background: var(--ss-accent); }
+.ah-seg [data-k='prog'] { background: color-mix(in srgb, var(--ss-accent) 38%, white); }
+.ah-seg [data-k='none'] { background: var(--ss-line); }
+.ah-cnt { font-size: 12px; color: var(--ss-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ah-cnt b { font-weight: 500; transition: color 0.3s ease; }
+.ah-cnt[data-attn] b { color: var(--ss-text-strong); }
+.ah-due-t { font-size: 12px; color: var(--ss-text); white-space: nowrap; }
+.ah-chev { display: grid; place-items: center; width: 14px; color: var(--ss-icon); }
+.ah-chev svg { transition: rotate 0.4s cubic-bezier(0.45, 0, 0.1, 1); }
+.ah-row--hero[data-open] .ah-chev svg { rotate: 90deg; }
+.ah-row--hero[data-hover] { background: var(--ss-canvas, #f6f6f4); }
+.ah-row--hero { background: var(--ss-surface); transition: background 0.15s ease; }
+.ah-flag { opacity: 0; transition: opacity 0.35s ease; }
+.ah-flag[data-on] { opacity: 1; }
+
+/* Student table: aligned to the title's reading edge */
+.ah-table { padding: 0 20px 10px 46px; }
+.ah-tr { display: grid; grid-template-columns: minmax(0, 1fr) 150px 190px; align-items: center; gap: 12px; height: 38px; padding: 0 12px; border-top: 1px solid var(--ss-line-faint); position: relative; font-size: 13px; }
+.ah-tr--head span { white-space: nowrap; }
+.ah-tr--head { height: 30px; border-top: 0; font-size: 12px; font-weight: 500; color: var(--ss-text); }
+.ah-who { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.ah-pages { color: var(--ss-text); font-variant-numeric: tabular-nums; }
+.ah-short { display: none; }
+.ah-tr[data-need]::before { content: ''; position: absolute; inset: 0 0 0 0; background: #fbf0dc; opacity: 0; transition: opacity 0.4s ease; border-radius: 6px; z-index: 0; }
+.ah-tr[data-need='on']::before { opacity: 1; }
+.ah-tr[data-need] > * { position: relative; }
+.ah-tr[data-need='on'] .ah-who { font-weight: 600; }
+
+.ah .ss-stage[data-layout='compact'] .ah-row { padding: 12px 14px; gap: 10px; }
+.ah .ss-stage[data-layout='compact'] .ah-tr { height: 34px; }
+.ah .ss-stage[data-layout='compact'] .ah-tr--head { height: 26px; }
+.ah .ss-stage[data-layout='compact'] .ah-group { padding-top: 10px; padding-bottom: 6px; }
+.ah .ss-stage[data-layout='compact'] .ah-group { padding-left: 14px; }
+.ah .ss-stage[data-layout='compact'] .ah-seg { width: 96px; }
+.ah .ss-stage[data-layout='compact'] .ah-c1,
+.ah .ss-stage[data-layout='compact'] .ah-c2,
+.ah .ss-stage[data-layout='compact'] .ah-flag,
+.ah .ss-stage[data-layout='compact'] .ah-cnt-bar,
+.ah .ss-stage[data-layout='compact'] .ah-due-t,
+.ah .ss-stage[data-layout='compact'] .ah-due { display: none; }
+.ah .ss-stage[data-layout='compact'] .ah-table { padding: 0 22px 8px 8px; }
+.ah .ss-stage[data-layout='compact'] .ah-tr { grid-template-columns: minmax(0, 1fr) 80px 62px; gap: 6px; padding: 0 8px; }
+.ah .ss-stage[data-layout='compact'] .ah-wide { display: none; }
+.ah .ss-stage[data-layout='compact'] .ah-short { display: inline; }

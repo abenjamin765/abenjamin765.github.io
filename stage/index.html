@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stage preview</title>
+<style>body{margin:0;background:#f6f3ec;font-family:Inter,system-ui,sans-serif}#example{max-width:var(--w,960px);margin:40px auto;padding:0 20px}</style></head>
+<body><!-- Preview one demo: /?demo=price-markdown  (film with --select '#example') -->
+<div id="example"></div>
+<script type="module">
+  const name = new URLSearchParams(location.search).get('demo') || new URLSearchParams(location.search).get('capture')
+  const el = document.getElementById('example'); el.dataset.stage = name
+  import('/src/mount.tsx')
+</script></body></html>
