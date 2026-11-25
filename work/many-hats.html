@@ -71,24 +71,23 @@
           <p class="label">Key decisions</p>
           <div>
             <h2 id="decisions">Design the boundaries, not just the prompts.</h2>
-            <div class="decision">
-              <h3>Separate the role from the project</h3>
-              <p>I split the system into four layers: stable roles, reusable skills, shared knowledge and project deliverables. A correction that applies to one project stays in that project. Changing a reusable practice requires a case that motivates it, an evaluation and human approval, so one project’s assumptions can’t quietly become everyone’s rules.</p>
-            </div>
-            <div class="decision">
-              <h3>Let the critic challenge without owning delivery</h3>
-              <p>A reviewer who also has to defend the plan will drift toward agreeing with it. The critic isn’t responsible for delivery, and its challenge is kept next to the proposed direction and the response to it.</p>
-            </div>
-            <div class="decision">
-              <h3>Make approval explicit</h3>
-              <p>Specialists prepare recommendations. Roles agreeing with each other doesn’t count as approval. The person chooses the tradeoffs, approves consequential actions and owns the outcome, and every decision links back to the evidence and the objections behind it.</p>
-            </div>
-            <div class="decision">
-              <h3>Define the objects before designing their behavior</h3>
-              <p>The Design Dash, the planning method Many Hats grew out of, starts with object modeling (objects, relationships, calls to action and attributes) so that flows, interface states and technical requirements all refer to the same rules. Its review gates scale with risk: reversible work moves fast, while consequential workflows need more evidence and an accountable reviewer.</p>
-            </div>
           </div>
         </section>
+        <div class="bento" role="list">
+          <article class="tile tile--wide tile--tint-blue" role="listitem"><div class="tile-copy"><h3>Separate the role from the project</h3><p>Stable roles, reusable skills, shared knowledge and project deliverables live in separate layers, so one project’s fix can’t quietly rewrite everyone’s rules.</p></div><div class="tile-stage" data-stage="mh-layers"></div></article>
+          <article class="tile tile--narrow tile--dark" role="listitem"><div class="tile-copy"><h3>A critic who doesn’t deliver</h3><p>Allie challenges the plan without having to defend it, and her objection stays on record.</p></div><div class="tile-stage" data-stage="mh-critic"></div></article>
+          <article class="tile tile--narrow tile--paper" role="listitem"><div class="tile-copy"><h3>Agreement isn’t approval</h3><p>Specialists recommend. You choose the tradeoffs and approve anything consequential.</p></div><div class="tile-stage" data-stage="mh-approval"></div></article>
+          <article class="tile tile--wide tile--tint-sand" role="listitem"><div class="tile-copy"><h3>Define the objects before the behavior</h3><p>Every plan starts from a shared object model, so flows, interface states and requirements all point at the same rules. Review gates scale with risk.</p></div><div class="tile-stage" data-stage="mh-objects"></div></article>
+        </div>
+
+        <section class="chapter" aria-labelledby="proto">
+          <p class="label">The team</p>
+          <div>
+            <h2 id="proto">Thirteen hats, one accountable person.</h2>
+            <figure class="figure breakout"><ul class="roster" role="list"><li><img src="/assets/hats/liza.png" width="56" height="56" alt="" loading="lazy"><b>Liza</b><span>Product Lead</span></li><li><img src="/assets/hats/luke.png" width="56" height="56" alt="" loading="lazy"><b>Luke</b><span>Domain & Systems</span></li><li><img src="/assets/hats/charlie.png" width="56" height="56" alt="" loading="lazy"><b>Charlie</b><span>Product Designer</span></li><li><img src="/assets/hats/iris.png" width="56" height="56" alt="" loading="lazy"><b>Iris</b><span>UI & Design Systems</span></li><li><img src="/assets/hats/echo.png" width="56" height="56" alt="" loading="lazy"><b>Echo</b><span>Content Designer</span></li><li><img src="/assets/hats/scout.png" width="56" height="56" alt="" loading="lazy"><b>Scout</b><span>Research</span></li><li><img src="/assets/hats/finn.png" width="56" height="56" alt="" loading="lazy"><b>Finn</b><span>Full-Stack Engineer</span></li><li><img src="/assets/hats/relay.png" width="56" height="56" alt="" loading="lazy"><b>Relay</b><span>Integrations</span></li><li><img src="/assets/hats/ledger.png" width="56" height="56" alt="" loading="lazy"><b>Ledger</b><span>Data & Analytics</span></li><li><img src="/assets/hats/cipher.png" width="56" height="56" alt="" loading="lazy"><b>Cipher</b><span>Security & Privacy</span></li><li><img src="/assets/hats/harbor.png" width="56" height="56" alt="" loading="lazy"><b>Harbor</b><span>DevOps & Reliability</span></li><li><img src="/assets/hats/sentry.png" width="56" height="56" alt="" loading="lazy"><b>Sentry</b><span>Quality Reviewer</span></li><li><img src="/assets/hats/allie.png" width="56" height="56" alt="" loading="lazy"><b>Allie</b><span>Product Critic</span></li></ul><figcaption>Thirteen roles, each with its own hat, written contract, and approval limits. Allie, the critic, never owns delivery.</figcaption></figure>
+          </div>
+        </section>
+
 
         <section class="chapter" aria-labelledby="example">
           <p class="label">In practice</p>

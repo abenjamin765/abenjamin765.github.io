@@ -1,140 +1,134 @@
-import { Badge, Button, Collapse, Connector, Roll, Row, Segmented, Stage, Text, Window, type Act } from '../../../kit'
+import { AlignCenter, AlignLeft, AlignRight, Box, ChevronDown, ChevronRight, CirclePlus, Clock, Database, Ellipsis, Palette, Type, Workflow } from 'lucide-react'
+import { Segmented, Stage, Toggle, type Act } from '../../../kit'
 import './shapes.css'
 
-// Shapes: change one rule on an object and see every interface it touches.
-// Beats: the cursor sets Availability to Unavailable; a connector draws from
-// that attribute to the Product Card satellite; the card changes (price dims,
-// the Button becomes View similar, a notice slides in); the Connected
-// references below light up. The cursor then sets it back, which is the reset.
+// Shapes: define the model once, and every representation follows.
+// Beats: the cursor turns on song.Explicit? in the modeling panel and an E
+// badge grows into one row of the list; the inspector's Size goes M to L and
+// every song title grows with it; the view switches List to Card and the same
+// three songs re-lay out as cards. The cursor then sets List, M and Explicit
+// back, which is the reset.
 
-type S = { un: boolean; link: boolean; card: boolean; refs: boolean }
-const initial: S = { un: false, link: false, card: false, refs: false }
-const poster: S = { un: true, link: true, card: true, refs: true }
+type S = { explicit: boolean; size: number; card: boolean }
+const initial: S = { explicit: false, size: 2, card: false }
+const poster: S = { explicit: true, size: 3, card: true }
 
 async function script(a: Act<S>) {
+  await a.wait(900)
+  a.mark('explicit')
+  await a.click({ at: 'explicit', x: 0.5, y: 0.5 })
+  a.put({ explicit: true })
   await a.wait(1100)
-  a.mark('change')
-  await a.click({ at: 'unavailable', x: 0.5, y: 0.5 })
-  a.put({ un: true })
-  await a.wait(500)
-  a.mark('trace')
-  a.put({ link: true })
-  await a.wait(800)
+  a.mark('size')
+  await a.click({ at: 'size-l', x: 0.5, y: 0.9 })
+  a.put({ size: 3 })
+  await a.wait(1200)
   a.mark('card')
+  await a.click({ at: 'view-card', x: 0.5, y: 0.9 })
   a.put({ card: true })
-  await a.wait(900)
-  a.mark('refs')
-  a.put({ refs: true })
   await a.move('rest')
-  await a.wait(3400)
-  // The rule is set back by the cursor; everything it caused unwinds in order
+  await a.wait(3600)
   a.mark('reset')
-  await a.click({ at: 'available', x: 0.5, y: 0.5 })
-  a.put({ un: false, refs: false, card: false })
-  await a.wait(300)
-  a.put({ link: false })
+  await a.click({ at: 'view-list', x: 0.5, y: 0.9 })
+  a.put({ card: false })
+  await a.wait(500)
+  await a.click({ at: 'size-m', x: 0.5, y: 0.9 })
+  a.put({ size: 2 })
+  await a.wait(400)
+  await a.click({ at: 'explicit', x: 0.5, y: 0.5 })
+  a.put({ explicit: false })
   await a.move('rest')
-  await a.wait(900)
+  await a.wait(800)
 }
 
-const TREE: [string, string[]][] = [
-  ['Objects', ['Product', 'Cart Line']],
-  ['Representations', ['Product Card', 'Catalog Row', 'Cart Summary']],
-  ['Actions', ['Add to cart']],
+const SONGS = [
+  { title: 'Low Tide', meta: 'Marlow Fen · Stillroom Sessions · 4:18', art: 'linear-gradient(160deg,#27456b,#e0866a)' },
+  { title: 'Lanterns', meta: 'The Quiet Hours · Northlight · 3:22', art: 'radial-gradient(circle at 50% 42%,#fff2c9 0 18%,transparent 19%),linear-gradient(160deg,#f2b84e,#c9472f)' },
+  { title: 'Still Glass', meta: 'Ines Varga · Single · 3:19', art: 'linear-gradient(150deg,#1f6f63,#b9e2c3)' },
 ]
-const REFS = [
-  ['Product Card', 'Representation'],
-  ['Cart Summary', 'Representation'],
-  ['Add to cart', 'Precondition'],
-]
+const SIZES = ['XS', 'S', 'M', 'L', 'XL']
+const TITLE_PX = [11, 13, 15, 19, 23]
+
+const Attr = ({ prefix, name, icon, dim, children }: { prefix: string; name: string; icon: React.ReactNode; dim?: boolean; children?: React.ReactNode }) => (
+  <div className="sh-attr" data-dim={dim || undefined}>
+    <i className="sh-attr__dot" />
+    <Database size={16} strokeWidth={1.5} />
+    <span className="sh-attr__name"><span>{prefix}.</span>{name}</span>
+    <span className="sh-attr__end">{children ?? icon}</span>
+  </div>
+)
 
 export default function ShapesTrace() {
   return (
-    <Stage<S> width={960} height={480} compact={{ below: 600, width: 358, height: 660 }} initial={initial} poster={poster} script={script} cursor={{ at: 'rest' }} className="sh">
-      {(s, rect, layout) => {
-        const compact = layout === 'compact'
-        const row = rect('avail')
-        const card = rect('card')
-        const seg = rect('seg')
-        return (
-          <>
-            <Window
-              className="sh-win"
-              title="Product"
-              chrome={compact ? 'hairline' : undefined}
-              sidebar={compact ? undefined : (
-                <nav className="sh-tree">
-                  {TREE.map(([group, items]) => (
-                    <div key={group} className="sh-group">
-                      <Text className="sh-group__label">{group}</Text>
-                      {items.map((n) => (
-                        <div key={n} className="sh-item" data-on={n === 'Product' || undefined}>{n}</div>
-                      ))}
-                    </div>
-                  ))}
-                </nav>
-              )}
-              sidebarWidth={176}
-              toolbar={<Badge tone="neutral">Object</Badge>}
-            >
-              <div className="sh-main">
-                <div className="sh-attrs">
-                  <div className="sh-attrs__head"><span>Attribute</span><span>Value</span></div>
-                  <div className="sh-attr"><span>ID</span><span className="sh-mono">prod_8f2k1</span></div>
-                  <div className="sh-attr"><span>Name</span><span>Stoneware Mug</span></div>
-                  <div className="sh-attr"><span>Price</span><span>$28.00</span></div>
-                  <div className="sh-attr sh-attr--rule" data-target="avail" data-hl={s.un || undefined}>
-                    <span>Availability</span>
-                    <Segmented className="sh-seg" items={['Available', 'Unavailable']} value={s.un ? 1 : 0} data-target="seg" targets={['available', 'unavailable']} cursor="pointer" />
-                  </div>
-                </div>
-
-                {compact && <div className="sh-gap" />}
-
-                <div className="sh-refs">
-                  <div className="sh-refs__head">
-                    <Text>Connected references</Text>
-                    <Roll variant="fade" className="sh-refs__count">{s.refs ? '3 affected' : '3 total'}</Roll>
-                  </div>
-                  {REFS.map(([name, kind]) => (
-                    <div key={name} className="sh-ref" data-on={s.refs || undefined}>
-                      <span className="sh-ref__bar" />
-                      <span className="sh-ref__name">{name}</span>
-                      <span className="sh-ref__kind">{kind}</span>
-                    </div>
-                  ))}
-                </div>
+    <Stage<S> width={960} height={480} compact={{ below: 600, width: 358, height: 700 }} initial={initial} poster={poster} script={script} cursor={{ at: 'rest' }} className="sh">
+      {(s) => (
+        <>
+          <section className="sh-panel">
+            <header className="sh-head">
+              <span className="sh-cube"><Box size={15} strokeWidth={1.6} /></span>
+              <span className="sh-crumb">Playlist<ChevronRight size={13} /><b>Song</b></span>
+              <span className="sh-round"><Palette size={15} strokeWidth={1.5} /></span>
+            </header>
+            <div className="sh-box sh-ident">
+              <span className="sh-cap">Identifier</span>
+              <div className="sh-ident__row"><Database size={16} strokeWidth={1.5} /><span className="sh-attr__name"><span>song.</span>Title</span></div>
+            </div>
+            <div className="sh-box sh-attrs">
+              <div className="sh-tabs">
+                <span>Taxonomy</span><span data-on>Attributes</span><span>Actions</span>
+                <CirclePlus size={15} strokeWidth={1.5} className="sh-tabs__add" />
               </div>
-            </Window>
+              <Attr prefix="song" name="Duration" icon={<Clock size={15} strokeWidth={1.4} />} />
+              <Attr prefix="album" name="Title" icon={<Type size={15} strokeWidth={1.4} />} />
+              <Attr prefix="playlist" name="Title" icon={<Type size={15} strokeWidth={1.4} />} />
+              <Attr prefix="artist" name="Name" icon={<Type size={15} strokeWidth={1.4} />} />
+              <Attr prefix="song" name="Explicit?" icon={null} dim={!s.explicit}>
+                <Toggle on={s.explicit} className="sh-toggle" data-target="explicit" data-cursor="pointer" />
+              </Attr>
+            </div>
+          </section>
 
-            <section className="sh-card" data-target="card" data-off={s.card || undefined}>
-              <div className="sh-thumb"><span className="sh-mug" /><div className="sh-card__cap">Product Card</div></div>
-              <div className="sh-card__body sh-pad">
-                <div className="sh-card__info">
-                  <Text className="sh-card__name">Stoneware Mug</Text>
-                  <Text className="sh-card__price">$28.00</Text>
+          <section className="sh-win">
+            <header className="sh-win__head">
+              <span className="sh-cube sh-cube--dark"><Box size={15} strokeWidth={1.6} /></span>
+              <span className="sh-crumb sh-crumb--dark">Playlist<ChevronRight size={13} /><b>Song</b></span>
+              <Segmented className="sh-dseg sh-views" items={['Card', 'List', 'Table']} value={s.card ? 0 : 1} targets={['view-card', 'view-list', undefined]} cursor="pointer" />
+              <span className="sh-round sh-round--dark"><Workflow size={15} strokeWidth={1.5} /></span>
+            </header>
+            <div className="sh-win__body">
+              <aside className="sh-insp">
+                <div className="sh-insp__title"><Database size={16} strokeWidth={1.5} /><span><i>song.</i>Title</span></div>
+                <div className="sh-insp__row sh-insp__row--style"><span>Text Style</span><b>Song Title<ChevronDown size={13} /></b></div>
+                <div className="sh-insp__sec"><span>Size</span>
+                  <Segmented className="sh-dseg" items={SIZES} value={s.size} targets={['size-xs', 'size-s', 'size-m', 'size-l', 'size-xl']} cursor="pointer" />
                 </div>
-                <Button size="medium" variant={s.card ? 'secondary' : 'primary'} className="sh-card__btn" data-target="btn">
-                  {s.card ? 'View similar' : 'Add to cart'}
-                </Button>
+                <div className="sh-insp__sec sh-extra"><span>Width</span>
+                  <Segmented className="sh-dseg" items={['Auto width', 'Fill container']} value={0} />
+                </div>
+                <div className="sh-insp__sec sh-extra"><span>Alignment</span>
+                  <Segmented className="sh-dseg" items={[<AlignLeft key="l" size={14} />, <AlignCenter key="c" size={14} />, <AlignRight key="r" size={14} />]} value={0} />
+                </div>
+                <div className="sh-insp__sec sh-extra"><span>Opacity</span>
+                  <Segmented className="sh-dseg" items={['0', '25', '50', '75', '100']} value={4} />
+                </div>
+              </aside>
+              <div className="sh-pane" data-mode={s.card ? 'card' : 'list'} style={{ ['--t' as string]: `${TITLE_PX[s.size]}px` }}>
+                {SONGS.map((g, i) => (
+                  <div key={g.title} className="sh-song" style={{ ['--i' as string]: i }}>
+                    <span className="sh-art" style={{ background: g.art }} />
+                    <div className="sh-body">
+                      <div className="sh-title" data-sel={i === 0 || undefined}>{g.title}</div>
+                      <div className="sh-meta"><span className="sh-e" data-on={(i === 1 && s.explicit) || undefined}><em>E</em></span>{g.meta}</div>
+                    </div>
+                    <Ellipsis size={15} className="sh-more" />
+                  </div>
+                ))}
               </div>
-              <Collapse open={s.card} className="sh-card__note sh-pad">
-                <div className="sh-note"><i />Currently unavailable</div>
-              </Collapse>
-            </section>
-
-            {row.width > 0 && card.width > 0 && seg.width > 0 && (
-              <Connector
-                show={s.link}
-                from={compact ? { x: seg.x + seg.width / 2, y: row.y + row.height + 4 } : { x: seg.x + seg.width + 8, y: row.y + row.height / 2 }}
-                to={compact ? { x: seg.x + seg.width / 2, y: card.y } : { x: card.x, y: card.y + 80 }}
-                route={compact ? 'v' : 'curve'}
-              />
-            )}
-            <span data-target="rest" style={{ position: 'absolute', left: compact ? 320 : 800, top: compact ? 640 : 430 }} />
-          </>
-        )
-      }}
+            </div>
+          </section>
+          <span data-target="rest" className="sh-rest" />
+        </>
+      )}
     </Stage>
   )
 }

@@ -70,24 +70,15 @@
           <p class="label">Key decisions</p>
           <div>
             <h2 id="decisions">Define the product once. Explain each context.</h2>
-            <div class="decision">
-              <h3>Six reference types, one model</h3>
-              <p>I organized the framework around objects, actions, representations, surfaces, flows and UI elements, building on Object-Oriented UX. A shopper’s product card, a merchant’s catalog row and a cart summary all reference the same Product, and each one exposes only the information and actions its audience needs.</p>
-            </div>
-            <div class="decision">
-              <h3>Draw clear boundaries around shared identity</h3>
-              <p>Sharing an object still needs boundaries. The current catalog price and the price recorded on a cart line follow different rules, and quantity belongs to the cart line, not to the product. The model makes those differences explicit, so they aren’t lost behind a shared name.</p>
-            </div>
-            <div class="decision">
-              <h3>Keep implementation, pattern and standard separate</h3>
-              <p>An implementation records what exists. A pattern explains an approach that can repeat. A standard records what the organization has chosen to require. Nothing gets promoted automatically, because two things that look alike may not mean the same thing.</p>
-            </div>
-            <div class="decision">
-              <h3>Make review part of authoring</h3>
-              <p>A screenshot shows that a field or control exists, but only code, requirements or the feature’s owner can say what it does. Contributors accept, edit or reject each proposed interpretation. Claims nobody has verified stay visible as open questions, with an owner.</p>
-            </div>
           </div>
         </section>
+        <div class="bento" role="list">
+          <article class="tile tile--wide tile--dark" role="listitem"><div class="tile-copy"><h3>Model first, then style every representation</h3><p>Define a Song once: its identifier, attributes and actions. Its card, list row and table row all follow the definition, so they can’t drift apart.</p></div><div class="tile-stage" data-stage="sh-types"></div></article>
+          <article class="tile tile--narrow tile--paper" role="listitem"><div class="tile-copy"><h3>Boundaries around shared identity</h3><p>Catalog price and cart-line price follow different rules. Quantity belongs to the cart line, not the product.</p></div><div class="tile-stage" data-stage="sh-boundaries"></div></article>
+          <article class="tile tile--narrow tile--tint-blue" role="listitem"><div class="tile-copy"><h3>Implementation, pattern, standard</h3><p>Nothing is promoted automatically. Two things that look alike may not mean the same thing.</p></div><div class="tile-stage" data-stage="sh-standards"></div></article>
+          <article class="tile tile--wide tile--tint-sand" role="listitem"><div class="tile-copy"><h3>Review is part of authoring</h3><p>A screenshot shows that a control exists, not what it does. Contributors accept, edit or reject each interpretation, and unverified claims stay open with an owner.</p></div><div class="tile-stage" data-stage="sh-review"></div></article>
+        </div>
+
 
         <section class="chapter" aria-labelledby="scope">
           <p class="label">Scope</p>

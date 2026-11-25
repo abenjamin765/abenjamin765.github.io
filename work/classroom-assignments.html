@@ -77,22 +77,19 @@
           <p class="label">Key decisions</p>
           <div>
             <h2 id="decisions">Start with urgent work. Open it to see who needs help.</h2>
-            <div class="decision">
-              <h3>Group by urgency, not by product</h3>
-              <p>I replaced the flat list with the groups teachers already use to triage their work: New, Overdue, Due soon, In progress and Done. In testing, teachers went straight to “Overdue” without being prompted.</p>
-            </div>
-            <div class="decision">
-              <h3>Put students who haven’t started at the top</h3>
-              <p>Opening an assignment shows its students, with each one’s status and results. Students who haven’t started appear first, because they are the ones a teacher needs to follow up with.</p>
-            </div>
-            <div class="decision">
-              <h3>Shared attributes, product-specific results</h3>
-              <p>Each product stored assignments differently. I ran an object-modeling workshop with product and engineering to define shared attributes (title, type, assigned date, due date) while keeping each product’s own results, such as pages read or questions answered. That gave teachers one way to interact across three different data models.</p>
-            </div>
-            <div class="decision">
-              <h3>Change the API, not just the screen</h3>
-              <p>The API only returned completion counts. I worked with engineering and the API owners to add student IDs and per-student detail, and to pre-filter by timeframe so the page stayed fast when loading student-level data.</p>
-            </div>
+          </div>
+        </section>
+        <div class="bento" role="list">
+          <article class="tile tile--wide tile--tint-blue" role="listitem"><div class="tile-copy"><h3>Group by urgency, not by product</h3><p>New, Overdue, Due soon, In progress, Done: the order teachers already triage in. In testing they went straight to Overdue.</p></div><div class="tile-stage" data-stage="ra-urgency"></div></article>
+          <article class="tile tile--narrow tile--paper" role="listitem"><div class="tile-copy"><h3>Not started comes first</h3><p>Open an assignment and the students who need a nudge are at the top.</p></div><div class="tile-stage" data-stage="ra-notstarted"></div></article>
+          <article class="tile tile--narrow tile--dark" role="listitem"><div class="tile-copy"><h3>Shared attributes, product-specific results</h3><p>One assignment model across three products: shared title and dates, product-specific scores or pages read.</p></div><div class="tile-stage" data-stage="ra-model"></div></article>
+          <article class="tile tile--wide tile--tint-sand" role="listitem"><div class="tile-copy"><h3>Change the API, not just the screen</h3><p>The API only returned counts. I worked with the API owners to add per-student detail, pre-filtered by timeframe so the page stayed fast.</p></div><div class="tile-stage" data-stage="ra-api"></div></article>
+        </div>
+
+        <section class="chapter" aria-labelledby="proto">
+          <p class="label">Prototype</p>
+          <div>
+            <h2 id="proto">Compare before and after.</h2>
             <figure class="assignment-comparison" id="assignment-comparison" aria-label="Before and after assignment layouts"><div class="assignment-comparison__tabs" hidden="hidden" role="tablist" aria-label="Compare assignment designs"><button id="comparison-before-tab" type="button" role="tab" aria-controls="comparison-before" aria-selected="true">Before</button><button id="comparison-after-tab" type="button" role="tab" aria-controls="comparison-after" aria-selected="false" tabindex="-1">After</button></div><div class="assignment-comparison__panel" id="comparison-before" role="tabpanel" aria-labelledby="comparison-before-tab" tabindex="0"><h3 class="assignment-comparison__fallback-title">Before</h3><div class="assignment-comparison__table-scroll" tabindex="0" aria-label="Original assignment table. Scroll horizontally to see all columns."><table class="assignment-comparison__table"><caption class="visually-hidden">Original assignments table with completion counts</caption><thead><tr><th scope="col"><span class="assignment-comparison__column-name">Name</span></th><th scope="col"><span class="assignment-comparison__column-name">Type</span></th><th scope="col"><span class="assignment-comparison__column-name">Assigned</span></th><th scope="col"><span class="assignment-comparison__column-name">Status<img class="assignment-comparison__sort" src="/newsite/assets/img/folio/project--assignment-management/comparison-icons/arrow.svg" alt="Sorted by status"/></span></th><th scope="col"><span class="assignment-comparison__column-name">Assigned by</span></th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody><tr><th scope="row">Long Division Practice</th><td>Skills Practice</td><td>Feb 2, 2026</td><td><div class="assignment-comparison__status-cell"><span class="assignment-comparison__badge assignment-comparison__badge--assigned"><img src="/newsite/assets/img/folio/project--assignment-management/comparison-icons/assigned.svg" alt=""/>Assigned</span><span>0/16</span></div></td><td>Me (Jane Doe)</td><td><span class="assignment-comparison__delete" role="img" aria-label="Delete action shown in original design"><svg class="folio-icon" aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -114,6 +111,7 @@
             <p class="demo-caption">Interactive prototype, sample data. Switch between Before and After, then open an assignment.</p>
           </div>
         </section>
+
 
         <section class="chapter" aria-labelledby="scope">
           <p class="label">Scope</p>

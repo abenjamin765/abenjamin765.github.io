@@ -1,9 +1,9 @@
 # Rehearsal: price-markdown
 
-Gold copied: `table-edit` (in-place edit, total rolls a beat later) for the story shape, `share` for the anchored popover + menu + Field/Segmented/Roll structure, `hero-demo` for the annotation idea. Layout: wide hero (window inset a gutter, runs off the bottom, no plate; page paper is the ground).
+Gold copied: `table-edit` (story shape: an edit, then the total rolls a beat later), `share` (anchored popover + menu + Field + Roll structure), `hero-demo` (annotation idea). Layout: wide hero, app frame inset a gutter, runs off the bottom, no plate (page paper is the ground).
 
-Changed: Order Up cart window; bulb row with struck price, `Collapse`d markdown line and rolling line total; summary panel with `Roll` (staggered delays); a fly-out `Popover` anchored beside the row (measured from `rect('row')`), with Field, Segmented, Apply on the orange product accent; a page-blue "Item stays in view" leader (wide only). Reset is caused: the same menu, Remove markdown. `compact` (358): single column, fly-out drops under the row.
+Restyled to the designer's Order Up slides 20-21: system fallback for Open Sans, 2px square inputs with 1px #ccc, #e96b2d buttons, light-weight panel titles, green discount text (#2e8540), dotted rules in the summary, plain "Shopping Cart" header (no traffic lights). Fly-out is the slide-20 "Apply markdown" panel (Reason "6 - Damaged", Markdown type, Amount 5.00, Qty (of 6), item preview whose price strikes and discount line appears once 5.00 is typed, Cancel/Apply) with a left caret anchored to the row. Summary is the slide-21 column (Place order, 4 items, orange Adjustments, dotted rules, Order total, Save as a quote / Cancel order). Story: $5.00 off x 6 = ($30.00); totals roll. Reset is caused: the same menu, Remove markdown. `compact` (358): single column, fly-out under the row, summary without buttons.
 
-Gate: wide `rehearsal passed`. At 390 the only remaining line is `framing: window narrower than tall` (a phone-column window is naturally tall; kept whole on purpose). Remaining non-gating lines: typing `jump`/`settle snap` on the kit Field's value while "5.00" is typed, and `tight inset` on kit Menu items (kit default 4px hover inset).
+Gate: `rehearsal passed` at 960 and at 390. Remaining non-gating lines: kit Field typing `jump`/`settle snap` on "5.00".
 
-Not checked: dark theme, real device, hover mode, a long soak of the loop.
+Not checked: dark theme, real device, hover mode, long soak. Thumbnails are a glyph, not a product photo. Compact leaves some blank white under the summary at rest (the fly-out needs that room).
