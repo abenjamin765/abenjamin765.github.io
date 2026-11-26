@@ -1,39 +1,56 @@
-/* Close-up of the markdown feature: the form large and center-right, the bulb
-   row bleeding off the left edge, a small summary chip hanging off the form's
-   lower-right corner. Bigger type than the cart screen (about 1.3x). */
+/* Close-up of the markdown feature, one fixed composition: the form large and
+   center-right, the bulb row bleeding off the left edge, a small summary chip
+   on the form's lower-right corner. Nothing here moves; changing lines keep
+   their space from the first frame. Type about 1.3x the cart version. */
 .pmx .ss-stage { font-size: 17px; }
 
 /* ---- The row card ---- */
-.hx-row { position: absolute; display: grid; grid-template-columns: 76px minmax(0, 1fr) 32px; align-items: start; gap: 14px; box-sizing: border-box; padding: 20px 16px 20px 80px; background: #fff; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 10px 28px rgba(0,0,0,.12); color: var(--pm-ink); font-family: var(--ss-font); transition: box-shadow 0.35s var(--ease), left 0.55s var(--ease), top 0.55s var(--ease), padding-left 0.55s var(--ease), width 0.55s var(--ease); }
-.hx-row[data-hl] { box-shadow: inset -6px 0 0 var(--pm-orange), 0 1px 2px rgba(0,0,0,.08), 0 10px 28px rgba(0,0,0,.14); }
+.hx-row { position: absolute; display: grid; grid-template-columns: 76px minmax(0, 1fr) 32px; align-items: start; gap: 14px; box-sizing: border-box; padding: 20px 16px 20px 80px; background: #fff; border-radius: 4px; box-shadow: inset -6px 0 0 var(--pm-orange), 0 1px 2px rgba(0,0,0,.08), 0 10px 28px rgba(0,0,0,.14); color: var(--pm-ink); font-family: var(--ss-font); }
 .hx-info { display: flex; flex-direction: column; min-width: 0; }
 .hx-row .pm-sku { font-size: 15px; }
 .hx-name { margin-top: 2px; font-size: 17.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.hx-price { flex-direction: row !important; align-items: baseline !important; flex-wrap: nowrap; gap: 8px !important; min-width: 0 !important; margin-top: 6px; padding-top: 0 !important; font-size: 18px !important; white-space: nowrap; }
-.hx-price .pm-now { max-width: 0; max-height: none !important; overflow: hidden; opacity: 0; transition: max-width 0.4s var(--ease) 0.1s, opacity 0.3s ease 0.15s; }
-.hx-price .pm-now[data-show] { max-width: 90px; opacity: 1; }
-.hx-price .pm-each { font-size: 15px; }
-.hx-row .pm-disc { margin-top: 4px; font-size: 16px; }
+.hx-row .px-price { margin-top: 6px; font-size: 18px; }
+.hx-disc, .px-disc { margin-top: 4px; font-size: 16px; line-height: 1.3; color: var(--pm-green); opacity: 0; transform: translateY(6px); transition: opacity 0.3s ease 0.2s, transform 0.4s var(--ease) 0.2s; }
+.hx-disc[data-show], .px-disc[data-show] { opacity: 1; transform: none; }
 .hx-row .pm-more { width: 32px; height: 32px; }
+
+/* Price: $50.00 gets struck, "each" hands over to "$45.00 each" in the same slot */
+.px-price { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; font-size: 16px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.px-slot { display: inline-grid; }
+.px-slot > * { grid-area: 1 / 1; }
+.px-each { font-size: 15px; color: #767676; transition: opacity 0.12s ease; }
+.px-new { opacity: 0; transform: translateY(6px); transition: opacity 0.12s ease, transform 0.12s ease; }
+.px-new b { font-weight: 600; }
+.px-new i { font-style: normal; font-size: 15px; color: #767676; }
+.px-price[data-md] .px-each { opacity: 0; }
+.px-price[data-md] .px-new { opacity: 1; transform: none; transition: opacity 0.3s ease 0.2s, transform 0.4s var(--ease) 0.2s; }
+.px-price .pm-was::after { transition: transform 0.4s var(--ease); }
 
 /* ---- The form, large ---- */
 .pmx .pm-fly { font-size: 17px; }
 .pmx .pm-fly__body { padding: 16px 20px 14px; gap: 8px; }
 .pmx .pm-fly__title { font-size: 26px; }
 .pmx .hd-x { right: -8px; top: -2px; width: 34px; height: 34px; }
+.hx-x { position: relative; width: 20px; height: 20px; }
+.hx-x::before, .hx-x::after { content: ''; position: absolute; left: 9px; top: 0; width: 2px; height: 20px; background: #222; transform: rotate(45deg); }
+.hx-x::after { transform: rotate(-45deg); }
 .pmx .pm-fly .ss-field { gap: 3px; }
 .pmx .pm-fly .ss-field__label { font-size: 16px; }
 .pmx .pm-fly .ss-field__box, .pmx .pm-fly .ss-field[data-focused] .ss-field__box { height: 42px; font-size: 17.5px; padding: 0 12px; }
 .pmx .pm-dollar { font-size: 17.5px; }
+/* A fixed-width value box so typing never shifts anything */
+.pmx .ss-field__chars { min-width: 4.4ch; font-variant-numeric: tabular-nums; }
+.px-amt[data-sel] .ss-field__chars { background: #b9d6fb; }
 .pmx .pm-fly__pair { gap: 12px; }
 .pmx .pm-fly__preview { padding: 12px 20px 12px 16px; gap: 14px; }
-.pmx .pm-pname, .pmx .pm-pprice { font-size: 16px; }
-.pmx .pm-pdisc { font-size: 16px; }
+.pmx .pm-pname { font-size: 16px; }
+.pmx .pm-fly__preview .px-price { font-size: 16px; }
 .pmx .pm-fly__foot { padding: 12px 20px 30px; gap: 12px; }
 .pmx .pm-btn { height: 44px; font-size: 18px; }
-.pmx .pm-menu .ss-menu__item { height: 44px; font-size: 17px; padding: 0 18px; }
 
 /* ---- The summary chip ---- */
-.hx-sat { position: absolute; box-sizing: border-box; padding: 12px 18px; background: #fff; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.1), 0 12px 32px rgba(0,0,0,.2); color: var(--pm-ink); font-family: var(--ss-font); font-size: 18px; z-index: 30; transition: left 0.55s var(--ease), top 0.55s var(--ease); }
+.hx-sat { position: absolute; box-sizing: border-box; padding: 12px 18px; background: #fff; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.1), 0 12px 32px rgba(0,0,0,.2); color: var(--pm-ink); font-family: var(--ss-font); font-size: 18px; z-index: 30; }
 .hx-sat .pm-line { padding: 4px 0; font-size: 18px; }
 .hx-sat .pm-line--total { padding-top: 4px; }
+.px-new, .px-disc, .hx-disc, .pmx .ss-field__chars { will-change: transform; }
+.hx-disc { font-size: 15px; white-space: nowrap; }
