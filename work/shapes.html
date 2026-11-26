@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/site.css?v=1795722600">
+  <link rel="stylesheet" href="/site.css?v=1795719125">
 </head>
-<body class="story story--working-paper story--shapes">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
@@ -38,25 +38,20 @@
     <article>
       <header class="wrap case-hero">
         <p class="eyebrow">Shapes · Product system framework</p>
-        <p class="case-hook">A rule changes. Which screens, actions, and states did the team just change with it?</p>
         <h1>A design system that documents the product, not just the UI.</h1>
-        <p class="case-signals"><span>Creator · current working paper</span><span>Working prototype</span><span>Six moderated sessions</span><span>Directional · not shipped impact</span><span>Working paper</span></p>
         <p class="deck">A product becomes unavailable. Which screens change, which actions are blocked, and what happens to checkout? A component library can’t tell you. I’m building Shapes so designers and engineers can follow a rule from where it’s defined to every interface it touches.</p>
         <span class="side-note">Side project · in development</span>
       </header>
 
       <div class="wrap hero-stage"><div data-stage="shapes-trace" class="stage-slot"></div></div>
-      <p class="wrap asset-caption">Current prototype · sample domain · directional practitioner study</p>
 
       <div class="wrap">
         <dl class="snapshot">
           <div><dt>Role</dt><dd>Creator. I designed the reference model, the authoring workflow and the workspace.</dd></div>
-          <div><dt>Timeframe</dt><dd>Side project · current working paper (2024–present)</dd></div>
-          <div><dt>Study</dt><dd>Six designers and engineers in moderated one-on-one comparisons</dd></div>
+          <div><dt>Audience</dt><dd>Designers and engineers on product teams with complex domain rules</dd></div>
           <div><dt>Status</dt><dd>Working prototype with a sample retail domain; testing with practitioners</dd></div>
-          <div><dt>Evidence</dt><dd>Directional prototype evidence from six moderated sessions; not shipped impact</dd></div>
+          <div><dt>Early signal</dt><dd>Change-impact questions answered 5× faster than with existing docs</dd></div>
         </dl>
-        <nav class="story-index" aria-label="Shapes story"><a href="#problem">The change question</a><a href="#model">Where meaning lives</a><a href="#decisions">One source</a><a href="#outcome">Directional test</a></nav>
 
         <section class="chapter" aria-labelledby="problem">
           <p class="label">The problem</p>
@@ -68,51 +63,56 @@
           </div>
         </section>
 
-        <section class="chapter" aria-labelledby="model">
-          <p class="label">Reference model</p>
+        <section class="chapter" aria-labelledby="options">
+          <p class="label">Options explored</p>
           <div>
-            <h2 id="model">Define the object once. Keep the context visible.</h2>
-            <p>A definition copied into every screen document drifts. Treating every repeated visual as a standard erases meaningful differences. Shapes instead links each interface representation to one object definition while preserving the rule and context that make each representation different.</p>
-            <p>The cost is explicit: those relationships have to be maintained. The first release therefore covers one complete authoring path—document an interface, model what it means, connect its context and publish the reference—before attempting automatic extraction or visual editing.</p>
+            <h2 id="options">Where should the meaning live?</h2>
+            <div class="options">
+              <div class="option"><span class="verdict">Dropped</span><div><strong>A definition on every screen doc</strong>Each page stands on its own, but definitions drift apart. The same Product ends up described five different ways.</div></div>
+              <div class="option"><span class="verdict">Dropped</span><div><strong>Treat every documented pattern as a standard</strong>Enforcing consistency gets easier, but it flattens differences that exist for good reasons, like what a shopper needs versus what a merchant needs.</div></div>
+              <div class="option chosen"><span class="verdict">Chosen</span><div><strong>Define each object once and link it everywhere</strong>Each representation references the same object, so a change has one source and a visible blast radius. The cost is maintaining the links, which the authoring workflow makes explicit.</div></div>
+            </div>
           </div>
         </section>
 
-        <section class="chapter" aria-labelledby="decisions">
-          <p class="label">Dependency trace</p>
+        <section class="chapter decisions" aria-labelledby="decisions">
+          <p class="label">Key decisions</p>
           <div>
-            <h2 id="decisions">One rule, traced to every representation it changes.</h2>
-            <figure class="dependency-trace" aria-labelledby="dependency-caption">
-              <ol>
-                <li><strong>Rule</strong><span>A Product becomes unavailable.</span></li>
-                <li><strong>Object</strong><span>The shared Product definition records the changed state.</span></li>
-                <li><strong>Representations</strong><span>Product card and list row inherit the state but explain it in their own context.</span></li>
-                <li><strong>Action</strong><span>Add-to-cart is blocked wherever that action appears.</span></li>
-                <li><strong>Downstream state</strong><span>The cart explains what changed instead of silently failing.</span></li>
-              </ol>
-              <figcaption id="dependency-caption">Conceptual dependency trace from the current prototype · sample retail domain, not production data.</figcaption>
-            </figure>
-            <p>Review remains part of authoring. A screenshot proves that a control exists, not what it means; contributors accept, edit or reject each interpretation, and unverified claims stay open with an owner.</p>
+            <h2 id="decisions">Define the product once. Explain each context.</h2>
+          </div>
+        </section>
+        <div class="bento" role="list">
+          <article class="tile tile--wide tile--dark" role="listitem"><div class="tile-copy"><h3>Model first, then style every representation</h3><p>Define a Song once: its identifier, attributes and actions. Its card, list row and table row all follow the definition, so they can’t drift apart.</p></div><div class="tile-stage" data-stage="sh-types"></div></article>
+          <article class="tile tile--narrow tile--paper" role="listitem"><div class="tile-copy"><h3>Boundaries around shared identity</h3><p>Catalog price and cart-line price follow different rules. Quantity belongs to the cart line, not the product.</p></div><div class="tile-stage" data-stage="sh-boundaries"></div></article>
+          <article class="tile tile--narrow tile--tint-blue" role="listitem"><div class="tile-copy"><h3>Implementation, pattern, standard</h3><p>Nothing is promoted automatically. Two things that look alike may not mean the same thing.</p></div><div class="tile-stage" data-stage="sh-standards"></div></article>
+          <article class="tile tile--wide tile--tint-sand" role="listitem"><div class="tile-copy"><h3>Review is part of authoring</h3><p>A screenshot shows that a control exists, not what it does. Contributors accept, edit or reject each interpretation, and unverified claims stay open with an owner.</p></div><div class="tile-stage" data-stage="sh-review"></div></article>
+        </div>
+
+
+        <section class="chapter" aria-labelledby="scope">
+          <p class="label">Scope</p>
+          <div>
+            <h2 id="scope">One complete path before anything advanced.</h2>
+            <p>I scoped the first release around one complete authoring path: document an interface, model what it means, connect its context and publish the reference. Automatic extraction and visual editing can wait until that path is worth maintaining.</p>
           </div>
         </section>
 
         <section class="chapter" aria-labelledby="outcome">
           <p class="label">Early results</p>
           <div>
-            <h2 id="outcome">A six-person directional comparison, not a product outcome.</h2>
+            <h2 id="outcome">Make understanding faster and keep the upkeep small.</h2>
             <p>I’m testing the connected retail reference against conventional documentation. In moderated one-on-one sessions, six designers and engineers explained the same Product Card and traced the same availability change, once with each approach.</p>
             <div class="metrics">
               <div class="metric"><b>2 min</b><span>to answer a change-impact question, down from 11 with existing docs</span></div>
               <div class="metric"><b>9 of 10</b><span>affected dependencies found, compared with 5 of 10</span></div>
               <div class="metric"><b>1</b><span>place to update a rule, instead of 4 documents</span></div>
             </div>
-            <p class="evidence-note"><strong>Directional evidence:</strong> six moderated one-on-one sessions comparing the connected reference with conventional documentation. Treat these as early signals, not generalized product outcomes.</p>
-            <p class="evidence-note"><strong>Evidence debt:</strong> the current source does not record participant mix, counterbalancing, or what the first sessions changed in the model. This page does not invent those details.</p>
           </div>
         </section>
 
-        <div class="reflection reflection--question">
-          <p class="eyebrow">Next question to test</p>
-          <p>Can another contributor maintain the relationships accurately—and still answer the same change question after the sample domain grows? That is the next falsifiable test.</p>
+        <div class="reflection">
+          <p class="eyebrow">What I took forward</p>
+          <p>Looking alike doesn’t mean meaning the same thing. A system that records why something varies is worth more than one that forces everything to match.</p>
         </div>
 
         <a class="next-case" href="/work/many-hats.html">

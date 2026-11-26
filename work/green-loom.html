@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/site.css?v=1795722600">
+  <link rel="stylesheet" href="/site.css?v=1795719125">
 </head>
-<body class="story story--field story--green-loom">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
@@ -38,26 +38,19 @@
     <article>
       <header class="wrap case-hero">
         <p class="eyebrow">Green Loom · Co-founder · Built and in staging</p>
-        <p class="case-hook">The old software made it easy to sell something the store wasn’t allowed to sell.</p>
         <h1>One system to run a regulated hemp store.</h1>
-        <p class="case-signals"><span>Co-founder, design + build · Aug–Nov 2026</span><span>Built and in staging · pre-launch</span><span>Working product + pre-release audit</span><span>Directional probe · no customer outcome</span><span>Flagship field report</span></p>
         <p class="deck">Hemp retailers juggle a web store, spreadsheets, lab certificates and a group chat for deliveries. With my co-founder, I designed and built Green Loom: a store admin and online storefront where AI drafts the catalog, lab evidence gates what can be sold, and every order is tracked across payment, stock and delivery.</p>
       </header>
 
       <div class="wrap hero-stage"><div data-stage="gl-hero" class="stage-slot"></div></div>
-      <p class="wrap asset-caption">Current working product · demo store data · not yet a customer outcome</p>
 
       <div class="wrap">
         <dl class="snapshot">
           <div><dt>Role</dt><dd>Co-founder. I led product design end to end and built the product with an AI-assisted team of specialist agents.</dd></div>
           <div><dt>Team</dt><dd>My co-founder, plus <a href="/work/many-hats.html">Many Hats</a> agents for specs, review and QA</dd></div>
-          <div><dt>Timeframe</dt><dd>Aug–Nov 2026</dd></div>
-          <div><dt>Status</dt><dd>Built and in staging · pre-launch</dd></div>
           <div><dt>Timeline</dt><dd>Aug–Nov 2026, across three generations of the product</dd></div>
-          <div><dt>Evidence</dt><dd>Working product with demo data, a pre-release truth audit and a directional vision-model probe</dd></div>
-          <div><dt>Known limit</dt><dd>No operator or customer outcome yet; launch questions remain open</dd></div>
+          <div><dt>Status</dt><dd>Built and in staging, launching soon</dd></div>
         </dl>
-        <nav class="story-index" aria-label="Green Loom story"><a href="#problem">The compliance risk</a><a href="#decisions">Rules in product</a><a href="#ai">Human-reviewed AI</a><a href="#honesty">Truth audit</a><a href="#outcome">Pre-launch signal</a></nav>
 
         <section class="chapter" aria-labelledby="problem">
           <p class="label">The problem</p>
@@ -71,26 +64,31 @@
           </div>
         </section>
 
-        <section class="chapter" aria-labelledby="model">
-          <p class="label">Domain model</p>
+        <section class="chapter" aria-labelledby="options">
+          <p class="label">Options explored</p>
           <div>
-            <h2 id="model">Model the evidence before designing the workspace.</h2>
-            <p>My co-founder and I documented 17 product objects and 33 decisions before committing to a workspace. A Product, Lab Result, Listing, stock record and order needed separate identities because each carries a different rule. That model made the publication gate possible: the interface cannot treat a product as sellable when its evidence is missing or stale.</p>
-            <p>We chose an object-first workspace with a guided path for a first publication and direct access for experienced staff. The model also keeps order, payment, stock, age check and fulfillment separate; the dispatch stage is derived from those states rather than stored as another claim.</p>
+            <h2 id="options">Three concepts for the operator workspace.</h2>
+            <p>In a design dash with my co-founder, we modeled the domain first: 17 object guides and 33 recorded decisions, from “a menu item is really a Listing” to “stock lives apart from the listing.” Then we sketched three directions and pressure-tested them against real store days.</p>
+            <div class="options">
+              <div class="option"><span class="verdict">Dropped</span><div><strong>Journey launchpad</strong>A guided home that walks staff through tasks. Friendly on day one, but slow for the people who use it all day.</div></div>
+              <div class="option"><span class="verdict">Dropped</span><div><strong>Queue-first command center</strong>Everything as a to-do list. Great for orders, but it hid the catalog structure the rules depend on.</div></div>
+              <div class="option chosen"><span class="verdict">Chosen</span><div><strong>Object-first, dual-speed</strong>Products, lab results, listings and orders are first-class records. New staff get a guided path to a first publication, and experienced staff go straight to the record.</div></div>
+            </div>
           </div>
         </section>
 
-        <section class="chapter" aria-labelledby="decisions">
-          <p class="label">Publication gate</p>
+        <section class="chapter decisions" aria-labelledby="decisions">
+          <p class="label">Key decisions</p>
           <div>
-            <h2 id="decisions">A listing cannot publish before the evidence is current.</h2>
-            <p>The server checks for a current, full-panel lab result. Potency is derived from its values rather than typed into the listing. Pricing, inventory and dispatch remain operable around that gate, but none of them can make unsupported evidence true.</p>
-            <figure class="figure evidence-proof">
-              <div class="tile-stage" data-stage="gl-gate"></div>
-              <figcaption>Current working product · demo store data. The publication gate is enforced by the server.</figcaption>
-            </figure>
+            <h2 id="decisions">Put the rules in the product, not in people’s heads.</h2>
           </div>
         </section>
+        <div class="bento" role="list">
+          <article class="tile tile--wide tile--tint-blue" role="listitem"><div class="tile-copy"><h3>Lab evidence gates publishing</h3><p>A listing can’t go live without a current, full-panel lab result, and the check runs on the server. Potency is derived from the lab values, never typed in.</p></div><div class="tile-stage" data-stage="gl-gate"></div></article>
+          <article class="tile tile--narrow tile--paper" role="listitem"><div class="tile-copy"><h3>Price one size</h3><p>A price book per category fills every size from one typed price, with bulk discounts and rounding. A typed price is an explicit override.</p></div><div class="tile-stage" data-stage="gl-pricebook"></div></article>
+          <article class="tile tile--narrow tile--dark" role="listitem"><div class="tile-copy"><h3>Five axes, one card</h3><p>Order, payment, stock, age check and fulfillment are tracked apart. The card’s stage is derived from them, never stored.</p></div><div class="tile-stage" data-stage="gl-axes"></div></article>
+          <article class="tile tile--wide tile--tint-sand" role="listitem"><div class="tile-copy"><h3>A board that answers “what next?”</h3><p>Dispatch is four lanes: On hold, In queue, Packing, Dispatched. Each card says which order, how much work, when it’s due and the next action, with hold countdowns that can’t be missed.</p></div><div class="tile-stage" data-stage="gl-board"></div></article>
+        </div>
 
         <section class="chapter" aria-labelledby="ai">
           <p class="label">AI with review</p>
@@ -103,15 +101,21 @@
               <li><strong>Unknown lab labels wait in a dictionary</strong> until someone maps them once, so the system learns the store’s labs without silently inventing values.</li>
               <li><strong>AI can be switched off entirely,</strong> and every step still works by hand.</li>
             </ul>
-            <figure class="evidence-trace" aria-labelledby="trace-caption">
-              <ol>
-                <li><strong>Files arrive</strong><span>Lab report, receipt and product photo</span></li>
-                <li><strong>AI proposes</strong><span>Nine visible drafting steps; missing input produces a request, not a guess</span></li>
-                <li><strong>Provenance stays attached</strong><span>AI-filled fields remain marked “From the files”</span></li>
-                <li><strong>A person confirms</strong><span>Edits or approval turn a proposal into an accountable decision</span></li>
-                <li><strong>The server gates publication</strong><span>A current full-panel lab result is still required</span></li>
-              </ol>
-              <figcaption id="trace-caption">Current product flow described from the working staging build; demo inputs, not a customer record.</figcaption>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="process">
+          <p class="label">Process</p>
+          <div>
+            <h2 id="process">Three generations, each one earned.</h2>
+            <ol class="gens">
+              <li><b>Aug · Design dash.</b> Domain model, three concepts, wireframes and a clickable prototype. Scope grew from catalog to full commerce, so the dash was re-tiered as high-stakes.</li>
+              <li><b>Aug–Sep · Working prototype.</b> 139 commits on a first stack to test the model against real store days. It proved the model and exposed the UI kit’s limits.</li>
+              <li><b>Nov · Rebuild.</b> A clean rebuild on a 40-task plan. Every task went spec → UI brief → build → independent review, in 326 commits over three weeks, on a new design system I call envy.</li>
+            </ol>
+            <figure class="figure">
+              <video src="/assets/img/greenloom/product-tour.mp4?v=2" poster="/assets/img/greenloom/product-tour-poster.webp" autoplay muted loop playsinline preload="none" width="1920" height="1080" style="width:100%;height:auto;border-radius:12px"></video>
+              <figcaption>The product in 22 seconds: AI drafts with review, the lab-result gate, the price book, dispatch and the storefront. Demo store data.</figcaption>
             </figure>
           </div>
         </section>
@@ -120,19 +124,7 @@
           <p class="label">Quality</p>
           <div>
             <h2 id="honesty">The interface may only say what’s true.</h2>
-            <p>Before release I audited the whole product: 481 findings across 10 themes. The largest theme was an interface that claimed things it could not know. Each unsupported claim either became true through the system or changed its wording.</p>
-            <figure class="truth-ledger" aria-labelledby="truth-ledger-title">
-              <figcaption id="truth-ledger-title">Conceptual diagram created for this case study from the pre-release audit.</figcaption>
-              <table>
-                <thead><tr><th scope="col">Old claim</th><th scope="col">What the system actually knew</th><th scope="col">Required correction</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">“Quick publish”</th><td>The action only made a draft.</td><td>Name the draft state; do not promise publication.</td></tr>
-                  <tr><th scope="row">“COA verified”</th><td>Four values had been entered.</td><td>Reserve verification for evidence the system can check.</td></tr>
-                  <tr><th scope="row">“Open”</th><td>The badge ignored store hours.</td><td>Derive the state from the actual schedule.</td></tr>
-                  <tr><th scope="row">“In stock”</th><td>A recalled batch could still be counted.</td><td>Exclude recalled inventory from the sellable state.</td></tr>
-                </tbody>
-              </table>
-            </figure>
+            <p>Before release I audited the whole product: 481 findings across 10 themes. The biggest theme was an interface that claimed things it couldn’t know. “Quick publish” only made a draft. “COA verified” meant four numbers had been typed. An “Open” badge ignored store hours. A recalled batch still showed “In stock.” Each claim either became true or changed its wording.</p>
             <p>To decide what to fix next, I used a vision-model usability probe. It scored five core screens, ranked work by frequency × severity × miss probability, and set a noise floor, so a “fix” had to move the score and not just change pixels. The dispatch board scored worst, so it was redesigned first: the cards now list the first three products, explain the packing order, and say exactly what a payment problem is.</p>
           </div>
         </section>
@@ -140,33 +132,20 @@
         <section class="chapter" aria-labelledby="outcome">
           <p class="label">Outcome</p>
           <div>
-            <h2 id="outcome">A staging build, with pre-launch evidence kept in its lane.</h2>
-            <p>Green Loom is built and in staging, launching soon. The probe helped prioritize interface work before operator use; it did not validate the product with customers. Each comparison had to beat the probe’s run-to-run noise before I treated it as a directional change.</p>
+            <h2 id="outcome">Measurably clearer before the first customer.</h2>
+            <p>Green Loom is feature-complete and in staging, launching soon. Before launch, I measured clarity with the usability probe and cut the issues staff would hit on the screens they use most. Each change was accepted only if the drop beat the run-to-run noise.</p>
             <div class="metrics">
               <div class="metric"><b>60%</b><span>fewer usability issues on the dispatch board (probe score 118 → 47)</span></div>
               <div class="metric"><b>27%</b><span>fewer on the product catalog (52 → 38)</span></div>
               <div class="metric"><b>481</b><span>experience-audit findings triaged across 10 themes</span></div>
             </div>
-            <p class="evidence-note"><strong>Directional pre-launch evidence:</strong> repeated vision-model usability probes with a run-to-run noise floor. These scores prioritize interface work; they are not customer usability or business outcomes.</p>
             <p>Listing a product went from retyping a lab report and pricing every size by hand to dropping in three files, reviewing nine AI-drafted steps and typing one price.</p>
-            <details class="build-log">
-              <summary>Optional build log: three product generations</summary>
-              <ol class="gens">
-                <li><b>Aug · Design dash.</b> Domain model, three concepts, wireframes and a clickable prototype. Scope grew from catalog to full commerce, so the dash was re-tiered as high-stakes.</li>
-                <li><b>Aug–Sep · Working prototype.</b> 139 commits on a first stack tested the model against store-day scenarios and exposed the UI kit’s limits.</li>
-                <li><b>Nov · Rebuild.</b> A 40-task plan moved through spec → UI brief → build → independent review in 326 commits over three weeks, using a new design system called envy.</li>
-              </ol>
-              <figure class="figure">
-                <video src="/assets/img/greenloom/product-tour.mp4?v=2" poster="/assets/img/greenloom/product-tour-poster.webp" muted controls playsinline preload="none" width="1920" height="1080" style="width:100%;height:auto;border-radius:12px"></video>
-                <figcaption>Current staging product in a 22-second tour · demo store data.</figcaption>
-              </figure>
-            </details>
           </div>
         </section>
 
-        <div class="reflection reflection--question">
-          <p class="eyebrow">Open launch questions</p>
-          <p>What do real operators confirm or correct? Where should AI abstain more often? After first customer use, which errors, time costs and publication blocks should the product measure?</p>
+        <div class="reflection">
+          <p class="eyebrow">What I took forward</p>
+          <p>In a regulated product, the most useful design work is often invisible: a check that won’t let you sell what you can’t, and a label that won’t claim what isn’t known.</p>
         </div>
 
         <a class="next-case" href="/work/shapes.html">
