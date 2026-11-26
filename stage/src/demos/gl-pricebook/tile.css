@@ -1,24 +1,25 @@
 .gp .ss-stage { font-size: 13px; overflow: hidden; }
-.gp-panel { left: 12px; top: 20px; width: 316px; height: 330px; padding: 0 10px; }
+.gp-panel { left: 12px; top: 20px; width: 316px; height: 330px; padding: 0 8px; }
 .gp-title { height: 52px; display: flex; align-items: center; font-size: 16px; font-weight: 600; }
-.gp-grid { display: grid; grid-template-columns: 54px 48px repeat(3, 1fr); align-items: center; column-gap: 4px; }
+.gp-grid { display: grid; grid-template-columns: 62px 44px repeat(3, minmax(0, 1fr)); align-items: center; column-gap: 4px; }
 .gp-head { height: 28px; font-size: 13px; font-weight: 600; color: var(--gl-mute); border-bottom: 1px solid var(--gl-line); }
 .gp-head span:not(:first-child) { text-align: right; padding-right: 2px; }
-.gp-head span:nth-child(2) { text-align: center; padding: 0; }
+.gp-head span:nth-child(2) { text-align: left; padding: 0 0 0 4px; }
 .gp-row { height: 72px; border-bottom: 1px solid var(--gl-line); }
-.gp-tier { font-size: 13px; font-weight: 500; }
-.gp-box { height: 34px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 6px; background: #f7f9f8; box-shadow: inset 0 0 0 1px var(--gl-line); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; transition: box-shadow .25s var(--ease), background-color .25s var(--ease); }
+.gp-tier { font-size: 13px; font-weight: 500; white-space: nowrap; }
+.gp-box { height: 34px; display: flex; align-items: center; justify-content: flex-start; padding-left: 12px; gap: 1px; border-radius: 6px; background: #f7f9f8; box-shadow: inset 0 0 0 1px var(--gl-line); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0; transition: box-shadow .25s var(--ease), background-color .25s var(--ease); }
 .gp-box[data-focus] { background: #fff; box-shadow: inset 0 0 0 2px var(--gl-jade); }
 .gp-box--st { color: var(--gl-mute); }
-.gp-cell { height: 56px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 2px; padding: 0 2px; border-radius: 6px; font-size: 13px; line-height: 14px; color: #a6aca8; transition: background-color .35s var(--ease), color .35s var(--ease), box-shadow .25s var(--ease); font-variant-numeric: tabular-nums; }
-.gp-cell b { position: relative; display: block; width: 100%; height: 14px; font-weight: 600; }
-.gp-cell b span { position: absolute; right: 0; top: 0; transition: opacity .3s var(--ease), transform .4s var(--ease); will-change: transform; }
-.gp-cell b .v { opacity: 0; transform: translateY(6px); }
-.gp-cell[data-on] b .v, .gp-cell--st b .v { opacity: 1; transform: none; }
-.gp-cell[data-on] b .d { opacity: 0; }
-.gp-cell--st b .d { display: none; }
+.gp-txt { white-space: pre; }
+.gp-caret { width: 1.5px; height: 16px; background: var(--gl-ink); opacity: 0; }
+.gp-caret[data-on] { opacity: 1; animation: gp-blink 1s steps(2, start) infinite; }
+@keyframes gp-blink { 50% { opacity: 0; } }
+.gp-cell { height: 56px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 2px; padding: 0; border-radius: 6px; font-size: 13px; line-height: 14px; color: #a6aca8; transition: background-color .35s var(--ease), color .35s var(--ease), box-shadow .25s var(--ease); font-variant-numeric: tabular-nums; }
+.gp-cell b { display: block; font-weight: 600; white-space: nowrap; padding-right: 4px; }
+.gp-cell .gp-tag { padding-right: 2px; }
 .gp-cell[data-on] { background: var(--gl-jade-bg); color: var(--gl-ink); }
 .gp-cell[data-focus] { background: #fff; box-shadow: inset 0 0 0 2px var(--gl-jade); }
 .gp-cell--st { color: var(--gl-ink); }
-.gp-tag { font-style: normal; font-size: 13px; font-weight: 500; line-height: 14px; color: var(--gl-jade-d); opacity: 0; transform: translateY(4px); transition: opacity .3s var(--ease), transform .4s var(--ease); height: 14px; will-change: transform; }
-.gp-tag[data-on] { opacity: 1; transform: none; }
+.gp-tag { display: block; font-style: normal; font-size: 13px; font-weight: 500; line-height: 14px; height: 14px; white-space: nowrap; color: var(--gl-jade-d); opacity: 0; transition: opacity .3s var(--ease); }
+.gp-tag[data-on] { opacity: 1; }
+.gp-box--st { padding-left: 7px; font-size: 13px; }

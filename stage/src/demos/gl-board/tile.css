@@ -10,16 +10,16 @@
 .gb-r1 b { color: var(--gl-jade-d); font-weight: 600; }
 .gb-meta { margin-top: 2px; font-size: 13px; color: var(--gl-mute); line-height: 16px; }
 .gb-st { position: relative; height: 22px; margin-top: 4px; }
-.gb-st > * { position: absolute; left: 0; top: 0; transition: opacity .3s var(--ease), transform .45s var(--ease); will-change: transform; }
+.gb-st > * { position: absolute; left: 0; top: 0; transition: opacity .14s linear, transform .14s linear; will-change: transform; }
 .gb-st > [data-l] { opacity: 0; transform: translateY(6px); }
 .gb-line { font-size: 13px; color: var(--gl-mute); line-height: 22px; white-space: nowrap; }
 .gb-line.on { opacity: 1; position: absolute; }
 .gb-btns { position: relative; height: 28px; margin-top: 8px; }
-.gb-btns > .gb-b { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(6px); transition: opacity .3s var(--ease), transform .45s var(--ease); will-change: transform; }
+.gb-btns > .gb-b { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(6px); transition: opacity .14s linear, transform .14s linear; will-change: transform; }
 .gb-btns.static { display: flex; align-items: center; gap: 8px; }
 .gb-btns .gl-btn { height: 28px; padding: 0 10px; font-size: 13px; }
 .gb-btns em { font-style: normal; font-size: 13px; color: #a8323a; padding: 0 4px; }
-.gb-card [data-s='0'] > [data-l='0'], .gb-card [data-s='1'] > [data-l='1'], .gb-card [data-s='2'] > [data-l='2'] { opacity: 1; transform: none; }
+.gb-card [data-s='0'] > [data-l='0'], .gb-card [data-s='1'] > [data-l='1'], .gb-card [data-s='2'] > [data-l='2'] { opacity: 1; transform: none; transition: opacity .3s var(--ease) .5s, transform .45s var(--ease) .5s; }
 .gb-lane { position: absolute; top: 0; bottom: 0; background: #f7f9f8; }
 .gb-card { background: #fff; }
 .gb .gl-badge { height: 22px; }

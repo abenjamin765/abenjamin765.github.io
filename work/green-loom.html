@@ -49,7 +49,7 @@
           <div><dt>Role</dt><dd>Co-founder. I led product design end to end and built the product with an AI-assisted team of specialist agents.</dd></div>
           <div><dt>Team</dt><dd>My co-founder, plus <a href="/work/many-hats.html">Many Hats</a> agents for specs, review and QA</dd></div>
           <div><dt>Timeline</dt><dd>Aug–Nov 2026, across three generations of the product</dd></div>
-          <div><dt>Status</dt><dd>Built and in staging: admin and storefront, 732 automated tests, launching soon</dd></div>
+          <div><dt>Status</dt><dd>Built and in staging, launching soon</dd></div>
         </dl>
 
         <section class="chapter" aria-labelledby="problem">
@@ -125,24 +125,21 @@
           <div>
             <h2 id="honesty">The interface may only say what’s true.</h2>
             <p>Before release I audited the whole product: 481 findings across 10 themes. The biggest theme was an interface that claimed things it couldn’t know. “Quick publish” only made a draft. “COA verified” meant four numbers had been typed. An “Open” badge ignored store hours. A recalled batch still showed “In stock.” Each claim either became true or changed its wording.</p>
-            <p>To decide what to fix next, I used a vision-model usability probe. It scored five core screens, ranked work by frequency × severity × miss probability, and set a noise floor, so a “fix” had to move the score and not just change pixels. The dispatch board scored worst, so it was redesigned first.</p>
-            <figure class="figure breakout">
-              <div class="pair"><img src="/assets/img/greenloom/dispatch-before.webp" alt="Dispatch board before: order cards without payment status, holds shown inconsistently." loading="lazy" width="1200" height="540"><img src="/assets/img/greenloom/dispatch-after.webp" alt="Dispatch board after: each card shows payment, stage badges and hold countdown pills." loading="lazy" width="1200" height="540"></div>
-              <figcaption>Dispatch board before and after the probe’s first round. Cards gained payment status, consistent hold countdowns and stage badges. Demo data.</figcaption>
-            </figure>
+            <p>To decide what to fix next, I used a vision-model usability probe. It scored five core screens, ranked work by frequency × severity × miss probability, and set a noise floor, so a “fix” had to move the score and not just change pixels. The dispatch board scored worst, so it was redesigned first: the cards now list the first three products, explain the packing order, and say exactly what a payment problem is.</p>
           </div>
         </section>
 
         <section class="chapter" aria-labelledby="outcome">
           <p class="label">Outcome</p>
           <div>
-            <h2 id="outcome">Built, tested and ready to launch.</h2>
-            <p>Green Loom is feature-complete and in staging, launching soon. It has a store admin with 66 screens and a store-scoped online storefront with a four-stage checkout and tokenized order tracking.</p>
+            <h2 id="outcome">Measurably clearer before the first customer.</h2>
+            <p>Green Loom is feature-complete and in staging, launching soon. Before launch, I measured clarity with the usability probe and cut the issues staff would hit on the screens they use most. Each change was accepted only if the drop beat the run-to-run noise.</p>
             <div class="metrics">
-              <div class="metric"><b>732</b><span>automated tests: 505 unit, database and row-level security tests, and 227 end-to-end and accessibility tests</span></div>
-              <div class="metric"><b>481</b><span>audit findings triaged before release</span></div>
-              <div class="metric"><b>3</b><span>generations, from design dash to production-ready rebuild</span></div>
+              <div class="metric"><b>60%</b><span>fewer usability issues on the dispatch board (probe score 118 → 47)</span></div>
+              <div class="metric"><b>27%</b><span>fewer on the product catalog (52 → 38)</span></div>
+              <div class="metric"><b>481</b><span>experience-audit findings triaged across 10 themes</span></div>
             </div>
+            <p>Listing a product went from retyping a lab report and pricing every size by hand to dropping in three files, reviewing nine AI-drafted steps and typing one price.</p>
           </div>
         </section>
 
