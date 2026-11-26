@@ -1,17 +1,23 @@
-/* Green Loom look: warm paper, near-black chrome, one blue action, green/red status. */
-.gl { --ease: cubic-bezier(0.23, 1, 0.32, 1); --gl-ink: #151613; --gl-mute: #6a6d63; --gl-bg: #fbfbf6; --gl-line: #e3e3da; --gl-blue: #2d55e8; --gl-green: #1f7a46; --gl-green-bg: #e3f2e8; --gl-red: #b3261e; --gl-red-bg: #fbe6e3; font-family: Inter, system-ui, sans-serif; color: var(--gl-ink); }
+/* Green Loom (Radix Themes): jade accent, sage grays, black admin bar, Inter. */
+.gl { --ease: cubic-bezier(0.23, 1, 0.32, 1); --gl-ink: #1c2420; --gl-mute: #68706b; --gl-line: #dde2df; --gl-bg: #f7f9f8; --gl-jade: #29a383; --gl-jade-d: #1f7f66; --gl-jade-bg: #e4f5ee; --gl-blue: #0b68cb; --gl-blue-bg: #e6f1fd; --gl-amber: #8a5200; --gl-amber-bg: #fdecc8; --gl-red: #c1272d; --gl-red-bg: #fde7e7; font-family: Inter, system-ui, sans-serif; color: var(--gl-ink); }
 .gl * { box-sizing: border-box; }
 .gl b { font-weight: 600; }
-.gl-card { position: absolute; background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px rgba(21,22,19,.08), 0 18px 44px rgba(21,22,19,.14); overflow: hidden; }
-.gl-thumb { display: grid; place-items: center; flex: none; border-radius: 12px; background: linear-gradient(145deg, #f8dfc4, #f2b98f); color: #8a4a1c; }
-.gl-btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; border-radius: 10px; background: var(--gl-blue); color: #fff; font-size: 15px; font-weight: 600; white-space: nowrap; transition: transform .15s var(--ease), background-color .2s; }
-.gl-btn[data-hover] { background: #2447cc; }
-.gl-btn--ghost { background: transparent; color: var(--gl-mute); font-weight: 500; padding: 0 10px; }
-.gl-pill { position: relative; display: inline-block; height: 32px; border-radius: 16px; font-size: 14px; font-weight: 600; line-height: 32px; background: var(--gl-green-bg); color: var(--gl-green); transition: width .5s var(--ease), background-color .3s var(--ease), color .3s var(--ease); overflow: hidden; white-space: nowrap; }
-.gl-pill[data-bad] { background: var(--gl-red-bg); color: var(--gl-red); }
-.gl-pill span { position: absolute; left: 14px; top: 0; transition: opacity .25s var(--ease), transform .4s var(--ease); }
-.gl-pill .gl-pill__a { opacity: 1; }
-.gl-pill .gl-pill__b { opacity: 0; transform: translateY(8px); }
-.gl-pill[data-bad] .gl-pill__a { opacity: 0; transform: translateY(-8px); }
-.gl-pill[data-bad] .gl-pill__b { opacity: 1; transform: none; }
-.gl-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 8px; }
+.gl-panel { position: absolute; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px rgba(28,36,32,.08), 0 18px 44px rgba(28,36,32,.14); overflow: hidden; }
+.gl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 6px; background: var(--gl-jade); color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; transition: background-color .2s var(--ease), color .2s var(--ease), opacity .2s var(--ease); }
+.gl-btn--soft { background: var(--gl-jade-bg); color: var(--gl-jade-d); }
+.gl-btn--off { background: #eceeed; color: #9aa09c; }
+.gl-btn--line { background: #fff; color: var(--gl-jade-d); box-shadow: inset 0 0 0 1px #b5dccd; }
+.gl-btn--ghost { background: transparent; color: var(--gl-mute); padding: 0 8px; }
+.gl-badge { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 6px; font-size: 13px; font-weight: 500; background: var(--gl-jade-bg); color: var(--gl-jade-d); white-space: nowrap; }
+.gl-badge--blue { background: var(--gl-blue-bg); color: var(--gl-blue); }
+.gl-badge--amber { background: var(--gl-amber-bg); color: var(--gl-amber); }
+.gl-badge--red { background: var(--gl-red-bg); color: var(--gl-red); }
+.gl-badge--gray { background: #eceeed; color: var(--gl-mute); }
+.gl-spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #cfd5d1; border-top-color: var(--gl-jade); animation: gl-spin .8s linear infinite; }
+@keyframes gl-spin { to { transform: rotate(360deg); } }
+/* A value that changes in place: stacked layers, one visible */
+.gl-swap { position: relative; display: inline-block; }
+.gl-swap > * { position: absolute; left: 0; top: 0; white-space: nowrap; transition: opacity .3s var(--ease), transform .45s var(--ease); will-change: transform; }
+.gl-swap > :first-child { position: relative; }
+.gl-swap > [data-hide] { opacity: 0; transform: translateY(8px); pointer-events: none; }
+.gl-swap > [data-gone] { opacity: 0; transform: translateY(-8px); }

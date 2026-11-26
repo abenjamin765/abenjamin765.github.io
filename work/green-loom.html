@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Green Loom · A catalog with clear boundaries · Aaron Benjamin</title>
-  <meta name="description" content="How I separated product identity, lab evidence, store offers and stock in Green Loom’s catalog, so an expired certificate blocks a listing without rebuilding the product.">
+  <title>Green Loom · A regulated retail platform, designed and built end to end · Aaron Benjamin</title>
+  <meta name="description" content="How I designed and built Green Loom: an AI-assisted catalog with human review, a lab-certificate publication gate, a four-lane dispatch board and a shopper storefront for regulated hemp retail.">
   <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="Green Loom · A catalog with clear boundaries · Aaron Benjamin">
-  <meta property="og:description" content="How I separated product identity, lab evidence, store offers and stock in Green Loom’s catalog, so an expired certificate blocks a listing without rebuilding the product.">
+  <meta property="og:title" content="Green Loom · A regulated retail platform, designed and built end to end · Aaron Benjamin">
+  <meta property="og:description" content="How I designed and built Green Loom: an AI-assisted catalog with human review, a lab-certificate publication gate, a four-lane dispatch board and a shopper storefront for regulated hemp retail.">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://www.aaronbenjamin.design/assets/og/green-loom.png">
   <meta property="og:image:width" content="1200">
@@ -37,40 +37,42 @@
   <main id="main" tabindex="-1">
     <article>
       <header class="wrap case-hero">
-        <p class="eyebrow">Green Loom · Retail catalog</p>
-        <h1>Block the listing. Keep the product.</h1>
-        <p class="deck">At Green Loom, an expired lab certificate should stop a store listing without making an operator rebuild the product. As co-founder, I separated product identity, store offers, stock and lab evidence, so the operator updates only the fact that changed.</p>
+        <p class="eyebrow">Green Loom · Co-founder · Built and in staging</p>
+        <h1>One system to run a regulated hemp store.</h1>
+        <p class="deck">Hemp retailers juggle a web store, spreadsheets, lab certificates and a group chat for deliveries. With my co-founder, I designed and built Green Loom: a store admin and online storefront where AI drafts the catalog, lab evidence gates what can be sold, and every order is tracked across payment, stock and delivery.</p>
       </header>
 
       <div class="wrap hero-stage"><div data-stage="gl-hero" class="stage-slot"></div></div>
 
       <div class="wrap">
         <dl class="snapshot">
-          <div><dt>Role</dt><dd>Co-founder. I designed the catalog model, operator workflows, wireframes and schema direction.</dd></div>
-          <div><dt>Team</dt><dd>Green Loom’s founding team. A concept with fictional product and store data.</dd></div>
-          <div><dt>Timeline</dt><dd>Wireframe baseline approved September 2026; the application is still in development</dd></div>
-          <div><dt>Outcome</dt><dd>Catalog controls complete: working COA import, automatic publication blocks and a published schema</dd></div>
+          <div><dt>Role</dt><dd>Co-founder. I led product design end to end and built the product with an AI-assisted team of specialist agents.</dd></div>
+          <div><dt>Team</dt><dd>My co-founder, plus <a href="/work/many-hats.html">Many Hats</a> agents for specs, review and QA</dd></div>
+          <div><dt>Timeline</dt><dd>Aug–Nov 2026, across three generations of the product</dd></div>
+          <div><dt>Status</dt><dd>Built and in staging: admin and storefront, 732 automated tests, launching soon</dd></div>
         </dl>
 
         <section class="chapter" aria-labelledby="problem">
           <p class="label">The problem</p>
           <div>
-            <h2 id="problem">Early catalog concepts mixed facts with different sources and lifecycles.</h2>
-            <p>Product content, store prices, quantities and lab evidence all lived together. Potency looked editable, even though it came from a lab result. Walking through the workflow and wireframes showed how many facts were sharing one record.</p>
-            <figure class="spot"><img src="/newsite/img/work/illustrated/green-loom-hero-v2.webp" alt="Illustration of a product, its lab certificate and a store shelf listing, each held as its own record." loading="lazy" width="1983" height="793"></figure>
-            <p>The historical Georgia consumable-hemp launch scope supplied the product-form, testing-evidence and labeling constraints for the publication checks.</p>
+            <h2 id="problem">The store ran on workarounds, and the rules were strict.</h2>
+            <figure class="spot"><img src="/newsite/img/work/illustrated/green-loom-hero-v2.webp" alt="Illustration of a product connected to its lab certificate, price, package and shelf listing." loading="lazy" width="1983" height="793"></figure>
+            <p>A Georgia hemp retailer sells products whose legality depends on paperwork. Every batch needs a current lab certificate, every buyer must be 21 or older, and delivery is limited to certain zones and hours. Their e-commerce plugin knew none of that, so staff kept the rules in their heads and in spreadsheets.</p>
+            <p>Listing one product meant retyping a lab report, writing copy, pricing every size and hoping the certificate hadn’t expired. Orders arrived in one place, payments in another, and deliveries were coordinated by text.</p>
+            <p class="pullquote">The software made it easy to sell something you weren’t allowed to sell.</p>
+            <p>The design problem was bigger than a nicer admin. The product had to carry the rules, so staff could move fast without carrying the risk.</p>
           </div>
         </section>
 
         <section class="chapter" aria-labelledby="options">
           <p class="label">Options explored</p>
           <div>
-            <h2 id="options">Three ways into the catalog.</h2>
-            <p>We compared browsing by record type, a guided launchpad and a queue of work spanning the catalog. A first-time operator and a returning one need different starting points.</p>
+            <h2 id="options">Three concepts for the operator workspace.</h2>
+            <p>In a design dash with my co-founder, we modeled the domain first: 17 object guides and 33 recorded decisions, from “a menu item is really a Listing” to “stock lives apart from the listing.” Then we sketched three directions and pressure-tested them against real store days.</p>
             <div class="options">
-              <div class="option"><span class="verdict">Dropped</span><div><strong>Browse by record type</strong>It makes the model visible, but asks a new operator to already know where to start.</div></div>
-              <div class="option"><span class="verdict">Dropped</span><div><strong>A queue of work across the catalog</strong>One list for everything that needs attention, but it gave first publication no sequence.</div></div>
-              <div class="option chosen"><span class="verdict">Chosen</span><div><strong>Guided setup, plus direct workspaces</strong>Guided setup for the first publication. Catalog and inventory workspaces for returning operators, so they don’t repeat it. Both use the same records.</div></div>
+              <div class="option"><span class="verdict">Dropped</span><div><strong>Journey launchpad</strong>A guided home that walks staff through tasks. Friendly on day one, but slow for the people who use it all day.</div></div>
+              <div class="option"><span class="verdict">Dropped</span><div><strong>Queue-first command center</strong>Everything as a to-do list. Great for orders, but it hid the catalog structure the rules depend on.</div></div>
+              <div class="option chosen"><span class="verdict">Chosen</span><div><strong>Object-first, dual-speed</strong>Products, lab results, listings and orders are first-class records. New staff get a guided path to a first publication, and experienced staff go straight to the record.</div></div>
             </div>
           </div>
         </section>
@@ -78,24 +80,55 @@
         <section class="chapter decisions" aria-labelledby="decisions">
           <p class="label">Key decisions</p>
           <div>
-            <h2 id="decisions">Give each change an explicit home.</h2>
+            <h2 id="decisions">Put the rules in the product, not in people’s heads.</h2>
           </div>
         </section>
         <div class="bento" role="list">
-          <article class="tile tile--wide tile--tint-blue" role="listitem"><div class="tile-copy"><h3>Evidence gets its own record</h3><p>I considered keeping certificate fields on the product. Instead a Lab Result carries its own validity period, so an expiry blocks the listing and leaves the product intact.</p></div><div class="tile-stage" data-stage="gl-evidence"></div></article>
-          <article class="tile tile--narrow tile--paper" role="listitem"><div class="tile-copy"><h3>One change, one record</h3><p>Product, Variant, Listing, Inventory and Lab Result. A stock count touches only Inventory.</p></div><div class="tile-stage" data-stage="gl-records"></div></article>
-          <article class="tile tile--narrow tile--dark" role="listitem"><div class="tile-copy"><h3>Guided first, direct after</h3><p>One path walks a new operator to a first publication. Returning operators go straight to the item.</p></div><div class="tile-stage" data-stage="gl-paths"></div></article>
-          <article class="tile tile--wide tile--tint-sand" role="listitem"><div class="tile-copy"><h3>Exchange data, not the workspace</h3><p>We published a versioned schema with a neutral core and a Georgia hemp profile. I kept it apart from the operator’s records, so the interface doesn’t have to mirror an import file.</p></div><div class="tile-stage" data-stage="gl-schema"></div></article>
+          <article class="tile tile--wide tile--tint-blue" role="listitem"><div class="tile-copy"><h3>Lab evidence gates publishing</h3><p>A listing can’t go live without a current, full-panel lab result, and the check runs on the server. Potency is derived from the lab values, never typed in.</p></div><div class="tile-stage" data-stage="gl-gate"></div></article>
+          <article class="tile tile--narrow tile--paper" role="listitem"><div class="tile-copy"><h3>Price one size</h3><p>A price book per category fills every size from one typed price, with bulk discounts and rounding. A typed price is an explicit override.</p></div><div class="tile-stage" data-stage="gl-pricebook"></div></article>
+          <article class="tile tile--narrow tile--dark" role="listitem"><div class="tile-copy"><h3>Five axes, one card</h3><p>Order, payment, stock, age check and fulfillment are tracked apart. The card’s stage is derived from them, never stored.</p></div><div class="tile-stage" data-stage="gl-axes"></div></article>
+          <article class="tile tile--wide tile--tint-sand" role="listitem"><div class="tile-copy"><h3>A board that answers “what next?”</h3><p>Dispatch is four lanes: On hold, In queue, Packing, Dispatched. Each card says which order, how much work, when it’s due and the next action, with hold countdowns that can’t be missed.</p></div><div class="tile-stage" data-stage="gl-board"></div></article>
         </div>
 
-        <section class="chapter" aria-labelledby="evidence">
-          <p class="label">Wireframe</p>
+        <section class="chapter" aria-labelledby="ai">
+          <p class="label">AI with review</p>
           <div>
-            <h2 id="evidence">Publication readiness, read at a glance.</h2>
-            <p>The Lab tab shows whether a COA is imported, whether the result passed, which variants it covers and whether the public link needs a check. Recovery has a clear target: review replacement evidence, link it to the product or variant, then check the listing again.</p>
+            <h2 id="ai">AI drafts the listing. A person decides what’s true.</h2>
+            <p>“Add with AI” turns a lab report, a receipt and a product photo into a draft listing through nine visible steps: read the label, read the lab report, read the receipt, research the strain, profile, short and long description, tags, photo text.</p>
+            <ul>
+              <li><strong>Each step refuses until its input exists</strong> and says what it needs, instead of guessing.</li>
+              <li><strong>AI-filled fields stay marked “From the files”</strong> until a person edits or confirms them.</li>
+              <li><strong>Unknown lab labels wait in a dictionary</strong> until someone maps them once, so the system learns the store’s labs without silently inventing values.</li>
+              <li><strong>AI can be switched off entirely,</strong> and every step still works by hand.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="process">
+          <p class="label">Process</p>
+          <div>
+            <h2 id="process">Three generations, each one earned.</h2>
+            <ol class="gens">
+              <li><b>Aug · Design dash.</b> Domain model, three concepts, wireframes and a clickable prototype. Scope grew from catalog to full commerce, so the dash was re-tiered as high-stakes.</li>
+              <li><b>Aug–Sep · Working prototype.</b> 139 commits on a first stack to test the model against real store days. It proved the model and exposed the UI kit’s limits.</li>
+              <li><b>Nov · Rebuild.</b> A clean rebuild on a 40-task plan. Every task went spec → UI brief → build → independent review, in 326 commits over three weeks, on a new design system I call envy.</li>
+            </ol>
             <figure class="figure">
-              <img src="/newsite/assets/img/folio/project--green-loom/responsive/wireframe-evidence.png-1260.webp" width="1260" height="760" loading="lazy" alt="Catalog wireframe of a product’s Lab tab showing publication readiness: COA imported, overall result, variant coverage and public link.">
-              <figcaption>Original project wireframe, September 2026. Sample data.</figcaption>
+              <video src="/assets/img/greenloom/product-tour.mp4" poster="/assets/img/greenloom/product-tour-poster.webp" autoplay muted loop playsinline preload="none" width="1920" height="1080" style="width:100%;height:auto;border-radius:12px"></video>
+              <figcaption>The product in 20 seconds: drop in the files, price one size, track the order. Demo store data.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="honesty">
+          <p class="label">Quality</p>
+          <div>
+            <h2 id="honesty">The interface may only say what’s true.</h2>
+            <p>Before release I audited the whole product: 481 findings across 10 themes. The biggest theme was an interface that claimed things it couldn’t know. “Quick publish” only made a draft. “COA verified” meant four numbers had been typed. An “Open” badge ignored store hours. A recalled batch still showed “In stock.” Each claim either became true or changed its wording.</p>
+            <p>To decide what to fix next, I used a vision-model usability probe. It scored five core screens, ranked work by frequency × severity × miss probability, and set a noise floor, so a “fix” had to move the score and not just change pixels. The dispatch board scored worst, so it was redesigned first.</p>
+            <figure class="figure breakout">
+              <div class="pair"><img src="/assets/img/greenloom/dispatch-before.webp" alt="Dispatch board before: order cards without payment status, holds shown inconsistently." loading="lazy" width="1200" height="540"><img src="/assets/img/greenloom/dispatch-after.webp" alt="Dispatch board after: each card shows payment, stage badges and hold countdown pills." loading="lazy" width="1200" height="540"></div>
+              <figcaption>Dispatch board before and after the probe’s first round. Cards gained payment status, consistent hold countdowns and stage badges. Demo data.</figcaption>
             </figure>
           </div>
         </section>
@@ -103,24 +136,24 @@
         <section class="chapter" aria-labelledby="outcome">
           <p class="label">Outcome</p>
           <div>
-            <h2 id="outcome">Catalog controls are done. The application keeps growing.</h2>
-            <p>The catalog flow has working COA import and automatic publication blocks for missing or expired evidence. Order management and the storefront are still in development. Next I’ll test whether operators can resolve an evidence blocker and change stock while keeping track of the record they’re editing.</p>
+            <h2 id="outcome">Built, tested and ready to launch.</h2>
+            <p>Green Loom is feature-complete and in staging, launching soon. It has a store admin with 66 screens and a store-scoped online storefront with a four-stage checkout and tokenized order tracking.</p>
             <div class="metrics">
-              <div class="metric"><b>5</b><span>records, each owning one kind of change</span></div>
-              <div class="metric"><b>2</b><span>paths into the same catalog: guided and direct</span></div>
-              <div class="metric"><b>1</b><span>published, versioned schema with a Georgia hemp profile</span></div>
+              <div class="metric"><b>732</b><span>automated tests: 505 unit, database and row-level security tests, and 227 end-to-end and accessibility tests</span></div>
+              <div class="metric"><b>481</b><span>audit findings triaged before release</span></div>
+              <div class="metric"><b>3</b><span>generations, from design dash to production-ready rebuild</span></div>
             </div>
           </div>
         </section>
 
         <div class="reflection">
           <p class="eyebrow">What I took forward</p>
-          <p>The most useful boundary was the one that let an operator change a fact without rebuilding everything around it.</p>
+          <p>In a regulated product, the most useful design work is often invisible: a check that won’t let you sell what you can’t, and a label that won’t claim what isn’t known.</p>
         </div>
 
-        <a class="next-case" href="/work/home-depot-design-leadership.html">
-          <p class="eyebrow">Next case · The Home Depot</p>
-          <h2>Give designers a place to practice leadership.</h2>
+        <a class="next-case" href="/work/shapes.html">
+          <p class="eyebrow">Next case · Shapes</p>
+          <h2>A design system that documents the product, not just the UI.</h2>
         </a>
       </div>
     </article>

@@ -13,7 +13,7 @@ const pages = {
   'indeed-job-refresh': ['Indeed · Job Refresh', 'Renew a job post without posting it twice.', ill('indeed-job-refresh-hero-v2.webp')],
   'curbside-pickup': ['The Home Depot · Curbside pickup', 'Stay in the car. The store knows you’re here.', ill('curbside-pickup-hero-v3.webp')],
   'a-to-z-first-claim': ['Amazon · Seller Central', 'Turn a first claim into a lesson, not a support call.', ill('a-to-z-first-claim-hero-v2.webp')],
-  'green-loom': ['Green Loom · Retail catalog', 'Block the listing. Keep the product.', ill('green-loom-hero-v2.webp')],
+  'green-loom': ['Green Loom · Co-founder', 'One system to run a regulated hemp store.', ill('green-loom-hero-v2.webp')],
   'home-depot-design-leadership': ['The Home Depot · UX MEOW', 'Give designers a place to practice leadership.', ill('home-depot-design-leadership-hero-v2.webp')],
 }
 
