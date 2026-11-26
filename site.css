@@ -139,8 +139,10 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .metric b { display: block; font: 600 clamp(40px, 5vw, 56px)/1 var(--sans); letter-spacing: -0.035em; }
 .metric span { display: block; margin-top: 10px; font-size: 15px; color: var(--ink-2); }
 
-.chapter { display: grid; grid-template-columns: 220px minmax(0, var(--text)); gap: 16px 64px; padding-block: clamp(40px, 6vw, 72px); }
-.chapter > .label { font: 500 12px/1.6 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 10px; }
+.chapter { padding-block: clamp(40px, 6vw, 72px); }
+.chapter > div { max-width: var(--text); }
+/* Section labels are kept in the markup for structure but not shown. */
+.chapter > .label { display: none; }
 .chapter h2 { font-size: clamp(28px, 3.2vw, 40px); margin-bottom: 24px; }
 .chapter h3 { font-family: var(--sans); font-size: 17px; font-weight: 600; letter-spacing: 0; margin: 32px 0 8px; }
 .chapter ul, .chapter ol { padding-left: 1.2em; }
@@ -175,14 +177,13 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 /* Interactive prototypes break out of the text column to the full content width. */
 @media (min-width: 861px) {
   .chapter .markdown-demo, .chapter .assignment-comparison, .chapter .breakout {
-    margin-left: -284px; width: calc(100% + 284px); max-width: none;
+    width: min(calc(var(--wide) - 2 * var(--gutter)), calc(100vw - 2 * var(--gutter))); max-width: none;
   }
 }
 
 /* Responsive */
 @media (max-width: 860px) {
-  .case-card-body, .about, .chapter { grid-template-columns: 1fr; }
-  .chapter { gap: 8px; }
+  .case-card-body, .about { grid-template-columns: 1fr; }
   .snapshot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .metrics { grid-template-columns: 1fr; }
   .more a { grid-template-columns: 1fr auto; gap: 4px 16px; }
