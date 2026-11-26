@@ -20,10 +20,11 @@
 
 /* Price: $50.00 gets struck, "each" hands over to "$45.00 each" in the same slot */
 .px-price { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; line-height: 1.3; font-variant-numeric: tabular-nums; }
-.px-slot { display: inline-grid; }
-.px-slot > * { grid-area: 1 / 1; }
-.px-each { font-size: 16px; color: #767676; transition: opacity 0.12s ease; }
-.px-new { opacity: 0; transform: translateY(6px); transition: opacity 0.12s ease, transform 0.12s ease; will-change: transform; }
+/* "$45.00 each" stays in flow and sets the line; resting "each" overlays it in the same 20px line box, so both share one baseline. */
+.px-slot { position: relative; display: inline-block; }
+.px-each { position: absolute; left: 0; top: 0; white-space: nowrap; transition: opacity 0.12s ease; }
+.px-each i { font-style: normal; font-size: 16px; color: #767676; }
+.px-new { opacity: 0; transform: translateX(6px); transition: opacity 0.12s ease, transform 0.12s ease; will-change: transform; }
 .px-new b { font-weight: 600; }
 .px-new i { font-style: normal; font-size: 16px; color: #767676; }
 .px-price[data-md] .px-each { opacity: 0; }
@@ -41,7 +42,14 @@
 .oc .ss-field__placeholder { color: #8a8a8a; }
 .oc .pm-dollar { font-size: 18px; }
 /* A fixed-width value box so typing never shifts anything */
-.oc .ss-field__chars { min-width: 4.4ch; font-variant-numeric: tabular-nums; will-change: transform; }
+.oc-amt { position: relative; display: inline-flex; align-items: center; min-width: 4.6ch; height: 24px; font-variant-numeric: tabular-nums; }
+.oc-amt__ph { position: absolute; left: 4px; color: #8a8a8a; transition: opacity 0.1s ease; }
+.oc-amt__ph[data-hide] { opacity: 0; transition: none; }
+.oc-amt__v { white-space: pre; }
+.oc-amt__caret { width: 1.5px; height: 22px; margin-left: 1px; background: var(--pm-orange); opacity: 0; }
+.oc-amt__caret[data-on] { opacity: 1; animation: oc-blink 1.1s steps(1) infinite; }
+.oc-amt[data-typing] .oc-amt__caret { animation: none; }
+@keyframes oc-blink { 50% { opacity: 0; } }
 .oc-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
 .oc .pm-btn { height: 46px; font-size: 18px; }
 

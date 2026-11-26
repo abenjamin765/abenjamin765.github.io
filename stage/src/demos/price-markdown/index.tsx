@@ -14,10 +14,10 @@ import './hero.css'
 // 5.00 typed; Apply morphs to "Applied"; the card folds back to a marked-down
 // row; reset: the same menu, "Remove markdown", rolls the price back.
 
-type S = { open: boolean; menu: boolean; amount: string; typing: boolean; applied: boolean }
+type S = { open: boolean; menu: boolean; amount: string; typing: boolean; focus: boolean; applied: boolean }
 
-const initial: S = { open: false, menu: false, amount: '', typing: false, applied: false }
-const poster: S = { open: true, menu: false, amount: '5.00', typing: false, applied: false }
+const initial: S = { open: false, menu: false, amount: '', typing: false, focus: false, applied: false }
+const poster: S = { open: true, menu: false, amount: '5.00', typing: false, focus: true, applied: false }
 
 const GEO: Record<Layout, { l: number; t: number; w: number; hRow: number; hOpen: number; stageH: number; rest: { x: number; y: number } }> = {
   wide: { l: 200, t: 20, w: 560, hRow: 184, hOpen: 440, stageH: 480, rest: { x: 850, y: 330 } },
@@ -42,15 +42,15 @@ async function script(a: Act<S>) {
   // 1.6: the card opens; 2.6: the amount
   await a.wait(800)
   a.mark('type')
-  await a.click('amount')
-  await a.set({ typing: true })
-  await a.type('amount', '5.00', { interval: 130 })
+  await a.click({ at: 'amount', x: 0.85, y: 0.5 })
+  await a.set({ focus: true, typing: true })
+  await a.type('amount', '5.00', { interval: 90 })
   await a.set({ typing: false })
   await a.wait(1200)
   // 4.0: Apply, the same button confirms on itself; 4.4: the card folds back
   a.mark('apply')
   await a.click({ at: 'apply', x: 0.9, y: 0.8 })
-  await a.set({ applied: true })
+  await a.set({ applied: true, focus: false })
   await a.wait(400)
   await a.set({ open: false })
   await a.move(rest, { duration: 500 })
@@ -75,7 +75,7 @@ function Price({ md }: { md: boolean }) {
     <div className="px-price" data-md={md || undefined}>
       <span className="pm-was" data-struck={md || undefined}>$50.00</span>
       <span className="px-slot">
-        <span className="px-each">each</span>
+        <span className="px-each"><i>each</i></span>
         <span className="px-new"><b>$45.00</b> <i>each</i></span>
       </span>
     </div>
@@ -106,7 +106,7 @@ export default function PriceMarkdown() {
         return (
           <>
             <div className="oc" data-layout={layout} style={{ left: g.l, top: openTop, width: g.w, height: s.open ? g.hOpen : g.hRow, transform: s.open ? 'none' : `translateY(${closedShift}px)` }}>
-              <div className="oc-head">
+              <div className="oc-head" style={{ height: g.hRow }}>
                 <Thumb src={PHOTO.bulb} size={compact ? 64 : 84} alt="Philips Hue bulb" />
                 <div className="oc-info">
                   <div className="pm-sku">SKU 1006 217 524</div>
@@ -121,7 +121,17 @@ export default function PriceMarkdown() {
               <div className="oc-form" data-open={s.open || undefined}>
                 <Field label="Reason for Markdown" value="6 - Damaged" trailing={<Chev />} />
                 <div className="oc-pair">
-                  <Field label="Amount" value={s.amount} focused={s.typing} placeholder="0.00" leading={<span className="pm-dollar">$</span>} box={{ 'data-target': 'amount' }} />
+                  <div className="ss-field" data-focused={s.focus || undefined}>
+                    <span className="ss-field__label">Amount</span>
+                    <div className="ss-field__box" data-target="amount" data-cursor="ibeam">
+                      <span className="pm-dollar">$</span>
+                      <span className="oc-amt" data-typing={s.typing || undefined}>
+                        <span className="oc-amt__ph" data-hide={s.amount ? true : undefined}>0.00</span>
+                        <span className="oc-amt__v">{s.amount}</span>
+                        <span className="oc-amt__caret" data-on={s.focus || undefined} />
+                      </span>
+                    </div>
+                  </div>
                   <Field label="Qty (of 6)" value="6" />
                 </div>
                 <div className="oc-foot">
