@@ -1,0 +1,2 @@
+.ge-link { position: absolute; height: 2px; background: var(--gl-green); transform-origin: left; transition: transform .5s var(--ease) .15s; border-radius: 1px; }
+.ge .gt-row { }

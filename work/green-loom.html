@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Green Loom · A catalog with clear boundaries · Aaron Benjamin</title>
+  <meta name="description" content="How I separated product identity, lab evidence, store offers and stock in Green Loom’s catalog, so an expired certificate blocks a listing without rebuilding the product.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Green Loom · A catalog with clear boundaries · Aaron Benjamin">
+  <meta property="og:description" content="How I separated product identity, lab evidence, store offers and stock in Green Loom’s catalog, so an expired certificate blocks a listing without rebuilding the product.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://www.aaronbenjamin.design/assets/og/green-loom.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://www.aaronbenjamin.design/work/green-loom.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/figma/aaron-hero.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/site.css?v=1795710135">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="/">Aaron Benjamin</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#work">Work</a>
+        <a class="hide-sm" href="/#about">About</a>
+        <a href="/newsite/assets/Aaron-Benjamin-Resume.pdf">Résumé</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article>
+      <header class="wrap case-hero">
+        <p class="eyebrow">Green Loom · Retail catalog</p>
+        <h1>Block the listing. Keep the product.</h1>
+        <p class="deck">At Green Loom, an expired lab certificate should stop a store listing without making an operator rebuild the product. As co-founder, I separated product identity, store offers, stock and lab evidence, so the operator updates only the fact that changed.</p>
+      </header>
+
+      <div class="wrap hero-stage"><div data-stage="gl-hero" class="stage-slot"></div></div>
+
+      <div class="wrap">
+        <dl class="snapshot">
+          <div><dt>Role</dt><dd>Co-founder. I designed the catalog model, operator workflows, wireframes and schema direction.</dd></div>
+          <div><dt>Team</dt><dd>Green Loom’s founding team. A concept with fictional product and store data.</dd></div>
+          <div><dt>Timeline</dt><dd>Wireframe baseline approved September 2026; the application is still in development</dd></div>
+          <div><dt>Outcome</dt><dd>Catalog controls complete: working COA import, automatic publication blocks and a published schema</dd></div>
+        </dl>
+
+        <section class="chapter" aria-labelledby="problem">
+          <p class="label">The problem</p>
+          <div>
+            <h2 id="problem">Early catalog concepts mixed facts with different sources and lifecycles.</h2>
+            <p>Product content, store prices, quantities and lab evidence all lived together. Potency looked editable, even though it came from a lab result. Walking through the workflow and wireframes showed how many facts were sharing one record.</p>
+            <figure class="spot"><img src="/newsite/img/work/illustrated/green-loom-hero-v2.webp" alt="Illustration of a product, its lab certificate and a store shelf listing, each held as its own record." loading="lazy" width="1983" height="793"></figure>
+            <p>The historical Georgia consumable-hemp launch scope supplied the product-form, testing-evidence and labeling constraints for the publication checks.</p>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="options">
+          <p class="label">Options explored</p>
+          <div>
+            <h2 id="options">Three ways into the catalog.</h2>
+            <p>We compared browsing by record type, a guided launchpad and a queue of work spanning the catalog. A first-time operator and a returning one need different starting points.</p>
+            <div class="options">
+              <div class="option"><span class="verdict">Dropped</span><div><strong>Browse by record type</strong>It makes the model visible, but asks a new operator to already know where to start.</div></div>
+              <div class="option"><span class="verdict">Dropped</span><div><strong>A queue of work across the catalog</strong>One list for everything that needs attention, but it gave first publication no sequence.</div></div>
+              <div class="option chosen"><span class="verdict">Chosen</span><div><strong>Guided setup, plus direct workspaces</strong>Guided setup for the first publication. Catalog and inventory workspaces for returning operators, so they don’t repeat it. Both use the same records.</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter decisions" aria-labelledby="decisions">
+          <p class="label">Key decisions</p>
+          <div>
+            <h2 id="decisions">Give each change an explicit home.</h2>
+          </div>
+        </section>
+        <div class="bento" role="list">
+          <article class="tile tile--wide tile--tint-blue" role="listitem"><div class="tile-copy"><h3>Evidence gets its own record</h3><p>I considered keeping certificate fields on the product. Instead a Lab Result carries its own validity period, so an expiry blocks the listing and leaves the product intact.</p></div><div class="tile-stage" data-stage="gl-evidence"></div></article>
+          <article class="tile tile--narrow tile--paper" role="listitem"><div class="tile-copy"><h3>One change, one record</h3><p>Product, Variant, Listing, Inventory and Lab Result. A stock count touches only Inventory.</p></div><div class="tile-stage" data-stage="gl-records"></div></article>
+          <article class="tile tile--narrow tile--dark" role="listitem"><div class="tile-copy"><h3>Guided first, direct after</h3><p>One path walks a new operator to a first publication. Returning operators go straight to the item.</p></div><div class="tile-stage" data-stage="gl-paths"></div></article>
+          <article class="tile tile--wide tile--tint-sand" role="listitem"><div class="tile-copy"><h3>Exchange data, not the workspace</h3><p>We published a versioned schema with a neutral core and a Georgia hemp profile. I kept it apart from the operator’s records, so the interface doesn’t have to mirror an import file.</p></div><div class="tile-stage" data-stage="gl-schema"></div></article>
+        </div>
+
+        <section class="chapter" aria-labelledby="evidence">
+          <p class="label">Wireframe</p>
+          <div>
+            <h2 id="evidence">Publication readiness, read at a glance.</h2>
+            <p>The Lab tab shows whether a COA is imported, whether the result passed, which variants it covers and whether the public link needs a check. Recovery has a clear target: review replacement evidence, link it to the product or variant, then check the listing again.</p>
+            <figure class="figure">
+              <img src="/newsite/assets/img/folio/project--green-loom/responsive/wireframe-evidence.png-1260.webp" width="1260" height="760" loading="lazy" alt="Catalog wireframe of a product’s Lab tab showing publication readiness: COA imported, overall result, variant coverage and public link.">
+              <figcaption>Original project wireframe, September 2026. Sample data.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="outcome">
+          <p class="label">Outcome</p>
+          <div>
+            <h2 id="outcome">Catalog controls are done. The application keeps growing.</h2>
+            <p>The catalog flow has working COA import and automatic publication blocks for missing or expired evidence. Order management and the storefront are still in development. Next I’ll test whether operators can resolve an evidence blocker and change stock while keeping track of the record they’re editing.</p>
+            <div class="metrics">
+              <div class="metric"><b>5</b><span>records, each owning one kind of change</span></div>
+              <div class="metric"><b>2</b><span>paths into the same catalog: guided and direct</span></div>
+              <div class="metric"><b>1</b><span>published, versioned schema with a Georgia hemp profile</span></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="reflection">
+          <p class="eyebrow">What I took forward</p>
+          <p>The most useful boundary was the one that let an operator change a fact without rebuilding everything around it.</p>
+        </div>
+
+        <a class="next-case" href="/work/home-depot-design-leadership.html">
+          <p class="eyebrow">Next case · The Home Depot</p>
+          <h2>Give designers a place to practice leadership.</h2>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="wrap">
+      <h2>Working on something complicated? Let’s talk.</h2>
+      <p class="contact-links">
+        <a href="mailto:hello@aaronbenjamin.design">hello@aaronbenjamin.design</a>
+        <a href="https://www.linkedin.com/in/aaronbenjamindesign/">LinkedIn</a>
+        <a href="/newsite/assets/Aaron-Benjamin-Resume.pdf">Résumé (PDF)</a>
+      </p>
+      <p class="fine"><span>© 2026 Aaron Benjamin</span><a href="/">Back to all work</a></p>
+    </div>
+  </footer>
+  <script type="module" src="/assets/stage/mount.js"></script>
+</body>
+</html>
