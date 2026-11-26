@@ -216,7 +216,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .tile-copy { padding: 32px 36px 0; max-width: 46ch; }
 .tile h3 { font: 600 22px/1.2 var(--sans); letter-spacing: -0.015em; margin: 0 0 10px; }
 .tile p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
-.tile-stage { margin-top: auto; padding-top: 24px; min-height: 300px; }
+.tile-stage { margin-top: auto; padding-top: 24px; }
+/* The scaled stage sets its own height; sit it flush on the tile's bottom edge at every width. */
+.tile-stage > * { display: block; }
 .tile-stage:empty { min-height: 300px; }
 .tile--paper { background: #fff; box-shadow: inset 0 0 0 1px var(--rule); }
 .tile--tint-orange { background: linear-gradient(160deg, #fdeee3, #f9e2d2); }
