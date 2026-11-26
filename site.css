@@ -233,8 +233,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 }
 
 /* Spot illustrations (shared illustrated set) */
-.spot { margin: 8px 0 32px; }
-.spot img { width: min(100%, 520px); height: auto; }
+.spot { margin: 8px 0 36px; display: grid; place-items: center; padding: clamp(24px, 4vw, 40px); background: var(--paper-2); border-radius: 14px; }
+.spot img { width: auto; max-width: 100%; max-height: 260px; height: auto; }
 .about-portrait { width: 140px; height: 140px; border-radius: 50%; background: var(--paper-2); margin-bottom: 24px; }
 
 /* Before/after step flow */
