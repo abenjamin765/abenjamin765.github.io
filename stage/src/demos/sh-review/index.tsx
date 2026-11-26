@@ -1,27 +1,29 @@
-import { Avatar, Badge, Bar, Button, Pin, Stage, type Act } from '../../../kit'
+import { Avatar, Badge, Button, Pin, Stage, type Act } from '../../../kit'
+import { Ellipsis } from 'lucide-react'
 import '../shapes-trace/tiles.css'
 import './review.css'
 
-// Review is part of authoring. The cursor accepts the first interpretation;
-// the other statuses tick in; Re-run (pressed by the cursor) clears them.
+// Review is part of authoring. The numbered pins sit exactly on the parts of
+// the song row they are about. The cursor accepts the first interpretation;
+// its pin and list row light up as a pair, then the other statuses tick in
+// the same way. Re-run (pressed by the cursor) clears them.
 
 type S = { shown: number }
 const initial: S = { shown: 0 }
 const poster: S = { shown: 4 }
 
 async function script(a: Act<S>) {
-  await a.wait(1200)
+  await a.wait(900)
   a.mark('accept')
   await a.click({ at: 'accept', x: 0.8, y: 0.85 })
   a.put({ shown: 1 })
-  for (const n of [2, 3, 4]) { await a.wait(550); a.put({ shown: n }) }
-  await a.move('rest')
-  await a.wait(3200)
+  for (const n of [2, 3, 4]) { await a.wait(450); a.put({ shown: n }) }
+  await a.move({ at: 'rerun', x: 0.5, y: 2.2 })
+  await a.wait(1700)
   a.mark('reset')
   await a.click({ at: 'rerun', x: 0.8, y: 0.85 })
   a.put({ shown: 0 })
-  await a.move('rest')
-  await a.wait(1000)
+  await a.wait(700)
 }
 
 const ITEMS = [
@@ -33,30 +35,46 @@ const ITEMS = [
 
 export default function ShapesReview() {
   return (
-    <Stage<S> width={700} height={300} compact={{ below: 600, width: 342, height: 300 }} initial={initial} poster={poster} script={script} cursor={{ at: 'rest' }} className="tl rv">
-      {(s, _r, layout) => {
+    <Stage<S> width={700} height={300} compact={{ below: 600, width: 342, height: 300 }} initial={initial} poster={poster} script={script} cursor={{ at: { wide: { x: 660, y: 270 }, compact: { x: 300, y: 270 } } }} className="tl rv">
+      {(s, rect, layout) => {
         const compact = layout === 'compact'
+        const title = rect('t-title'), row = rect('t-row'), more = rect('t-more'), e = rect('t-e')
+        const pins = [
+          { n: 1, corner: 'bl', x: title.x, y: title.y - 22 },
+          { n: 2, corner: 'tr', x: row.x + row.width - 22, y: row.y + row.height - 1 },
+          { n: 3, corner: 'br', x: more.x - 22, y: more.y - 22 },
+          { n: 4, corner: 'tr', x: e.x - 22, y: e.y + e.height },
+        ] as const
         return (
           <>
             {!compact && (
               <section className="rv-shot tl-surface">
-                <div className="rv-row">
-                  <div className="rv-song">
+                <div className="rv-feed">
+                  <div className="rv-row">
+                    <div className="rv-song" data-target="t-row">
                     <span className="tl-art rv-art" />
-                    <div><b className="rv-title">Low Tide</b><div className="tl-meta"><span className="rv-e">E</span>Marlow Fen · 4:18</div></div>
+                    <div className="rv-txt">
+                      <b className="rv-title" data-target="t-title">Low Tide</b>
+                      <div className="tl-meta"><span className="rv-e" data-target="t-e">E</span>Marlow Fen · 4:18</div>
+                    </div>
+                    <Ellipsis size={18} className="rv-more" data-target="t-more" />
+                    </div>
+                    <div className="rv-song rv-song--muted">
+                      <span className="tl-art rv-art rv-art2" />
+                      <div className="rv-txt"><b className="rv-title">Lanterns</b><div className="tl-meta">The Quiet Hours · 3:22</div></div>
+                      <Ellipsis size={18} className="rv-more" />
+                    </div>
                   </div>
-                  <div className="rv-notes"><Bar w="86%" h={8} tone={1} /><Bar w="64%" h={8} tone={1} /><Bar w="72%" h={8} tone={1} /></div>
                 </div>
-                <Pin name="1" size={22} corner="bl" className="rv-pin rv-pin1" />
-                <Pin name="2" size={22} corner="br" tone="ink" className="rv-pin rv-pin2" />
-                <Pin name="3" size={22} corner="tl" tone="ink" className="rv-pin rv-pin3" />
-                <Pin name="4" size={22} corner="tl" tone="ink" className="rv-pin rv-pin4" />
+                {title.width > 0 && pins.map((p) => (
+                  <Pin key={p.n} name={String(p.n)} size={22} corner={p.corner} tone={s.shown >= p.n ? 'accent' : 'ink'} selected={s.shown >= p.n} className="rv-pin" style={{ left: p.x + 24, top: p.y - 28 }} />
+                ))}
               </section>
             )}
             <section className="rv-list tl-surface">
               <header><b>Interpretations</b><Button size="small" variant="ghost" data-target="rerun">Re-run</Button></header>
               {ITEMS.map((it, i) => (
-                <div key={it.t} className="rv-item">
+                <div key={it.t} className="rv-item" data-hl={s.shown > i || undefined}>
                   <span className="rv-n">{i + 1}</span>
                   <span className="rv-t">{it.t}</span>
                   <span className="rv-cell">
@@ -69,7 +87,6 @@ export default function ShapesReview() {
                 </div>
               ))}
             </section>
-            <span data-target="rest" style={{ position: 'absolute', left: compact ? 300 : 660, top: 280 }} />
           </>
         )
       }}

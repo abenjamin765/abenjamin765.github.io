@@ -10,49 +10,51 @@ import './shapes.css'
 // the connector button and the window folds back into the panel, which is
 // the reset.
 
-type S = { open: boolean; explicit: boolean; size: number; card: boolean }
-const initial: S = { open: false, explicit: false, size: 2, card: false }
-const poster: S = { open: true, explicit: true, size: 3, card: true }
+type S = { open: boolean; explicit: boolean; size: number; card: boolean; pulse: boolean }
+const initial: S = { open: false, explicit: false, size: 2, card: false, pulse: false }
+const poster: S = { open: true, explicit: true, size: 3, card: true, pulse: false }
 
 async function script(a: Act<S>) {
-  await a.wait(1000)
+  await a.wait(300)
   a.mark('explicit')
   await a.click({ at: 'explicit', x: 0.5, y: 0.5 })
   a.put({ explicit: true })
-  await a.wait(1100)
+  await a.wait(250)
   a.mark('open')
   await a.click({ at: 'palette', x: 0.5, y: 0.5 })
   a.put({ open: true })
-  await a.wait(1700)
+  // the effect of Explicit: the E badge rings once the styling view has arrived
+  await a.wait(850)
+  a.mark('pulse')
+  a.put({ pulse: true })
+  await a.wait(700)
+  a.put({ pulse: false })
   a.mark('size')
   await a.click({ at: 'size-l', x: 0.5, y: 0.9 })
   a.put({ size: 3 })
-  await a.wait(1100)
+  await a.wait(700)
   a.mark('card')
   await a.click({ at: 'view-card', x: 0.5, y: 0.9 })
   a.put({ card: true })
-  await a.move('rest')
-  await a.wait(3200)
+  await a.move({ at: 'connector', x: 0.5, y: 2.2 })
+  await a.wait(1800)
   a.mark('reset')
   await a.click({ at: 'connector', x: 0.5, y: 0.5 })
-  a.put({ open: false })
+  // folding back: everything the loop changed returns while the surface closes
+  a.put({ open: false, explicit: false, size: 2, card: false })
+  await a.move({ at: 'palette', x: -1.5, y: 3 })
   await a.wait(500)
-  // hidden behind the folded surface: the styling state returns to its start
-  a.put({ size: 2, card: false })
-  await a.wait(700)
-  await a.click({ at: 'explicit', x: 0.5, y: 0.5 })
-  a.put({ explicit: false })
-  await a.move('rest')
-  await a.wait(900)
 }
 
 const SONGS = [
   { title: 'Low Tide', meta: 'Marlow Fen · Stillroom Sessions · 4:18', art: 'linear-gradient(160deg,#27456b,#e0866a)' },
   { title: 'Lanterns', meta: 'The Quiet Hours · Northlight · 3:22', art: 'radial-gradient(circle at 50% 42%,#fff2c9 0 18%,transparent 19%),linear-gradient(160deg,#f2b84e,#c9472f)' },
   { title: 'Still Glass', meta: 'Ines Varga · Single · 3:19', art: 'linear-gradient(150deg,#1f6f63,#b9e2c3)' },
+  { title: 'Harbor Lights', meta: 'Sela Moor · Quiet Weather · 3:44', art: 'linear-gradient(160deg,#41365e,#d68aa6)', muted: true },
+  { title: 'Slow Orchard', meta: 'Tomas Reyes · Single · 2:58', art: 'linear-gradient(150deg,#8a6a3a,#e8d3a0)', muted: true },
 ]
 const SIZES = ['XS', 'S', 'M', 'L', 'XL']
-const TITLE_PX = [12, 14, 16, 21, 25]
+const TITLE_PX = [12, 14, 16, 24, 28]
 
 const Attr = ({ prefix, name, icon, dim, children }: { prefix: string; name: string; icon: React.ReactNode; dim?: boolean; children?: React.ReactNode }) => (
   <div className="sh-attr" data-dim={dim || undefined}>
@@ -116,11 +118,11 @@ export default function ShapesTrace() {
               </aside>
               <div className="sh-pane" data-mode={s.card ? 'card' : 'list'} style={{ ['--t' as string]: `${TITLE_PX[s.size]}px` }}>
                 {SONGS.map((g, i) => (
-                  <div key={g.title} className="sh-song" style={{ ['--i' as string]: i }}>
+                  <div key={g.title} className="sh-song" data-muted={('muted' in g) || undefined} style={{ ['--i' as string]: i, ['--col' as string]: i % 3, ['--row' as string]: Math.floor(i / 3) }}>
                     <span className="sh-art" style={{ background: g.art }} />
                     <div className="sh-body">
                       <div className="sh-title" data-sel={i === 0 || undefined}>{g.title}</div>
-                      <div className="sh-meta"><span className="sh-e" data-on={(i === 1 && s.explicit) || undefined}><em>E</em></span>{g.meta}</div>
+                      <div className="sh-meta"><span className="sh-e" data-on={(i === 1 && s.explicit) || undefined} data-pulse={(i === 1 && s.pulse) || undefined}><em>E</em></span>{g.meta}</div>
                     </div>
                     <Ellipsis size={15} className="sh-more" />
                   </div>

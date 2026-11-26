@@ -1,23 +1,40 @@
 import type { CSSProperties } from 'react'
-import { ChevronDown, EllipsisVertical, Lightbulb, X } from 'lucide-react'
-import { Bar, Collapse, Field } from '../../../kit'
+import { ChevronDown, EllipsisVertical, X } from 'lucide-react'
+import { Collapse, Field } from '../../../kit'
+import bulb from './img/bulb.webp'
+import thermostat from './img/thermostat.webp'
+import speaker from './img/speaker.webp'
+import bridge from './img/bridge.webp'
+import doorbell from './img/doorbell.webp'
 import '../price-markdown/price-markdown.css'
 import './tiles.css'
 
-// Shared bits for the Order Up decision tiles (look from the price-markdown hero).
-export const NAME = 'Philips Hue White and Color Ambiance A19 LED 60W Equivalent Dimmable…'
+// Shared bits for the Order Up demos: the product photos and names from the
+// case study, the cart row, and the slide-20 Apply markdown panel.
+export const ACCENT = '#e96b2d'
+export const PHOTO = { bulb, thermostat, speaker, bridge, doorbell }
+export const NAME = 'Philips Hue White and Color Ambiance A19 LED 60W Equivalent Dimmable'
 export const money = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2 })}`
 export const adjFmt = (n: number) => `(${money(Math.abs(n))})`
-export const ACCENT = '#e96b2d'
 
-/** A cart row card: thumb, name, price, more. `md` shows the markdown, `hl` the anchored highlight. */
-export function CartRow({ md, open, hl, compact, style, ...rest }: { md?: boolean; open?: boolean; hl?: boolean; compact?: boolean; style?: CSSProperties } & Record<`data-${string}`, unknown>) {
+export function Thumb({ src, size = 64, alt = '' }: { src: string; size?: number; alt?: string }) {
+  return (
+    <span className="pm-photo" style={{ width: size, height: size }}>
+      <img src={src} alt={alt} draggable={false} />
+    </span>
+  )
+}
+
+type DataProps = Record<`data-${string}`, unknown>
+
+/** The cart row for the bulb. `md` adds the green discount line and the struck price; `hl` the active-row highlight. */
+export function BulbRow({ md, open, hl, compact, name = NAME, style, ...rest }: { md?: boolean; open?: boolean; hl?: boolean; compact?: boolean; name?: string; style?: CSSProperties } & DataProps) {
   return (
     <div className="hd-row" data-hl={hl || undefined} data-compact={compact || undefined} style={style} {...rest}>
-      <span className="pm-tile pm-tile--bulb hd-thumb"><Lightbulb size={46} strokeWidth={1.1} /></span>
+      <Thumb src={bulb} size={compact ? 52 : 64} alt="Philips Hue bulb" />
       <div className="pm-info">
         <div className="pm-sku">SKU 1006 217 524</div>
-        <div className="pm-name">{compact ? 'Philips Hue A19 LED bulb' : NAME}</div>
+        <div className="pm-name">{name}</div>
         <Collapse open={!!md}>
           <div className="pm-disc">$5.00 discount (Damaged)</div>
         </Collapse>
@@ -28,48 +45,95 @@ export function CartRow({ md, open, hl, compact, style, ...rest }: { md?: boolea
         <span className="pm-each">each</span>
       </div>
       <span className="pm-more" data-target="more" data-cursor="pointer" data-open={open || undefined}>
-        <EllipsisVertical size={18} strokeWidth={2} />
+        <EllipsisVertical size={20} strokeWidth={2} />
       </span>
     </div>
   )
 }
 
-export function QuietRow({ style }: { style?: CSSProperties }) {
+/** A muted real row (photo, name, price). */
+export function MutedRow({ img, name, sku, price, qty, compact, style }: { img: string; name: string; sku: string; price: string; qty: string; compact?: boolean; style?: CSSProperties }) {
   return (
-    <div className="hd-row hd-row--quiet" style={style}>
-      <Bar className="pm-tile hd-thumb" w={56} h={56} r={3} tone={2} />
+    <div className="hd-row hd-row--muted" data-compact={compact || undefined} style={style}>
+      <Thumb src={img} size={compact ? 52 : 64} />
       <div className="pm-info">
-        <Bar w={70} h={5} tone={2} />
-        <Bar w={150} h={8} tone={3} style={{ marginTop: 9 }} />
-        <Bar w={110} h={8} tone={2} style={{ marginTop: 7 }} />
+        <div className="pm-sku">{sku}</div>
+        <div className="pm-name">{name}</div>
       </div>
-      <div className="pm-price"><Bar w={54} h={8} tone={3} /></div>
-      <span className="pm-more pm-more--quiet"><EllipsisVertical size={18} strokeWidth={2} /></span>
+      <div className="pm-price">
+        <span>{price}</span>
+        <span className="pm-each">each</span>
+      </div>
+      <span className="pm-more pm-more--quiet"><EllipsisVertical size={20} strokeWidth={2} /></span>
+      <span className="hd-qty">{qty}</span>
     </div>
   )
 }
 
-/** The slide-20 Apply markdown panel body. */
-export function FlyBody({ reason, amount, priced, closeTarget, lite }: { reason: string; amount: string; priced: boolean; closeTarget?: string; lite?: boolean }) {
+export const Chev = () => <ChevronDown size={16} strokeWidth={2.5} className="pm-chev" />
+
+/** The slide-20 Apply markdown panel, with the item preview. */
+export function FlyBody({
+  reason,
+  amount,
+  priced,
+  typing,
+  compact,
+  tile,
+  reasonTarget,
+  amountTarget,
+  closeTarget,
+  applyTarget,
+}: {
+  reason: string
+  amount: string
+  priced: boolean
+  typing?: boolean
+  compact?: boolean
+  /** Tile crop: title, reason, amount, preview, buttons. */
+  tile?: boolean
+  reasonTarget?: string
+  amountTarget?: string
+  closeTarget?: string
+  applyTarget?: string
+}) {
+  const amountField = (
+    <Field
+      label={compact ? 'Amount' : 'Amount'}
+      value={amount}
+      focused={typing}
+      placeholder="0.00"
+      leading={<span className="pm-dollar">$</span>}
+      box={amountTarget ? { 'data-target': amountTarget } : undefined}
+    />
+  )
   return (
     <>
       <div className="pm-fly__body">
-        <div className="pm-fly__title">
-          Apply markdown
-          <span className="hd-x" data-target={closeTarget} data-cursor="pointer"><X size={18} strokeWidth={2} /></span>
+        <div className="pm-fly__title" data-tile={tile || undefined}>
+          {!tile && 'Apply markdown'}
+          <span className="hd-x" data-target={closeTarget} data-cursor="pointer"><X size={20} strokeWidth={2} /></span>
         </div>
-        <Field label="Reason for Markdown" value={reason} trailing={<ChevronDown size={15} strokeWidth={2.5} className="pm-chev" />} />
-        {!lite && <Field label="Markdown type" value="Dollar amount" trailing={<ChevronDown size={15} strokeWidth={2.5} className="pm-chev" />} />}
-        <div className="pm-fly__pair">
-          <Field label="Amount" value={amount} placeholder="0.00" leading={<span className="pm-dollar">$</span>} />
-          <Field label="Qty (of 6)" value="6" />
-        </div>
+        <Field label="Reason for Markdown" value={reason} placeholder="Select a reason" trailing={<Chev />} box={reasonTarget ? { 'data-target': reasonTarget, 'data-cursor': 'pointer' } : undefined} />
+        {tile ? (
+          amountField
+        ) : compact ? (
+          <div className="pm-fly__pair">
+            {amountField}
+            <Field label="Qty (of 6)" value="6" />
+          </div>
+        ) : (
+          <div className="pm-fly__trio">
+            <Field label="Markdown type" value="Dollar amount" trailing={<Chev />} />
+            {amountField}
+            <Field label="Qty (of 6)" value="6" />
+          </div>
+        )}
       </div>
-      {!lite && (
       <div className="pm-fly__preview">
-        <span className="pm-tile pm-tile--bulb pm-tile--sm"><Lightbulb size={36} strokeWidth={1.25} /></span>
-        <div>
-          <div className="pm-pname">{NAME}</div>
+        <Thumb src={bulb} size={48} />
+        <div className="pm-fly__ptext">
+          <div className="pm-pname">Philips Hue White and Color Ambiance A19 LED 60W Equivalent</div>
           <div className="pm-pprice">
             <span className="pm-was" data-struck={priced || undefined}>$50.00</span>
             <span className="pm-now" data-show={priced || undefined}>$45.00</span>
@@ -78,10 +142,9 @@ export function FlyBody({ reason, amount, priced, closeTarget, lite }: { reason:
           <div className="pm-pdisc" data-show={priced || undefined}>$5.00 discount (Damaged)</div>
         </div>
       </div>
-      )}
       <div className="pm-fly__foot">
         <div className="pm-btn pm-btn--outline">Cancel</div>
-        <div className="pm-btn pm-btn--solid">Apply</div>
+        <div className="pm-btn pm-btn--solid" data-target={applyTarget}>Apply</div>
       </div>
     </>
   )

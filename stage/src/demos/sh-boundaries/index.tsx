@@ -12,19 +12,19 @@ const initial: S = { price: 28, pulse: false }
 const poster: S = { price: 32, pulse: true }
 
 async function script(a: Act<S>) {
-  await a.wait(1200)
+  await a.wait(900)
   a.mark('change')
   await a.click({ at: 'price', x: 0.5, y: 0.9 })
   a.put({ price: 32 })
   await a.wait(700)
   a.put({ pulse: true })
   await a.move('rest')
-  await a.wait(3600)
+  await a.wait(2400)
   a.mark('reset')
   await a.click({ at: 'price', x: 0.5, y: 0.9 })
   a.put({ price: 28, pulse: false })
   await a.move('rest')
-  await a.wait(1000)
+  await a.wait(700)
 }
 
 const usd = (n: number) => `$${n.toFixed(2)}`
@@ -37,13 +37,14 @@ export default function ShapesBoundaries() {
           <div className="bd-wrap" />
           <section className="bd-card bd-product">
             <span className="bd-chip">Product</span>
-            <div className="bd-row"><span className="tl-pre">Price</span><b data-target="price" data-cursor="pointer" data-changed={s.price !== 28 || undefined}><Roll>{usd(s.price)}</Roll></b></div>
+            <div className="bd-row"><span className="tl-pre">Price</span><b className="bd-price" data-target="price" data-cursor="pointer" data-changed={s.price !== 28 || undefined} data-flash={s.pulse || undefined}><Roll>{usd(s.price)}</Roll></b></div>
           </section>
           <section className="bd-card bd-line" data-pulse={s.pulse || undefined}>
             <span className="bd-chip bd-chip--line">Cart Line</span>
             <div className="bd-row"><span className="tl-pre">Qty</span><b>2</b></div>
-            <div className="bd-row"><span className="tl-pre">Line price</span><b>$28.00</b><span className="bd-rec"><Lock size={11} strokeWidth={2} />recorded</span></div>
+            <div className="bd-row"><span className="tl-pre">Line price</span><b>$28.00</b><span className="bd-rec"><Lock size={12} strokeWidth={2} />recorded</span></div>
           </section>
+          <div className="bd-break" data-on={s.pulse || undefined}><span>not linked</span></div>
           <span data-target="rest" style={{ position: 'absolute', left: 300, top: 262 }} />
         </>
       )}

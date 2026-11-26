@@ -4,20 +4,18 @@ import { TileHat } from '../many-hats/tile'
 // Decision: a critic who doesn't deliver. Allie's challenge pins itself to the
 // plan as a citable note that stays on record.
 type S = { card: number; pinned: boolean; out: boolean }
-const initial: S = { card: 0, pinned: false, out: false }
+const initial: S = { card: 1, pinned: false, out: false }
 const poster: S = { card: 2, pinned: true, out: false }
 
 async function script(a: Act<S>) {
-  await a.wait(900)
-  a.put({ card: 1 })
-  await a.wait(2000)
+  await a.wait(1400)
   a.put({ card: 2 })
   await a.wait(500)
   a.put({ pinned: true })
   a.mark('payoff')
-  await a.wait(3600)
+  await a.wait(2400)
   a.put({ out: true })
-  await a.wait(420)
+  await a.wait(180)
   a.snap({ card: 0, pinned: false })
   await a.wait(60)
   a.put({ out: false })
@@ -38,7 +36,7 @@ export default function Critic() {
           <div className="mt-fade" data-out={s.out || undefined}>
             <TileHat who="allie" size={40} style={{ position: 'absolute', left: 20, top: 26, boxShadow: '0 0 0 2px #15161a' }} />
             <div className="mt-card mt-ease" style={{ left: 72, right: 20, top: 24, boxShadow: '0 6px 22px rgba(0,0,0,.35)', zIndex: 2, opacity: s.card === 0 ? 0 : 1, transform: s.card === 0 ? 'translateY(-10px)' : 'none' }}>
-              <Text className="mt-quote" style={{ whiteSpace: 'normal', fontSize: 13 }}>Waitlist incentives exceed the core pickup need.</Text>
+              <Text className="mt-quote" style={{ whiteSpace: 'normal', fontSize: 14 }}>Waitlist incentives exceed the core pickup need.</Text>
             </div>
           </div>
         </>
