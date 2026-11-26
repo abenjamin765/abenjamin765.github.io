@@ -19,9 +19,9 @@ type S = { open: boolean; menu: boolean; amount: string; typing: boolean; applie
 const initial: S = { open: false, menu: false, amount: '', typing: false, applied: false }
 const poster: S = { open: true, menu: false, amount: '5.00', typing: false, applied: false }
 
-const GEO: Record<Layout, { l: number; t: number; w: number; hRow: number; hOpen: number; rest: { x: number; y: number } }> = {
-  wide: { l: 200, t: 24, w: 560, hRow: 184, hOpen: 440, rest: { x: 850, y: 330 } },
-  compact: { l: 16, t: 28, w: 326, hRow: 168, hOpen: 414, rest: { x: 330, y: 470 } },
+const GEO: Record<Layout, { l: number; t: number; w: number; hRow: number; hOpen: number; stageH: number; rest: { x: number; y: number } }> = {
+  wide: { l: 200, t: 20, w: 560, hRow: 184, hOpen: 440, stageH: 480, rest: { x: 850, y: 330 } },
+  compact: { l: 16, t: 28, w: 326, hRow: 168, hOpen: 414, stageH: 470, rest: { x: 330, y: 470 } },
 }
 
 const ITEMS = (md: boolean) => (md ? ['Edit markdown', 'Remove markdown'] : ['Apply markdown', 'Edit quantity'])
@@ -36,9 +36,11 @@ async function script(a: Act<S>) {
   await a.wait(300)
   await a.move('item-0', { duration: 350 })
   await a.click()
-  await a.set({ menu: false, open: true })
+  await a.set({ menu: false })
+  await a.wait(220)
+  await a.set({ open: true })
   // 1.6: the card opens; 2.6: the amount
-  await a.wait(1000)
+  await a.wait(800)
   a.mark('type')
   await a.click('amount')
   await a.set({ typing: true })
@@ -97,11 +99,13 @@ export default function PriceMarkdown() {
         const g = GEO[layout]
         const compact = layout === 'compact'
         const priced = s.amount === '5.00'
+        const openTop = (g.stageH - g.hOpen) / 2
+        const closedShift = (g.hOpen - g.hRow) / 2
         const more = rect('more')
         const menu = { left: more.x + more.width - 230, top: more.y + more.height + 4, width: 230 }
         return (
           <>
-            <div className="oc" data-layout={layout} style={{ left: g.l, top: g.t, width: g.w, height: s.open ? g.hOpen : g.hRow }}>
+            <div className="oc" data-layout={layout} style={{ left: g.l, top: openTop, width: g.w, height: s.open ? g.hOpen : g.hRow, transform: s.open ? 'none' : `translateY(${closedShift}px)` }}>
               <div className="oc-head">
                 <Thumb src={PHOTO.bulb} size={compact ? 64 : 84} alt="Philips Hue bulb" />
                 <div className="oc-info">

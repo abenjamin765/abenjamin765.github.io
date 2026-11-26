@@ -3,7 +3,7 @@
    card's bottom edge does. Every changing line keeps its space from frame 0. */
 .pmx .ss-stage { font-size: 17px; }
 
-.oc { position: absolute; box-sizing: border-box; overflow: hidden; background: #fff; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 14px 36px rgba(0,0,0,.16); color: var(--pm-ink); font-family: var(--ss-font); transition: height 0.5s var(--ease); }
+.oc { position: absolute; box-sizing: border-box; overflow: hidden; background: #fff; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 14px 36px rgba(0,0,0,.16); color: var(--pm-ink); font-family: var(--ss-font); transition: height 0.5s var(--ease), transform 0.5s var(--ease); will-change: transform; }
 
 /* ---- The row, which stays as the form's header ---- */
 .oc-head { display: grid; grid-template-columns: 84px minmax(0, 1fr) 36px; align-items: start; gap: 16px; box-sizing: border-box; padding: 24px 16px 20px 24px; }
@@ -31,8 +31,7 @@
 .px-price .pm-was::after { transition: transform 0.4s var(--ease); }
 
 /* ---- The form below the header ---- */
-.oc-form { box-sizing: border-box; padding: 20px 24px 24px; box-shadow: inset 0 1px 0 var(--pm-line); display: flex; flex-direction: column; gap: 12px; opacity: 0; transform: translateY(6px); transition: opacity 0.12s ease, transform 0.12s ease; will-change: transform; }
-.oc-form[data-open] { opacity: 1; transform: none; transition: opacity 0.3s ease 0.2s, transform 0.4s var(--ease) 0.2s; }
+.oc-form { box-sizing: border-box; padding: 20px 24px 24px; box-shadow: inset 0 1px 0 var(--pm-line); display: flex; flex-direction: column; gap: 12px; }
 .oc[data-layout='compact'] .oc-form { padding: 14px 16px 20px; }
 .oc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .oc .ss-field { gap: 4px; }
