@@ -63,18 +63,16 @@ export default function AzHero() {
         const sc = Math.min(s.scroll, g.max)
         const built = (i: number) => (s.view === 1 && s.n >= i) || undefined
         return (
-          <div className="mx-win" data-layout={layout} style={{ width: c ? 358 : 960, height: c ? 470 : 480 }}>
-            <div className="mx-rail">
-              <div className="mx-dots"><i /><i /><i /></div>
-              <div className="mx-nav">Inbox <span>3</span></div>
-              <div className="mx-msg" data-cur><b>Marketplace</b>New A-to-z claim</div>
-              <div className="mx-msg"><b>Seller Support</b>Case resolved</div>
-              <div className="mx-msg"><b>Payments</b>Funds sent</div>
-            </div>
+          <div className="mx-win" data-layout={layout} style={{ width: c ? 358 : 960, height: c ? 470 : 480 }} data-norail>
             <div className="mx-pane">
+              <div className="mx-bar"><div className="mx-dots"><i /><i /><i /></div><span>Inbox · Seller notifications</span></div>
               <div className="mx-head">
-                <div className="mx-subj">New A-to-z claim for order 111-111111-111111</div>
-                <div className="mx-from">{c ? 'Amazon Marketplace' : 'Amazon Marketplace <seller-notification@marketplace.example>'}</div>
+                <span className="mx-av" aria-hidden="true">a</span>
+                <div className="mx-meta">
+                  <div className="mx-subj">New A-to-z claim for order 111-111111-111111</div>
+                  <div className="mx-from"><b>Amazon Marketplace</b>{c ? '' : <span> seller-notification@marketplace.example</span>}</div>
+                </div>
+                {!c && <span className="mx-time">9:41 AM</span>}
                 <div className="mx-tgl"><Seg labels={['Before', 'After']} on={s.view} targets={['tgl-old', 'tgl-new']} widths={[72, 64]} /></div>
               </div>
               <div className="mx-vp">
@@ -134,10 +132,9 @@ export default function AzHero() {
                   </div>
                 </div>
                 {!c && CHIPS.map((t, i) => {
-                  const aligned = g.off + g.T[i] - sc - 10
-                  const dock = g.dock[i]
-                  const y = Math.max(aligned, dock)
-                  return <div key={t} className="mx-chip" data-on={s.chips > i || undefined} data-dock={aligned < dock || undefined} style={{ transform: `translateY(${y}px)` }}>{t}</div>
+                  const y = g.off + g.T[i] - sc - 2
+                  const inView = y > 6 && y < 320
+                  return <div key={t} className="mx-chip" data-on={(s.view === 1 && s.chips > 0 && (s.chips > i || y < 300) && inView) || undefined} style={{ transform: `translateY(${y}px)` }}><i>{i + 1}</i>{t}</div>
                 })}
               </div>
             </div>
