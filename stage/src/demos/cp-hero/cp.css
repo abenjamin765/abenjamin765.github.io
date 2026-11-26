@@ -59,3 +59,49 @@
 .cp-pane:has(.cp-done-head) { justify-content: center; gap: 14px; }
 .cp-stay { margin-top: 0; }
 
+
+/* ---- Hero v2: a mail client in a phone. The email is static HTML-email look ---- */
+.cp-mail { padding-top: 62px; overflow: hidden; opacity: 0; }
+.cp-mail[data-on] { opacity: 1; }
+.cp-mail::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 102px; background: #fff; z-index: 1; }
+.cp-bar { position: absolute; left: 0; right: 0; top: 62px; z-index: 2; height: 40px; display: flex; align-items: center; padding: 0 18px; background: #fff; box-shadow: 0 1px 0 #e5e5e5; color: #2a6ebb; font-size: 18px; }
+.cp-scroll { position: absolute; left: 0; right: 0; top: 102px; transition: transform .9s var(--ease); will-change: transform; }
+.cp-from { display: flex; align-items: center; gap: 12px; padding: 14px 18px 8px; }
+.cp-from img { width: 44px; height: 44px; border-radius: 22px; }
+.cp-from b { display: block; font-size: 18px; }
+.cp-from span { font-size: 16px; color: var(--cp-mute); }
+.cp-subject { padding: 4px 18px 14px; font-size: 22px; font-weight: 700; line-height: 1.2; }
+.cp-body { margin: 0 14px; padding: 16px 16px 20px; background: #fff; box-shadow: 0 0 0 1px #e3e3e3; text-align: center; }
+.cp-top { display: flex; align-items: center; justify-content: space-between; text-align: left; }
+.cp-top img { width: 44px; height: 44px; }
+.cp-top span { font-size: 16px; color: #2a6ebb; }
+.cp-car { width: 120px; margin: 4px auto 0; display: block; }
+.cp-body h4 { margin: 4px 0 10px; font-size: 25px; font-weight: 600; line-height: 1.2; }
+.cp-body p { margin: 0 0 14px; font-size: 18px; line-height: 1.4; color: #333; }
+.cp-body a { color: #2a6ebb; }
+.cp-loc { margin: 0 0 14px; padding: 12px; background: #f4f4f2; font-size: 17px; line-height: 1.4; text-align: left; }
+.cp-loc b { display: block; font-size: 17px; }
+.cp-eta { padding: 14px; background: #fafafa; box-shadow: 0 0 0 1px #e3e3e3; text-align: left; }
+.cp-eta b { display: block; margin-bottom: 10px; font-size: 18px; }
+.cp-etas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cp-btn { display: grid; place-items: center; height: 52px; border-radius: 3px; background: #fff; box-shadow: inset 0 0 0 1px #cfd1d5; color: #a84000; font-size: 19px; font-weight: 700; transition: background-color .2s var(--ease), box-shadow .2s var(--ease); }
+.cp-btn[data-on] { background: #fff1e8; box-shadow: inset 0 0 0 2px var(--pm-orange); }
+.cp-solid { display: grid; place-items: center; height: 54px; margin-top: 10px; border-radius: 3px; background: #b54600; color: #fff; font-size: 19px; font-weight: 700; }
+.cp-help { display: flex; align-items: center; gap: 12px; margin-top: 16px; text-align: left; font-size: 17px; }
+.cp-help img { width: 52px; }
+.cp-help b { display: block; }
+.cp-body small { display: block; margin-top: 16px; font-size: 16px; line-height: 1.35; color: #8a8a8a; }
+
+.cp-sheet { position: absolute; left: 0; right: 0; top: 270px; height: 614px; z-index: 3; box-sizing: border-box; padding: 8px 22px; background: #fff; border-radius: 22px 22px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.18); transform: translateY(100%); transition: transform .6s var(--ease); will-change: transform; }
+.cp-sheet[data-up] { transform: none; }
+.cp-grab { display: block; width: 40px; height: 5px; margin: 0 auto 10px; border-radius: 3px; background: #d4d4d4; }
+.cp-sheet__url { display: flex; justify-content: space-between; font-size: 17px; color: var(--cp-mute); padding-bottom: 12px; box-shadow: 0 1px 0 #eee; }
+.cp-sheet__url em { font-style: normal; color: #2a6ebb; font-weight: 600; }
+.cp-sheet__row { height: 56px; display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.cp-sheet__row h5 { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 700; }
+.cp-sheet p { margin: 10px 0 0; font-size: 18px; line-height: 1.4; color: #444; }
+
+.cp-lock { position: absolute; inset: 0; z-index: 4; transition: opacity .14s ease; }
+.cp-lock[data-gone] { opacity: 0; pointer-events: none; }
+.cp-sleep { position: absolute; inset: 0; z-index: 5; background: #000; opacity: 0; transition: opacity .4s var(--ease); pointer-events: none; }
+.cp-sleep[data-on] { opacity: 1; }

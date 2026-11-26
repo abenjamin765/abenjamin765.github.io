@@ -1,42 +1,38 @@
-import { Phone, Roll, Stage, States, type Act } from '../../../kit'
-import { ACCENT, CAR, Check, Chips, HD } from './shared'
+import { Collapse, LockScreen, Notification, Phone, Stage, WALLPAPER, type Act } from '../../../kit'
+import { ACCENT, CAR, Check, ETAS, HD } from './shared'
+import homer from './img/homer.webp'
 
-// The pickup email, tapped from the car. Story in three beats in ONE card that
-// never moves: pick an arrival time, tap "I'm here" and say which spot you are
-// in, then the same card answers "Associate on the way" with a live status.
-// The customer sees the store knows, so they stay in the car. Only the card's
-// contents change; the email above it holds still.
+// The pickup email, as the customer meets it. An email can't change once it is
+// sent, so the answer to a tap comes from outside it: the lock screen shows the
+// mail arriving, the email opens and scrolls to its ETA buttons, "15 min" is
+// tapped, and a browser sheet slides up over the lower half with the store's
+// reply. The email underneath never changes.
 
-type S = { eta: string; step: 'eta' | 'spot' | 'done'; spot: string; typing: boolean; prog: number; mins: number; here: boolean }
-
-const initial: S = { eta: '', step: 'eta', spot: '', typing: false, prog: 0, mins: 3, here: false }
-const poster: S = { eta: '10 min', step: 'done', spot: '12', typing: false, prog: 2, mins: 3, here: false }
+type S = { scr: 'lock' | 'mail'; notif: boolean; y: number; sel: boolean; sheet: boolean; dark: boolean }
+const initial: S = { scr: 'lock', notif: false, y: 0, sel: false, sheet: false, dark: false }
+const poster: S = { scr: 'mail', notif: false, y: 590, sel: true, sheet: true, dark: false }
 
 async function script(a: Act<S>) {
-  await a.wait(900)
-  await a.click('eta-10')
-  await a.set({ eta: '10 min' })
-  await a.wait(700)
-  await a.click('here')
-  await a.set({ step: 'spot' })
-  await a.wait(500)
-  await a.click('spot')
-  await a.set({ typing: true })
-  await a.type('spot', '12', { interval: 220 })
-  await a.wait(500)
-  await a.set({ typing: false })
-  await a.click('send')
-  await a.set({ step: 'done', prog: 1 })
-  await a.wait(1500)
-  await a.set({ prog: 2 })
-  await a.wait(2600)
-  await a.set({ mins: 2 })
-  await a.wait(2400)
-  await a.set({ prog: 3, mins: 1 })
+  await a.wait(400)
+  await a.set({ notif: true })
+  await a.wait(1100)
+  await a.click('notif')
+  await a.set({ scr: 'mail' })
   await a.wait(1700)
-  // The order is out: the card goes back to a fresh email for the next order
-  await a.set({ step: 'eta', eta: '', spot: '', prog: 0, mins: 3 })
+  await a.set({ y: 590 })
+  await a.wait(1500)
+  await a.click('eta-15')
+  await a.set({ sel: true })
   await a.wait(500)
+  await a.set({ sheet: true })
+  await a.wait(3600)
+  // Phone goes to sleep: dark, back to the lock screen, awake again
+  await a.set({ dark: true })
+  await a.wait(450)
+  await a.snap({ scr: 'lock', notif: false, y: 0, sel: false, sheet: false })
+  await a.wait(150)
+  await a.set({ dark: false })
+  await a.wait(350)
 }
 
 export default function CpHero() {
@@ -49,67 +45,61 @@ export default function CpHero() {
       poster={poster}
       script={script}
       accent={ACCENT}
-      cursor={{ at: { wide: { x: 700, y: 400 }, compact: { x: 300, y: 420 } }, style: 'touch' }}
+      cursor={{ at: { wide: { x: 640, y: 420 }, compact: { x: 280, y: 420 } }, style: 'touch' }}
       className="pm cp"
     >
       {(s, _rect, layout) => {
         const compact = layout === 'compact'
-        const w = compact ? 358 : 384
+        const w = compact ? 358 : 420
+        const lock = s.scr === 'lock'
         return (
-          <Phone width={w} className="cp-phone" style={{ left: (compact ? 0 : (960 - w) / 2), top: compact ? 16 : 24 }}>
-            <div className="cp-mail">
-              <div className="cp-top">
-                <img src={HD} alt="The Home Depot" />
-                <span lang="es">Lee en Español</span>
+          <Phone width={w} dark={lock} wallpaper={lock ? WALLPAPER : undefined} className="cp-phone" style={{ left: (960 - w) / 2 > 0 && !compact ? (960 - w) / 2 : 0, top: compact ? 16 : 20 }}>
+            <div className="cp-mail" data-on={!lock || undefined}>
+              <div className="cp-bar"><span>‹ Inbox</span></div>
+              <div className="cp-scroll" style={{ transform: `translateY(${-s.y}px)` }}>
+                <div className="cp-from">
+                  <img src={HD} alt="" />
+                  <div><b>The Home Depot</b><span>to me · now</span></div>
+                </div>
+                <div className="cp-subject">Your order is ready for pickup</div>
+                <div className="cp-body">
+                  <div className="cp-top"><img src={HD} alt="The Home Depot" /><span lang="es">Lee en Español</span></div>
+                  <img className="cp-car" src={CAR} alt="" />
+                  <h4>Your order is ready for pickup.</h4>
+                  <p>Pick up your order at the <a>Cedartown store</a> curbside between 9am and 6pm before July 7th.</p>
+                  <div className="cp-loc"><b>Pickup location</b>Cedartown, Store #1234</div>
+                  <p>Let us know when you’re on the way.</p>
+                  <div className="cp-eta">
+                    <b>I’ll be there in…</b>
+                    <div className="cp-etas">
+                      {ETAS.map((e) => (
+                        <span key={e} className="cp-btn" data-on={(s.sel && e === '15 min') || undefined} data-target={`eta-${e.split(' ')[0]}`}>{e}</span>
+                      ))}
+                    </div>
+                    <span className="cp-solid">I’m here</span>
+                  </div>
+                  <div className="cp-help"><img src={homer} alt="" /><div><b>Need help?</b>Call the store.</div></div>
+                  <small>You received this email because you placed an order at The Home Depot. © The Home Depot</small>
+                </div>
               </div>
-              <div className="cp-lead">
-                <img src={CAR} alt="" />
-                <h4>Your order is ready for pickup.</h4>
-              </div>
-              <p className="cp-sub"><b>Cedartown store</b> · Curbside · 9am to 6pm</p>
-              <div className="cp-card">
-                <States
-                  value={s.step}
-                  states={{
-                    eta: (
-                      <div className="cp-pane">
-                        <h5>I’ll be there in…</h5>
-                        <Chips sel={s.eta} target />
-                        <div className="cp-here" data-target="here">I’m here</div>
-                      </div>
-                    ),
-                    spot: (
-                      <div className="cp-pane">
-                        <h5>Where are you parked?</h5>
-                        <div className="cp-spot">
-                          <span className="cp-spot__label">Parking spot</span>
-                          <div className="cp-spot__box" data-focused={s.typing || undefined} data-target="spot" data-cursor="ibeam">
-                            <span className="cp-spot__ph" data-hide={s.spot ? true : undefined}>Spot number</span>
-                            <span className="cp-spot__v">{s.spot}</span>
-                          </div>
-                        </div>
-                        <div className="cp-here" data-target="send">Send to store</div>
-                      </div>
-                    ),
-                    done: (
-                      <div className="cp-pane">
-                        <div className="cp-done-head">
-                          <Check size={32} />
-                          <h5>Associate on the way</h5>
-                          <span className="cp-eta"><Roll variant="fade">{s.mins > 1 ? `~${s.mins} min` : 'Now'}</Roll></span>
-                        </div>
-                        <div className="cp-steps">
-                          <div className="cp-step" data-on={s.prog >= 1 || undefined}><i />Checked in</div>
-                          <div className="cp-step" data-on={s.prog >= 2 || undefined} data-live={s.prog === 2 || undefined}><i />Order ready</div>
-                          <div className="cp-step" data-on={s.prog >= 3 || undefined}><i />Coming out</div>
-                        </div>
-                        <div className="cp-stay">Spot {s.spot || '12'} · Stay in your car</div>
-                      </div>
-                    ),
-                  }}
-                />
+              <div className="cp-sheet" data-up={s.sheet || undefined}>
+                <i className="cp-grab" />
+                <div className="cp-sheet__url"><span>thehomedepot.com</span><em>Done</em></div>
+                <div className="cp-sheet__row">
+                  <Check size={36} />
+                  <h5>Thanks, we’ll have it ready in about 15 minutes.</h5>
+                </div>
+                <p>Park in a curbside spot and tap I’m here when you arrive.</p>
               </div>
             </div>
+            <div className="cp-lock" data-gone={!lock || undefined}>
+              <LockScreen date="Tuesday, April 23" time="2:34" stack="top">
+                <Collapse open={s.notif} reveal="drop">
+                  <Notification data-target="notif" icon={<img src={HD} alt="" width={40} height={40} />} title="The Home Depot" body="Your order is ready for pickup." />
+                </Collapse>
+              </LockScreen>
+            </div>
+            <div className="cp-sleep" data-on={s.dark || undefined} />
           </Phone>
         )
       }}
