@@ -3,42 +3,47 @@ import { Segmented, Stage, Toggle, type Act } from '../../../kit'
 import './shapes.css'
 
 // Shapes: define the model once, and every representation follows.
-// Beats: the cursor turns on song.Explicit? in the modeling panel and an E
-// badge grows into one row of the list; the inspector's Size goes M to L and
-// every song title grows with it; the view switches List to Card and the same
-// three songs re-lay out as cards. The cursor then sets List, M and Explicit
-// back, which is the reset.
+// One surface in two states. The white modeling panel opens into the dark
+// styling window (its rect, color and radius grow as one shape; the header
+// stays put and recolors). Beats: turn song.Explicit? on; press the palette
+// button and the panel opens; Size M to L; List to Card; the cursor presses
+// the connector button and the window folds back into the panel, which is
+// the reset.
 
-type S = { explicit: boolean; size: number; card: boolean }
-const initial: S = { explicit: false, size: 2, card: false }
-const poster: S = { explicit: true, size: 3, card: true }
+type S = { open: boolean; explicit: boolean; size: number; card: boolean }
+const initial: S = { open: false, explicit: false, size: 2, card: false }
+const poster: S = { open: true, explicit: true, size: 3, card: true }
 
 async function script(a: Act<S>) {
-  await a.wait(900)
+  await a.wait(1000)
   a.mark('explicit')
   await a.click({ at: 'explicit', x: 0.5, y: 0.5 })
   a.put({ explicit: true })
   await a.wait(1100)
+  a.mark('open')
+  await a.click({ at: 'palette', x: 0.5, y: 0.5 })
+  a.put({ open: true })
+  await a.wait(1700)
   a.mark('size')
   await a.click({ at: 'size-l', x: 0.5, y: 0.9 })
   a.put({ size: 3 })
-  await a.wait(1200)
+  await a.wait(1100)
   a.mark('card')
   await a.click({ at: 'view-card', x: 0.5, y: 0.9 })
   a.put({ card: true })
   await a.move('rest')
-  await a.wait(3600)
+  await a.wait(3200)
   a.mark('reset')
-  await a.click({ at: 'view-list', x: 0.5, y: 0.9 })
-  a.put({ card: false })
+  await a.click({ at: 'connector', x: 0.5, y: 0.5 })
+  a.put({ open: false })
   await a.wait(500)
-  await a.click({ at: 'size-m', x: 0.5, y: 0.9 })
-  a.put({ size: 2 })
-  await a.wait(400)
+  // hidden behind the folded surface: the styling state returns to its start
+  a.put({ size: 2, card: false })
+  await a.wait(700)
   await a.click({ at: 'explicit', x: 0.5, y: 0.5 })
   a.put({ explicit: false })
   await a.move('rest')
-  await a.wait(800)
+  await a.wait(900)
 }
 
 const SONGS = [
@@ -47,7 +52,7 @@ const SONGS = [
   { title: 'Still Glass', meta: 'Ines Varga · Single · 3:19', art: 'linear-gradient(150deg,#1f6f63,#b9e2c3)' },
 ]
 const SIZES = ['XS', 'S', 'M', 'L', 'XL']
-const TITLE_PX = [11, 13, 15, 19, 23]
+const TITLE_PX = [12, 14, 16, 21, 25]
 
 const Attr = ({ prefix, name, icon, dim, children }: { prefix: string; name: string; icon: React.ReactNode; dim?: boolean; children?: React.ReactNode }) => (
   <div className="sh-attr" data-dim={dim || undefined}>
@@ -60,45 +65,42 @@ const Attr = ({ prefix, name, icon, dim, children }: { prefix: string; name: str
 
 export default function ShapesTrace() {
   return (
-    <Stage<S> width={960} height={480} compact={{ below: 600, width: 358, height: 700 }} initial={initial} poster={poster} script={script} cursor={{ at: 'rest' }} className="sh">
+    <Stage<S> width={960} height={480} compact={{ below: 600, width: 358, height: 452 }} initial={initial} poster={poster} script={script} cursor={{ at: 'rest' }} className="sh">
       {(s) => (
         <>
-          <section className="sh-panel">
-            <header className="sh-head">
-              <span className="sh-cube"><Box size={15} strokeWidth={1.6} /></span>
-              <span className="sh-crumb">Playlist<ChevronRight size={13} /><b>Song</b></span>
-              <span className="sh-round"><Palette size={15} strokeWidth={1.5} /></span>
-            </header>
-            <div className="sh-box sh-ident">
-              <span className="sh-cap">Identifier</span>
-              <div className="sh-ident__row"><Database size={16} strokeWidth={1.5} /><span className="sh-attr__name"><span>song.</span>Title</span></div>
-            </div>
-            <div className="sh-box sh-attrs">
-              <div className="sh-tabs">
-                <span>Taxonomy</span><span data-on>Attributes</span><span>Actions</span>
-                <CirclePlus size={15} strokeWidth={1.5} className="sh-tabs__add" />
-              </div>
-              <Attr prefix="song" name="Duration" icon={<Clock size={15} strokeWidth={1.4} />} />
-              <Attr prefix="album" name="Title" icon={<Type size={15} strokeWidth={1.4} />} />
-              <Attr prefix="playlist" name="Title" icon={<Type size={15} strokeWidth={1.4} />} />
-              <Attr prefix="artist" name="Name" icon={<Type size={15} strokeWidth={1.4} />} />
-              <Attr prefix="song" name="Explicit?" icon={null} dim={!s.explicit}>
-                <Toggle on={s.explicit} className="sh-toggle" data-target="explicit" data-cursor="pointer" />
-              </Attr>
-            </div>
-          </section>
-
-          <section className="sh-win">
-            <header className="sh-win__head">
-              <span className="sh-cube sh-cube--dark"><Box size={15} strokeWidth={1.6} /></span>
-              <span className="sh-crumb sh-crumb--dark">Playlist<ChevronRight size={13} /><b>Song</b></span>
+          <section className="mor" data-open={s.open || undefined}>
+            <header className="mor-head">
+              <span className="mor-cube"><Box size={15} strokeWidth={1.6} /></span>
+              <span className="mor-crumb">Playlist<ChevronRight size={13} /><b>Song</b></span>
               <Segmented className="sh-dseg sh-views" items={['Card', 'List', 'Table']} value={s.card ? 0 : 1} targets={['view-card', 'view-list', undefined]} cursor="pointer" />
-              <span className="sh-round sh-round--dark"><Workflow size={15} strokeWidth={1.5} /></span>
+              <span className="mor-btn mor-btn--palette" data-target="palette" data-cursor="pointer"><Palette size={15} strokeWidth={1.5} /></span>
+              <span className="mor-btn mor-btn--link" data-target="connector" data-cursor="pointer"><Workflow size={15} strokeWidth={1.5} /></span>
             </header>
-            <div className="sh-win__body">
+
+            <div className="mor-model">
+              <div className="sh-box sh-ident">
+                <span className="sh-cap">Identifier</span>
+                <div className="sh-ident__row"><Database size={16} strokeWidth={1.5} /><span className="sh-attr__name"><span>song.</span>Title</span></div>
+              </div>
+              <div className="sh-box sh-attrs">
+                <div className="sh-tabs">
+                  <span>Taxonomy</span><span data-on>Attributes</span><span>Actions</span>
+                  <CirclePlus size={15} strokeWidth={1.5} className="sh-tabs__add" />
+                </div>
+                <Attr prefix="song" name="Duration" icon={<Clock size={15} strokeWidth={1.4} />} />
+                <Attr prefix="album" name="Title" icon={<Type size={15} strokeWidth={1.4} />} />
+                <Attr prefix="playlist" name="Title" icon={<Type size={15} strokeWidth={1.4} />} />
+                <Attr prefix="artist" name="Name" icon={<Type size={15} strokeWidth={1.4} />} />
+                <Attr prefix="song" name="Explicit?" icon={null} dim={!s.explicit}>
+                  <Toggle on={s.explicit} className="sh-toggle" data-target="explicit" data-cursor="pointer" />
+                </Attr>
+              </div>
+            </div>
+
+            <div className="mor-style">
               <aside className="sh-insp">
                 <div className="sh-insp__title"><Database size={16} strokeWidth={1.5} /><span><i>song.</i>Title</span></div>
-                <div className="sh-insp__row sh-insp__row--style"><span>Text Style</span><b>Song Title<ChevronDown size={13} /></b></div>
+                <div className="sh-insp__row"><span>Text Style</span><b>Song Title<ChevronDown size={13} /></b></div>
                 <div className="sh-insp__sec"><span>Size</span>
                   <Segmented className="sh-dseg" items={SIZES} value={s.size} targets={['size-xs', 'size-s', 'size-m', 'size-l', 'size-xl']} cursor="pointer" />
                 </div>
