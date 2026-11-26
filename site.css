@@ -228,3 +228,24 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .tile { min-height: 0; }
   .tile-copy { padding: 28px 24px 0; }
 }
+
+/* Spot illustrations (shared illustrated set) */
+.spot { margin: 8px 0 32px; }
+.spot img { width: min(100%, 520px); height: auto; }
+.about-portrait { width: 140px; height: 140px; border-radius: 50%; background: var(--paper-2); margin-bottom: 24px; }
+
+/* Before/after step flow */
+.flow { margin: 32px 0; display: grid; gap: 14px; }
+.flow-row { display: grid; gap: 8px; }
+.flow-label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.flow ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; counter-reset: step; }
+.flow li { counter-increment: step; font-size: 14px; padding: 6px 10px; border-radius: 8px; background: var(--paper-2); color: var(--ink-2); }
+.flow li::before { content: counter(step); display: inline-block; min-width: 1.1em; margin-right: 6px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.flow-row.is-after li { background: #fdeee3; color: #9a3d0c; font-weight: 500; }
+.flow-row.is-after li::before { color: #c2410c; }
+.flow figcaption { font-size: 14px; color: var(--muted); }
+
+/* More-work thumbnails */
+.more a { grid-template-columns: 120px 170px 1fr auto; align-items: center; }
+.more-thumb { width: 120px; height: 68px; object-fit: contain; }
+@media (max-width: 860px) { .more a { grid-template-columns: 72px 1fr auto; } .more-thumb { width: 72px; height: 44px; grid-row: span 2; } .more .co { grid-column: 2 / -1; } }

@@ -6,11 +6,19 @@
   <title>Price adjustments in Order Up · The Home Depot · Aaron Benjamin</title>
   <meta name="description" content="How I redesigned markdowns in The Home Depot’s Order Up so associates could adjust a price without abandoning the order, within approval and budget rules.">
   <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Price adjustments in Order Up · The Home Depot · Aaron Benjamin">
+  <meta property="og:description" content="How I redesigned markdowns in The Home Depot’s Order Up so associates could adjust a price without abandoning the order, within approval and budget rules.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://www.aaronbenjamin.design/assets/og/price-adjustments.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://www.aaronbenjamin.design/work/price-adjustments.html">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/figma/aaron-hero.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/site.css?v=1795706243">
+  <link rel="stylesheet" href="/site.css?v=1795710135">
   <link rel="stylesheet" href="/newsite/assets/cases/markdown-demo.css">
 </head>
 <body>
@@ -39,7 +47,7 @@
 
       <div class="wrap">
         <dl class="snapshot">
-          <div><dt>Role</dt><dd>Staff UX Designer. I led discovery, interaction design, prototyping and testing.</dd></div>
+          <div><dt>Role</dt><dd>Staff UX Designer. I ran the store research myself, then designed, prototyped and tested the workflow end to end.</dd></div>
           <div><dt>Team</dt><dd>Product manager, 6 engineers, store operations, a field research partner</dd></div>
           <div><dt>Timeline</dt><dd>5 months, from store visits to chain-wide rollout</dd></div>
           <div><dt>Outcome</dt><dd>32% faster markdowns, in all 2,300 stores</dd></div>
@@ -49,8 +57,14 @@
           <p class="label">The problem</p>
           <div>
             <h2 id="problem">A routine request turned into a restart.</h2>
+            <figure class="spot"><img src="/assets/img/spots/price-adjustments.webp" alt="Illustration: a puzzled associate in an orange apron tangled in a long receipt at a register." loading="lazy" width="1400" height="565"></figure>
             <p>Order Up is the app Home Depot associates use to build orders in the aisle and at the service desk. Competitor price matches and discounts for damaged items happen many times a day in every store, yet Order Up had no consistent way to handle them, and its reason codes didn’t cover the situations associates actually ran into.</p>
             <p>I visited 12 stores, watched associates work, and interviewed them and their managers. The workaround was the same everywhere: print a receipt, cancel the order, open a different app, scan the receipt to rebuild the order, apply the discount, then check out. Customers stood waiting through all of it.</p>
+            <figure class="flow" aria-label="Steps to apply one markdown, before and after">
+              <div class="flow-row"><span class="flow-label">Before · 7 steps, 2 apps</span><ol><li>Print receipt</li><li>Cancel order</li><li>Open second app</li><li>Scan receipt</li><li>Rebuild order</li><li>Apply discount</li><li>Check out again</li></ol></div>
+              <div class="flow-row is-after"><span class="flow-label">After · 3 steps, 1 app</span><ol><li>Apply markdown</li><li>Enter amount</li><li>Apply</li></ol></div>
+              <figcaption>The observed workaround in 12 stores, and the redesigned flow.</figcaption>
+            </figure>
             <p class="pullquote">Managers trusted associates to make the call. The software didn’t.</p>
             <p>The real problem wasn’t a missing button. Associates already had the authority to make these decisions, but no safe place in the product to act on it. Every workaround also made shrink and policy compliance harder for store leadership to see.</p>
           </div>
@@ -120,7 +134,7 @@
               <div class="metric"><b>2,300</b><span>stores using it after rollout</span></div>
               <div class="metric"><b>18%</b><span>less unexplained shrink in pilot stores</span></div>
             </div>
-            <p>Store leaders also reported that associates followed the standard procedure more often and felt more trusted to handle routine customer requests on the spot.</p>
+            <p>Because every markdown now records a reason code inside the order, adjustments that used to disappear into untracked workarounds became visible to store leadership, which is where the shrink reduction came from. Leaders also reported that associates followed the standard procedure more often and felt more trusted to handle routine requests on the spot.</p>
           </div>
         </section>
 
