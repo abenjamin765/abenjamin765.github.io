@@ -1,0 +1,1 @@
+import{j as a}from"./mount-DKpza_MS.js";const i=({n:s})=>a.jsx("span",{className:"hl-av",children:s[0]}),n=({k:s,children:l})=>a.jsxs("span",{className:"hl-pill","data-k":s,children:[a.jsx("i",{}),l]});export{i as A,n as P};

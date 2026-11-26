@@ -1,6 +1,7 @@
 import { Stage, type Act } from '../../../kit'
 import { ACCENT, Seg, WALL } from './shared'
 import sofa from './img/sofa.jpg'
+import logo from './img/amazon-marketplace.png'
 import './hero.css'
 
 // A desktop mail client holding the shipped email. Before: the old wall of
@@ -14,8 +15,8 @@ const initial: S = { view: 0, n: 0, scroll: 0, chips: 0 }
 // Section tops inside the email column at scroll 0, the scroll stops, and the
 // chip docks, per layout. Measured from the rendered DOM.
 const L = {
-  wide: { T: [233, 495, 607, 728], stops: [147, 409, 521, 631], max: 631, dock: [30, 88, 146, 204], off: 24 },
-  compact: { T: [267, 685, 870, 1037], stops: [153, 571, 756, 960], max: 1125, dock: [0, 0, 0, 0], off: 24 },
+  wide: { T: [291, 647, 774, 910], stops: [205, 561, 688, 824], max: 824, dock: [30, 88, 146, 204], off: 24 },
+  compact: { T: [270, 761, 964, 1143], stops: [156, 647, 850, 1029], max: 1220, dock: [0, 0, 0, 0], off: 24 },
 }
 const CHIPS = ['Explain the event', 'Set expectations', 'Covered: first claim', 'Prevent the next one']
 const BULLETS = [
@@ -56,7 +57,7 @@ function Tag({ i, on }: { i: number; on: boolean }) {
 
 export default function AzHero() {
   return (
-    <Stage<S> width={960} height={480} compact={{ below: 640, width: 358, height: 470 }} initial={initial} poster={{ view: 1, n: 5, scroll: typeof window !== 'undefined' && window.innerWidth < 640 ? 756 : 321, chips: 3 }} script={script} accent={ACCENT} cursor={{ at: { wide: { x: 640, y: 330 }, compact: { x: 280, y: 300 } } }} className="azh">
+    <Stage<S> width={960} height={480} compact={{ below: 640, width: 358, height: 470 }} initial={initial} poster={{ view: 1, n: 5, scroll: typeof window !== 'undefined' && window.innerWidth < 640 ? 850 : 448, chips: 3 }} script={script} accent={ACCENT} cursor={{ at: { wide: { x: 640, y: 330 }, compact: { x: 280, y: 300 } } }} className="azh">
       {(s, _r, layout) => {
         const c = layout === 'compact'
         const g = L[c ? 'compact' : 'wide']
@@ -69,7 +70,7 @@ export default function AzHero() {
               <div className="mx-head">
                 <span className="mx-av" aria-hidden="true">a</span>
                 <div className="mx-meta">
-                  <div className="mx-subj">New A-to-z claim for order 111-111111-111111</div>
+                  <div className="mx-subj">{c ? 'New A-to-z claim on your order' : 'New A-to-z claim for order 111-111111-111111'}</div>
                   <div className="mx-from"><b>Amazon Marketplace</b>{c ? '' : <span> seller-notification@marketplace.example</span>}</div>
                 </div>
                 {!c && <span className="mx-time">9:41 AM</span>}
@@ -80,11 +81,7 @@ export default function AzHero() {
                   <div className="mx-col em">
                     <div className="mx-new" data-off={s.view === 0 || undefined}>
                       <div className="em-top em-g" data-on={built(1)}>
-                        <div className="em-logo">
-                          <span className="em-a">amazon</span>
-                          <svg className="em-smile" width="62" height="12" viewBox="0 0 62 12" aria-hidden="true"><path d="M3 3 Q30 17 58 2" fill="none" stroke="#f90" strokeWidth="3" strokeLinecap="round" /></svg>
-                          <span className="em-m">marketplace</span>
-                        </div>
+                        <img className="em-logo" src={logo} alt="amazon marketplace" width="183" height="28" />
                         <div className="em-date">13 October 2017</div>
                       </div>
                       <div className="em-band em-g" data-on={built(2)}>New A-to-z claim for <u>order ID 111-111111-111111</u></div>
@@ -100,7 +97,7 @@ export default function AzHero() {
                             <div className="em-btn">View claim</div>
                           </div>
                           <div className="em-prod">
-                            <img className="em-thumb" src={sofa} alt="" width="56" height="56" />
+                            <img className="em-thumb" src={sofa} alt="" width="64" height="64" />
                             <div>
                               <div>Divano Roma Furniture - Mid Century Modern…</div>
                               <div><b>Estimated delivery date:</b> 12/07/2017 - 12/11/2017</div>
