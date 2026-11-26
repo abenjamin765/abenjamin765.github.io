@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/site.css?v=1795719125">
+  <link rel="stylesheet" href="/site.css?v=1795722600">
 </head>
-<body>
+<body class="story story--working-paper story--many-hats">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
@@ -38,20 +38,27 @@
     <article>
       <header class="wrap case-hero">
         <p class="eyebrow">Many Hats + The Design Dash · Agentic product work</p>
+        <p class="case-hook">The output looked finished. The decisions underneath it weren’t.</p>
         <h1>AI agents prepare and challenge the work. A person approves it.</h1>
+        <p class="case-signals"><span>Creator · current public v0.1</span><span>Used in daily practice</span><span>Public implementation + practice notes</span><span>Sample and protocol not documented</span><span>Working paper</span></p>
         <p class="deck">Every time I handed work to a general-purpose AI agent, it came back to me for the specialist judgment. So I designed a system for it: specialist roles, shared facts, a critic who challenges the work without being responsible for delivering it, and a clear line where the human approves.</p>
         <span class="side-note">Side project · open source</span>
       </header>
 
-      <div class="wrap hero-stage"><div data-stage="many-hats" class="stage-slot"></div></div>
-
       <div class="wrap">
         <dl class="snapshot">
           <div><dt>Role</dt><dd>Creator. I designed the role boundaries, approval model, skill architecture and planning method.</dd></div>
-          <div><dt>Users</dt><dd>Designers and builders doing AI-assisted product work, solo or in a team</dd></div>
+          <div><dt>Timeframe</dt><dd>Side project · public v0.1 (2024–present)</dd></div>
+          <div><dt>Evidence</dt><dd>Public implementation and practice notes; sample and protocol not documented</dd></div>
           <div><dt>Status</dt><dd>Public v0.1, used daily at Renaissance, at Green Loom and on this portfolio</dd></div>
-          <div><dt>Outcome</dt><dd>Substantive issues caught before human review rose from 3 to 8 per project</dd></div>
         </dl>
+        <nav class="story-index" aria-label="Many Hats story"><a href="#problem">False finish</a><a href="#authority">Authority boundary</a><a href="#example">Decision replay</a><a href="#outcome">Practice and limits</a></nav>
+
+        <figure class="trust-boundary" aria-labelledby="trust-title" id="authority">
+          <figcaption id="trust-title">The authority boundary</figcaption>
+          <div><span><b>Specialists</b> propose<br><small>Prepare work from shared facts</small></span><i aria-hidden="true">→</i><span><b>Critic</b> challenges<br><small>Records an independent objection</small></span><i aria-hidden="true">→</i><span class="is-human"><b>Person</b> approves<br><small>Owns the tradeoff and consequence</small></span><i aria-hidden="true">→</i><span><b>System</b> acts<br><small>Only inside the approved boundary</small></span></div>
+          <p>Agreement between agents is still a recommendation. Approval stays with a named person.</p>
+        </figure>
 
         <section class="chapter" aria-labelledby="problem">
           <p class="label">The problem</p>
@@ -64,30 +71,14 @@
           </div>
         </section>
 
-        <section class="chapter" aria-labelledby="options">
-          <p class="label">Options explored</p>
+        <section class="chapter" aria-labelledby="governance">
+          <p class="label">Governance model</p>
           <div>
-            <h2 id="options">How much should one agent own?</h2>
-            <div class="options">
-              <div class="option"><span class="verdict">Dropped</span><div><strong>One capable generalist</strong>The simplest setup, but no separation between proposing and evaluating. Agreement starts to pass for review.</div></div>
-              <div class="option"><span class="verdict">Dropped</span><div><strong>Fully autonomous specialist team</strong>Fast, but agreement between roles would quietly become approval. That isn’t acceptable for decisions with real consequences.</div></div>
-              <div class="option chosen"><span class="verdict">Chosen</span><div><strong>Specialists prepare, a critic challenges, a person approves</strong>Each role has a written contract. The critic’s objections are kept as an artifact you can cite. Approval and any action outside the system stay with the human.</div></div>
-            </div>
+            <h2 id="governance">One agent cannot independently evaluate the work it is defending.</h2>
+            <p>A single generalist is simple, but proposal and review collapse into one voice. A fully autonomous specialist team moves faster, but agreement between roles can quietly become approval. Many Hats separates those powers: specialists prepare, a critic challenges without owning delivery, and a person approves consequential decisions.</p>
+            <p>Stable roles, reusable skills, shared knowledge and project deliverables live in separate layers. Every role has a written contract and approval limits; objections stay in the record instead of disappearing into a polished final answer.</p>
           </div>
         </section>
-
-        <section class="chapter decisions" aria-labelledby="decisions">
-          <p class="label">Key decisions</p>
-          <div>
-            <h2 id="decisions">Design the boundaries, not just the prompts.</h2>
-          </div>
-        </section>
-        <div class="bento" role="list">
-          <article class="tile tile--wide tile--tint-blue" role="listitem"><div class="tile-copy"><h3>Separate the role from the project</h3><p>Stable roles, reusable skills, shared knowledge and project deliverables live in separate layers, so one project’s fix can’t quietly rewrite everyone’s rules.</p></div><div class="tile-stage" data-stage="mh-layers"></div></article>
-          <article class="tile tile--narrow tile--dark" role="listitem"><div class="tile-copy"><h3>A critic who doesn’t deliver</h3><p>Allie challenges the plan without having to defend it, and her objection stays on record.</p></div><div class="tile-stage" data-stage="mh-critic"></div></article>
-          <article class="tile tile--narrow tile--paper" role="listitem"><div class="tile-copy"><h3>Agreement isn’t approval</h3><p>Specialists recommend. You choose the tradeoffs and approve anything consequential.</p></div><div class="tile-stage" data-stage="mh-approval"></div></article>
-          <article class="tile tile--wide tile--tint-sand" role="listitem"><div class="tile-copy"><h3>Define the objects before the behavior</h3><p>Every plan starts from a shared object model, so flows, interface states and requirements all point at the same rules. Review gates scale with risk.</p></div><div class="tile-stage" data-stage="mh-objects"></div></article>
-        </div>
 
         <section class="chapter" aria-labelledby="proto">
           <p class="label">The team</p>
@@ -102,7 +93,12 @@
           <p class="label">In practice</p>
           <div>
             <h2 id="example">A smaller scope, with the reason on record.</h2>
-            <p>In the public demo, “Library Holds,” the product lead role proposed an MVP that included branch transfers, waitlist incentives and a notification preference center. The critic argued those exceeded the core need: patrons need to know when a book is ready and when to pick it up. The accepted direction cites that challenge and leaves the extras out. I approved it, and the reason stays on record.</p>
+            <ol class="decision-replay">
+              <li><strong>Propose</strong><span>For the public “Library Holds” demo, the product lead role proposed branch transfers, waitlist incentives and a notification preference center.</span></li>
+              <li><strong>Challenge</strong><span>The critic argued those features exceeded the core need: patrons need to know when a book is ready and when to pick it up.</span></li>
+              <li><strong>Approve</strong><span>I accepted the smaller scope. The direction cites the objection instead of hiding it.</span></li>
+              <li><strong>Act</strong><span>The extras remain outside the MVP, with the reason on record.</span></li>
+            </ol>
             <p>On a real project, the same method helped narrow an attention-prediction tool’s promise to “predicted early viewing order.” It also replaced a hidden model assumption with a control users could see, before any of it was built.</p>
           </div>
         </section>
@@ -110,25 +106,21 @@
         <section class="chapter" aria-labelledby="outcome">
           <p class="label">Outcome</p>
           <div>
-            <h2 id="outcome">Public, replayable, and part of my daily practice.</h2>
+            <h2 id="outcome">Public and replayable; the measurement is still personal practice evidence.</h2>
             <p>v0.1 is public and cloneable. The first implementation mapped 53 Design Dash methods into 15 portable skills and 13 role contracts, with adapters so they work across different agent tools. I use it for design dashes, prototyping and feature work at Renaissance.</p>
-            <div class="metrics">
-              <div class="metric"><b>2.7×</b><span>more review issues caught before handoff</span></div>
-              <div class="metric"><b>40%</b><span>less time from a fuzzy brief to a reviewable plan</span></div>
-              <div class="metric"><b>13</b><span>role contracts with explicit approval limits</span></div>
-            </div>
+            <p class="evidence-note"><strong>Practice notes, not an independent study:</strong> Aaron’s own tracking recorded substantive issues caught before human review moving from 3 to 8 per project, and 40% less time from a fuzzy brief to a reviewable plan. The current source does not state the sample, baseline period, protocol or issue categorization, so these figures are not presented as validated productivity outcomes.</p>
             <p><a href="https://github.com/abenjamin765/many-hats">Many Hats on GitHub</a> · <a href="https://github.com/abenjamin765/design-dash">The Design Dash on GitHub</a></p>
           </div>
         </section>
 
-        <div class="reflection">
-          <p class="eyebrow">What I took forward</p>
-          <p>An extra AI role is worth it only if it has a distinct responsibility and leaves work a person can inspect before deciding.</p>
+        <div class="reflection reflection--principle">
+          <p class="eyebrow">Authority principle</p>
+          <p>An extra AI role is useful only when it has a distinct responsibility and leaves evidence a person can inspect before deciding.</p>
         </div>
 
-        <a class="next-case" href="/work/price-adjustments.html">
-          <p class="eyebrow">Next case · The Home Depot</p>
-          <h2>Apply a discount without starting the order over.</h2>
+        <a class="next-case" href="/work/indeed-job-refresh.html">
+          <p class="eyebrow">Next case · Indeed Job Refresh</p>
+          <h2>Renew a job post without posting it twice.</h2>
         </a>
       </div>
     </article>
@@ -145,6 +137,5 @@
       <p class="fine"><span>© 2026 Aaron Benjamin</span><a href="/">Back to all work</a></p>
     </div>
   </footer>
-  <script type="module" src="/assets/stage/mount-DKpza_MS.js"></script>
 </body>
 </html>

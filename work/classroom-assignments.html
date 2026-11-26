@@ -18,10 +18,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/site.css?v=1795719125">
+  <link rel="stylesheet" href="/site.css?v=1795722600">
   <link rel="stylesheet" href="/newsite/assets/cases/classroom-demo.css">
 </head>
-<body>
+<body class="story story--field story--classroom">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
@@ -39,19 +39,33 @@
     <article>
       <header class="wrap case-hero">
         <p class="eyebrow">Renaissance · Classroom assignment management</p>
+        <p class="case-hook">The dashboard said 11 of 16 were done. It couldn’t name the five who needed help.</p>
         <h1>Show teachers which students need help today.</h1>
+        <p class="case-signals"><span>Lead product designer · 6 weeks</span><span>Shipped product</span><span>60-day product analytics</span><span>41% fewer report exits · hub-level result</span><span>Flagship field report</span></p>
         <p class="deck">Renaissance’s new hub gathered assignments from several learning products into one list. But to see which students needed help, teachers still had to leave it. I pushed back on that MVP and got product, research and engineering behind a different direction. It shipped in six weeks.</p>
       </header>
 
-      <div class="wrap hero-stage"><div data-stage="assignment-hub" class="stage-slot"></div></div>
+      <section class="wrap count-question" aria-labelledby="count-question-title">
+        <div class="count-question__number" aria-hidden="true">11/16</div>
+        <div>
+          <p class="eyebrow">The accepted MVP</p>
+          <h2 id="count-question-title">A completion count could not answer the teacher’s question.</h2>
+          <p>Version 1 could say how many students had finished. To learn who had finished—or who had not started—the teacher had to leave the hub for a report in the original product.</p>
+          <p class="pullquote">I argued that “Who needs my help today?” belonged in the core experience, not a later phase.</p>
+        </div>
+      </section>
 
       <div class="wrap">
         <dl class="snapshot">
           <div><dt>Role</dt><dd>Lead product designer. I set direction, designed the interactions, led the shared modeling and saw it through delivery.</dd></div>
           <div><dt>Team</dt><dd>Product manager, UX research, 5 engineers, owners of three product APIs</dd></div>
+          <div><dt>Timeframe</dt><dd>6 weeks, 2023</dd></div>
+          <div><dt>Status</dt><dd>Shipped · measured for 60 days</dd></div>
           <div><dt>Timeline</dt><dd>4 weeks of research and design, 2 weeks of development</dd></div>
           <div><dt>Outcome</dt><dd>41% fewer exits to product reports; the hub met its adoption goal</dd></div>
+          <div><dt>Evidence</dt><dd>Direct measured outcome over 60 days; hub-level result (not per-student attribution)</dd></div>
         </dl>
+        <nav class="story-index" aria-label="Classroom assignments story"><a href="#problem">The unanswered count</a><a href="#options">The MVP challenge</a><a href="#decisions">Shared model</a><a href="#outcome">Six-week release</a></nav>
 
         <section class="chapter" aria-labelledby="problem">
           <p class="label">The problem</p>
@@ -60,7 +74,7 @@
             <p>Teachers assign work in several Renaissance products: skills practice, reading, quizzes. Version 1 of the hub collected all of it into a single table with sorting, filtering and completion counts. The team, me included, expected that to be enough.</p>
             <p>It wasn’t. A count like “11/16” told teachers how many students had finished, but not who had finished or who hadn’t started. To find out, they opened a report in the original product, which took them out of the hub.</p>
             <p class="pullquote">Assignments was the app’s most-visited page, and the page that sent the most users away to individual products.</p>
-            <p>I argued that showing which students needed help belonged in the core experience, not in a later phase. The question teachers bring to this page is “Who needs my help today?”, so the hub would only feel complete once it could answer that.</p>
+            <p>I argued that showing which students needed help belonged in the core experience, not in a later phase. The hub would only feel complete once it could answer that question.</p>
             <figure class="figure">
               <img src="/newsite/assets/img/folio/project--assignment-management/responsive/teacher-current-state-storyboard-v1.png-1536.webp" width="1536" height="1024" loading="lazy" alt="Three-panel storyboard: a teacher sees an 11-of-16 completion count, leaves Assignments to open a separate product report, then finds the students there.">
               <figcaption>Before: one count, then a trip to another product to see the names behind it.</figcaption>
@@ -82,22 +96,45 @@
         </section>
 
         <section class="chapter decisions" aria-labelledby="decisions">
-          <p class="label">Key decisions</p>
+          <p class="label">Shared product model</p>
           <div>
-            <h2 id="decisions">Start with urgent work. Open it to see who needs help.</h2>
+            <h2 id="decisions">The interface could not change until the shared model did.</h2>
+            <p>Grouping work by urgency solved the teacher’s triage problem. Showing the students behind each count required a shared assignment model and new per-student detail from three product APIs.</p>
+            <figure class="system-map system-map--assignments" aria-labelledby="assignment-model-title">
+              <div class="system-map__sources" aria-label="Three product sources">
+                <span>Skills practice</span>
+                <span>Reading</span>
+                <span>Quizzes</span>
+              </div>
+              <div class="system-map__core">
+                <p class="eyebrow">Shared object</p>
+                <h3 id="assignment-model-title">Assignment</h3>
+                <p>Shared title and dates</p>
+              </div>
+              <div class="system-map__outputs" aria-label="Details made available to the hub">
+                <span>Per-student status</span>
+                <span>Product-specific scores or pages read</span>
+                <span>Pre-filtered by timeframe</span>
+              </div>
+              <figcaption>Conceptual diagram created for this case study from the implemented shared model and API changes.</figcaption>
+            </figure>
           </div>
         </section>
-        <div class="bento" role="list">
-          <article class="tile tile--wide tile--tint-blue" role="listitem"><div class="tile-copy"><h3>Group by urgency, not by product</h3><p>New, Overdue, Due soon, In progress, Done: the order teachers already triage in. In testing they went straight to Overdue.</p></div><div class="tile-stage" data-stage="ra-urgency"></div></article>
-          <article class="tile tile--narrow tile--paper" role="listitem"><div class="tile-copy"><h3>Not started comes first</h3><p>Open an assignment and the students who need a nudge are at the top.</p></div><div class="tile-stage" data-stage="ra-notstarted"></div></article>
-          <article class="tile tile--narrow tile--dark" role="listitem"><div class="tile-copy"><h3>Shared attributes, product-specific results</h3><p>One assignment model across three products: shared title and dates, product-specific scores or pages read.</p></div><div class="tile-stage" data-stage="ra-model"></div></article>
-          <article class="tile tile--wide tile--tint-sand" role="listitem"><div class="tile-copy"><h3>Change the API, not just the screen</h3><p>The API only returned counts. I worked with the API owners to add per-student detail, pre-filtered by timeframe so the page stayed fast.</p></div><div class="tile-stage" data-stage="ra-api"></div></article>
+        <div class="decision-records decision-records--classroom" role="list" aria-label="Product and system decisions">
+          <article class="decision-record" role="listitem"><p class="eyebrow">Triage</p><h3>Group by urgency, not by product</h3><p>New, Overdue, Due soon, In progress, Done: the order teachers already triage in. In testing they went straight to Overdue.</p></article>
+          <article class="decision-record" role="listitem"><p class="eyebrow">Attention</p><h3>Not started comes first</h3><p>Open an assignment and the students who need a nudge are at the top.</p></article>
+          <article class="decision-record" role="listitem"><p class="eyebrow">Architecture</p><h3>Change the API, not just the screen</h3><p>The API only returned counts. I worked with the API owners to add per-student detail, pre-filtered by timeframe so the page stayed fast.</p></article>
         </div>
 
         <section class="chapter" aria-labelledby="proto">
           <p class="label">Prototype</p>
           <div>
-            <h2 id="proto">Compare before and after.</h2>
+            <h2 id="proto">First answer the question. Then explore the full model.</h2>
+            <div class="comparison-guide" role="group" aria-label="Summary of the before and after assignment experience">
+              <article><p class="eyebrow">Before</p><h3>11/16 complete</h3><p>The count stopped at the assignment. Teachers left the hub to find the five students who still needed attention.</p></article>
+              <article><p class="eyebrow">After</p><h3>Urgency, then names</h3><p>Assignments are grouped by urgency. Opening one puts students who have not started at the top, with product-specific results alongside them.</p></article>
+            </div>
+            <p class="asset-caption">Portfolio reconstruction from the shipped assignment model; sample student data.</p>
             <figure class="assignment-comparison" id="assignment-comparison" aria-label="Before and after assignment layouts"><div class="assignment-comparison__tabs" hidden="hidden" role="tablist" aria-label="Compare assignment designs"><button id="comparison-before-tab" type="button" role="tab" aria-controls="comparison-before" aria-selected="true">Before</button><button id="comparison-after-tab" type="button" role="tab" aria-controls="comparison-after" aria-selected="false" tabindex="-1">After</button></div><div class="assignment-comparison__panel" id="comparison-before" role="tabpanel" aria-labelledby="comparison-before-tab" tabindex="0"><h3 class="assignment-comparison__fallback-title">Before</h3><div class="assignment-comparison__table-scroll" tabindex="0" aria-label="Original assignment table. Scroll horizontally to see all columns."><table class="assignment-comparison__table"><caption class="visually-hidden">Original assignments table with completion counts</caption><thead><tr><th scope="col"><span class="assignment-comparison__column-name">Name</span></th><th scope="col"><span class="assignment-comparison__column-name">Type</span></th><th scope="col"><span class="assignment-comparison__column-name">Assigned</span></th><th scope="col"><span class="assignment-comparison__column-name">Status<img class="assignment-comparison__sort" src="/newsite/assets/img/folio/project--assignment-management/comparison-icons/arrow.svg" alt="Sorted by status"/></span></th><th scope="col"><span class="assignment-comparison__column-name">Assigned by</span></th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody><tr><th scope="row">Long Division Practice</th><td>Skills Practice</td><td>Feb 2, 2026</td><td><div class="assignment-comparison__status-cell"><span class="assignment-comparison__badge assignment-comparison__badge--assigned"><img src="/newsite/assets/img/folio/project--assignment-management/comparison-icons/assigned.svg" alt=""/>Assigned</span><span>0/16</span></div></td><td>Me (Jane Doe)</td><td><span class="assignment-comparison__delete" role="img" aria-label="Delete action shown in original design"><svg class="folio-icon" aria-hidden="true" focusable="false"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -139,11 +176,12 @@
               <div class="metric"><b>23%</b><span>more teachers using the hub each week</span></div>
               <div class="metric"><b>6 wks</b><span>from first research session to release</span></div>
             </div>
+            <p class="evidence-note"><strong>Evidence:</strong> Product analytics measured for 60 days after launch. The adoption result applies to the assignment hub as a whole.</p>
           </div>
         </section>
 
-        <div class="reflection">
-          <p class="eyebrow">What I took forward</p>
+        <div class="reflection reflection--belief">
+          <p class="eyebrow">What “complete” came to mean</p>
           <p>Merging products into one hub was only the start. It became useful once teachers could see what to do next without leaving.</p>
         </div>
 
@@ -166,7 +204,6 @@
       <p class="fine"><span>© 2026 Aaron Benjamin</span><a href="/">Back to all work</a></p>
     </div>
   </footer>
-  <script type="module" src="/assets/stage/mount-DKpza_MS.js"></script>
   <script src="/newsite/assets/cases/assignment-demo.js" defer></script>
   <script src="/newsite/assets/cases/assignment-comparison.js" defer></script>
 </body>

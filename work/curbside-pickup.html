@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/site.css?v=1795719125">
+  <link rel="stylesheet" href="/site.css?v=1795722600">
 </head>
-<body>
+<body class="story story--brief story--curbside">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
@@ -38,65 +38,51 @@
     <article>
       <header class="wrap case-hero">
         <p class="eyebrow">The Home Depot · Curbside pickup</p>
+        <p class="case-hook">The wait was short. The uncertainty was not.</p>
         <h1>Stay in the car. The store knows you’re here.</h1>
+        <p class="case-signals"><span>Staff UX Designer · early 2020</span><span>50-store, 60-day pilot</span><span>Field research + combined service result</span><span>Interface effect not isolated</span><span>Case brief</span></p>
         <p class="deck">Customers parked and waited without knowing whether the store knew. Some walked inside and changed their pickup plan. I used field findings to win support for arrival timing in the pickup email and check-in feedback in the app, tested in a limited pilot.</p>
       </header>
-
-      <div class="wrap hero-stage"><div data-stage="cp-hero" class="stage-slot"></div></div>
 
       <div class="wrap">
         <dl class="snapshot">
           <div><dt>Role</dt><dd>Staff UX Designer. I ran the field research, wrote the pilot proposal, and designed the pickup email and app notifications.</dd></div>
           <div><dt>Team</dt><dd>Customers, associates and store managers in research; product partners and pickup stakeholders</dd></div>
+          <div><dt>Timeframe</dt><dd>Early 2020</dd></div>
+          <div><dt>Status</dt><dd>Limited pilot · combined result</dd></div>
           <div><dt>Timeline</dt><dd>Early 2020, with a pilot in 50 stores over 60 days</dd></div>
           <div><dt>Outcome</dt><dd>Fewer than 10% of customers called to change pickup method, down from a baseline near 30%</dd></div>
+          <div><dt>Evidence</dt><dd>Field research plus a limited pilot that changed communication and operations together</dd></div>
+          <div><dt>Known limit</dt><dd>The pilot cannot isolate the interface’s effect from the operational changes</dd></div>
         </dl>
 
         <section class="chapter" aria-labelledby="problem">
           <p class="label">The problem</p>
           <div>
             <h2 id="problem">An uncertain customer became extra work in the store.</h2>
-            <figure class="spot"><img src="/newsite/img/work/illustrated/curbside-pickup-hero-v3.webp" alt="Illustration: an associate with a cart of orders waits by a customer’s car while the customer walks into the store." loading="lazy" width="1983" height="793"></figure>
             <p>During store visits, I kept seeing customers park, wait, then walk to the service desk to switch to in-store pickup. A fulfillment change could send associates moving an order from one end of the store to the other.</p>
             <p>I interviewed customers, associates and managers. The gap was feedback. Customers could call or open the app and still not know whether check-in had worked or an order was on its way.</p>
             <p class="pullquote">The wait was short. The uncertainty was not.</p>
             <p>The arrival signal needed the app, a login and a Wi-Fi connection, yet it gave customers no acknowledgment. Weak parking-lot signals and nearby errands also made detection unreliable as a guide to when customers needed help. Email offered another way to share arrival timing.</p>
             <figure class="figure">
               <img src="/newsite/assets/img/folio/project--curbside-pickup/responsive/two-sides-of-the-same-wait-v3.png-1100.webp" width="1671" height="941" loading="lazy" alt="Illustrated customer and store journeys highlight the missing confirmation back to the customer.">
-              <figcaption>The customer’s wait and the store’s work, side by side. The confirmation back to the customer was missing.</figcaption>
+              <figcaption>Conceptual service timeline created for this case study from the verified field-research sequence. The acknowledgment back to the customer was missing.</figcaption>
             </figure>
           </div>
         </section>
 
-        <section class="chapter" aria-labelledby="options">
-          <p class="label">Options explored</p>
+        <section class="chapter" aria-labelledby="decision">
+          <p class="label">Channel decision</p>
           <div>
-            <h2 id="options">Three ways to close the feedback gap.</h2>
-            <p>The running strategy was to market the app and push login. I weighed that against two alternatives and made the tradeoff explicit in a proposal deck.</p>
-            <div class="options">
-              <div class="option"><span class="verdict">Dropped</span><div><strong>Push more app adoption</strong>More app use could help operations, but it would not close the feedback gap on its own.</div></div>
-              <div class="option"><span class="verdict">Dropped</span><div><strong>Rely on automatic arrival detection</strong>Weak parking-lot signals and nearby errands made it an unreliable guide to when customers needed help.</div></div>
-              <div class="option chosen"><span class="verdict">Chosen</span><div><strong>Email ETA and check-in, plus app feedback</strong>ETA choices and check-in in the pickup email, paired with app notifications for success, failure recovery and order progress. Making email pickup easier could reduce the incentive to download the app, and I said so up front.</div></div>
-            </div>
+            <h2 id="decision">Choose service success over a cleaner app-adoption story.</h2>
+            <p>The running strategy emphasized app downloads and login. More app use could help operations, but it did not acknowledge a check-in. Automatic arrival detection was also unreliable because parking-lot signals were weak and nearby errands looked like arrivals.</p>
+            <p>I proposed ETA choices and check-in in the pickup email, paired with app feedback for success, failure recovery and order progress. Making email pickup easier could reduce the incentive to download the app, and I said so in the proposal.</p>
             <figure class="figure">
               <img src="/newsite/assets/img/folio/project--curbside-pickup/responsive/app-pickup-notifications.jpg-1100.webp" width="3072" height="1822" loading="lazy" alt="Three app notifications show arrival acknowledgement, check-in failure with a call-store path, and an order-coming-out update.">
-              <figcaption>The three app states: arrival acknowledged, check-in failed, order coming out.</figcaption>
+              <figcaption>Portfolio reconstruction from the original design · sample order data. The three states acknowledge arrival, recover from failed check-in and confirm that the order is coming out.</figcaption>
             </figure>
           </div>
         </section>
-
-        <section class="chapter decisions" aria-labelledby="decisions">
-          <p class="label">Key decisions</p>
-          <div>
-            <h2 id="decisions">One method, one next step, in every state.</h2>
-          </div>
-        </section>
-        <div class="bento" role="list">
-          <article class="tile tile--wide tile--tint-blue" role="listitem"><div class="tile-copy"><h3>Ask for arrival time by email</h3><p>ETA choices and an “I’m here” button sit in the pickup email, so customers who never open the app still tell the store they’re coming.</p></div><div class="tile-stage" data-stage="cp-email"></div></article>
-          <article class="tile tile--narrow tile--paper" role="listitem"><div class="tile-copy"><h3>Show one pickup method</h3><p>The old confirmation promoted other ways to get an order. I cut it to curbside instructions, ETA choices, help and Spanish-language access.</p></div><div class="tile-stage" data-stage="cp-method"></div></article>
-          <article class="tile tile--narrow tile--dark" role="listitem"><div class="tile-copy"><h3>Answer every check-in</h3><p>App messages acknowledge arrival, give a call-the-store path when check-in fails, and say when the order is coming out.</p></div><div class="tile-stage" data-stage="cp-notify"></div></article>
-          <article class="tile tile--wide tile--tint-sand" role="listitem"><div class="tile-copy"><h3>Prove it in a pilot</h3><p>Product partners and pickup stakeholders backed a limited regional pilot before a broader commitment: 50 stores for 60 days.</p></div><div class="tile-stage" data-stage="cp-pilot"></div></article>
-        </div>
 
         <section class="chapter" aria-labelledby="email">
           <p class="label">The email</p>
@@ -105,7 +91,7 @@
             <p>The old confirmation email promoted other fulfillment options, so the selected method was unclear. I focused the message on curbside instructions, ETA choices, help and Spanish-language access.</p>
             <figure class="figure">
               <img src="/newsite/assets/img/folio/project--curbside-pickup/responsive/hero-curbside.png-1100.webp" width="1800" height="720" loading="lazy" alt="Curbside pickup email on phone mockups with collection instructions, arrival choices, and check-in access.">
-              <figcaption>The redesigned ready-for-pickup email.</figcaption>
+              <figcaption>Portfolio reconstruction from the original design · sample order data. The ready-for-pickup email keeps one method, arrival choices, help and Spanish-language access in view.</figcaption>
             </figure>
           </div>
         </section>
@@ -114,7 +100,7 @@
           <p class="label">Outcome</p>
           <div>
             <h2 id="outcome">Clearer expectations in a 50-store pilot.</h2>
-            <p>The 60-day pilot in 50 stores reported these findings. The pilot combined communication and operational changes.</p>
+            <p class="evidence-note"><strong>Combined pilot result:</strong> the 60-day pilot in 50 stores changed communication and operations together. The findings below cannot be attributed to the interface alone.</p>
             <div class="metrics">
               <div class="metric"><b>~90%</b><span>of customers said their order arrived when expected</span></div>
               <div class="metric"><b>&lt;10%</b><span>called to change pickup method, against a baseline near 30%</span></div>
@@ -123,8 +109,8 @@
           </div>
         </section>
 
-        <div class="reflection">
-          <p class="eyebrow">What I took forward</p>
+        <div class="reflection reflection--principle">
+          <p class="eyebrow">Service principle</p>
           <p>Channel adoption and service success have to be considered together. Arrival information helps associates prepare. Acknowledgment helps customers know what to do while they wait.</p>
         </div>
 
@@ -147,6 +133,5 @@
       <p class="fine"><span>© 2026 Aaron Benjamin</span><a href="/">Back to all work</a></p>
     </div>
   </footer>
-  <script type="module" src="/assets/stage/mount-DKpza_MS.js"></script>
 </body>
 </html>
