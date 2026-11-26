@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { ChevronDown, EllipsisVertical, X } from 'lucide-react'
-import { Collapse, Field } from '../../../kit'
+import { Collapse, Field, Roll } from '../../../kit'
 import bulb from './img/bulb.webp'
 import thermostat from './img/thermostat.webp'
 import speaker from './img/speaker.webp'
@@ -84,6 +84,7 @@ export function FlyBody({
   amountTarget,
   closeTarget,
   applyTarget,
+  applied,
 }: {
   reason: string
   amount: string
@@ -96,6 +97,8 @@ export function FlyBody({
   amountTarget?: string
   closeTarget?: string
   applyTarget?: string
+  /** When given, the Apply button confirms on itself (Apply to Applied). */
+  applied?: boolean
 }) {
   const amountField = (
     <Field
@@ -144,7 +147,7 @@ export function FlyBody({
       </div>
       <div className="pm-fly__foot">
         <div className="pm-btn pm-btn--outline">Cancel</div>
-        <div className="pm-btn pm-btn--solid" data-target={applyTarget}>Apply</div>
+        <div className="pm-btn pm-btn--solid" data-target={applyTarget}>{applied === undefined ? 'Apply' : <Roll variant="fade">{applied ? 'Applied' : 'Apply'}</Roll>}</div>
       </div>
     </>
   )

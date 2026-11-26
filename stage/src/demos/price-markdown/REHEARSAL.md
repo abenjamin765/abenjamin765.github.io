@@ -1,11 +1,13 @@
-# Rehearsal: price-markdown (round 3)
+# Rehearsal: price-markdown (round 4, close-up)
 
-Gold copied: `table-edit` (an edit, then the total rolls), `share` (anchored popover + menu + Field + Roll), `hero-demo` (active-row highlight idea). Layout: wide hero, app frame a gutter in, bleeding off the bottom, no plate.
+Gold copied: `close-up` (one control large instead of a whole window), `overlap` / `corner-chip` (a small chip hanging off the form's corner), `table-edit` (an edit, then the totals roll).
 
-Round 3 changes (CRITIQUE.md): the Order summary never leaves; the form anchors under the bulb row and overlays the lower rows, and Adjustments rolls live as 5.00 is typed. The black "Item stays in view" tooltip is gone, replaced by the orange active-row edge. Real product photos (bulb, thermostat, speaker, bridge from the old case) and real muted rows, no filler bars. Text raised (rows 14.5-15px, titles 20-22px). Timing about 11s: menu 0-1s, form 1.2s, reason 2.2s, amount 3.4s, Apply 4.6s, hold, Remove via menu 8.5s, reset. One ease (0.23, 1, 0.32, 1). Compact (358x640): single column, summary becomes a sticky bottom bar that stays visible under the form.
+Per the designer ("we don't need to show the full screen") the cart window is gone. 960x480: the slide-20 Apply markdown form large at center-right (Reason "6 - Damaged", Amount, Qty (of 6), item preview with the bulb photo, Cancel/Apply); the bulb row card bleeding off the left edge with the orange active edge and the form's caret pointing at it; a small Order-summary chip (Adjustments + Order total) hanging off the form's lower-right corner. Type 17-26px (about 1.3x the cart version).
 
-Tiles share `hd-anchor/shared.tsx`: hd-anchor (row bleeding left, form open ~70% with the preview and green discount line, title row dropped to fit the tile), hd-language (menu open nearly all loop, the real row, "adjustment" struck then rolling to "markdown"), hd-rules (starts at $45.00, typing 60.00 opens the notice and "Send for approval" with the "Dana · Store manager" chip, no filler), hd-reversible (large row and summary, one row, Remove markdown then Apply markdown as the cause).
+Story (~9.5s): 5.00 is typed, the preview's $50.00 strikes to $45.00 with the green discount line, the chip's Adjustments rolls ($0.00) to ($30.00) and Order total rolls a beat later; Apply confirms on itself (Apply to Applied); the form eases away and the row and chip settle together, centered, as the payoff (row shows the struck price and green line); reset has a cause: the row's own menu, Remove markdown, then Apply markdown reopens the form. Poster: form open with 5.00 entered, preview and chip showing the discount.
 
-Gate: `rehearsal passed` for all five at the shown width and at 390. Non-gating lines remain: kit Field typing jump/settle snap; hd-rules "hard edge" on the chip text while its Collapse opens.
+Compact (358x700): row card above, form full width, chip below; row and chip settle to the middle at the payoff.
 
-Not checked: dark theme, real device, long soak. hd-anchor compact is 342x450 (taller than the ~300 guide, the form needs the room); hd-reversible compact is 342x330.
+Gate: `rehearsal passed` at 960 and 390. Non-gating: kit Field typing jump/settle snap.
+
+Not checked: dark theme, real device. On the homepage card the row's left bleed meets the card's inner plate, so it reads as a cut at the stage edge.
