@@ -15,6 +15,7 @@
 
   --wide: 1160px;
   --text: 640px;
+  --col: 720px; /* centered reading column for case studies */
   --gutter: clamp(20px, 5vw, 48px);
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -121,7 +122,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .fine { color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 /* ---------- Case study ---------- */
-.case-hero { padding-block: clamp(56px, 10vw, 112px) clamp(32px, 5vw, 56px); }
+.case-hero { max-width: calc(var(--col) + 2 * var(--gutter)); padding-block: clamp(56px, 10vw, 112px) clamp(32px, 5vw, 56px); }
 .case-hero h1 { font-size: clamp(40px, 6vw, 76px); max-width: 18ch; }
 .case-hero .deck { font-size: clamp(19px, 1.8vw, 23px); color: var(--ink-2); max-width: 52ch; margin-top: 28px; }
 .case-hero .side-note { display: inline-block; margin-top: 20px; font-size: 14px; color: var(--muted); border: 1px solid var(--rule); border-radius: 99px; padding: 3px 12px; }
@@ -140,7 +141,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .metric span { display: block; margin-top: 10px; font-size: 15px; color: var(--ink-2); }
 
 .chapter { padding-block: clamp(40px, 6vw, 72px); }
-.chapter > div { max-width: var(--text); }
+.chapter > div { max-width: var(--col); margin-inline: auto; }
 /* Section labels are kept in the markup for structure but not shown. */
 .chapter > .label { display: none; }
 .chapter h2 { font-size: clamp(28px, 3.2vw, 40px); margin-bottom: 24px; }
@@ -170,14 +171,15 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .reflection .eyebrow { color: #a1a1aa; font: 500 12px/1.4 var(--sans); margin-bottom: 16px; }
 .reflection p { font: 500 clamp(22px, 2.4vw, 28px)/1.35 var(--sans); letter-spacing: -0.015em; margin: 0; max-width: 34ch; }
 
-.next-case { display: block; text-decoration: none; border-top: 1px solid var(--rule); padding-block: clamp(48px, 7vw, 80px); }
+.next-case { display: block; max-width: var(--col); margin-inline: auto; text-decoration: none; border-top: 1px solid var(--rule); padding-block: clamp(48px, 7vw, 80px); }
 .next-case h2 { font-size: clamp(32px, 4.4vw, 56px); max-width: 20ch; }
 .next-case:hover h2 { color: var(--accent); }
 
 /* Interactive prototypes break out of the text column to the full content width. */
 @media (min-width: 861px) {
   .chapter .markdown-demo, .chapter .assignment-comparison, .chapter .breakout {
-    width: min(calc(var(--wide) - 2 * var(--gutter)), calc(100vw - 2 * var(--gutter))); max-width: none;
+    --w: min(calc(var(--wide) - 2 * var(--gutter)), calc(100vw - 2 * var(--gutter)));
+    width: var(--w); max-width: none; margin-left: calc(50% - var(--w) / 2);
   }
 }
 
