@@ -57,3 +57,8 @@
 .cpp-bar span em { font-style: normal; color: var(--cp-mute); font-weight: 500; }
 .cpp-bar i { display: block; height: 20px; border-radius: 10px; background: #9a9a96; transform-origin: left; transition: transform .8s var(--ease); }
 .cpp-bar[data-new] i { background: var(--pm-orange); }
+/* Compact pilot: keep both bars inside the 300px stage on phones. */
+.cpp-card[data-layout='compact'] .cpp-grid { grid-template-columns: repeat(10, 15px); gap: 7px; }
+.cpp-card[data-layout='compact'] .cpp-bars { gap: 10px; padding-top: 0; font-size: 15px; }
+.cpp-card[data-layout='compact'] .cpp-bar { gap: 4px; }
+.cpp-card[data-layout='compact'] .cpp-bar i { height: 14px; }

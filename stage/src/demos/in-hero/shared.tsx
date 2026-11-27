@@ -22,7 +22,7 @@ export function JobRow({ fresh, compact, foot, style }: { fresh: boolean; compac
     <div>
       <div className="jr-views"><Roll>{fresh ? "126" : "48"}</Roll></div>
       <div className="jr-statlabel">views, last 7 days</div>
-      <div className="jr-delta" data-fresh={fresh || undefined}><Roll>{fresh ? '▲ 164% since refresh' : '▼ 41% vs last week'}</Roll></div>
+      <div className="jr-delta" data-fresh={fresh || undefined}><Roll>{fresh ? '▲ Up since refresh' : '▼ Down vs last week'}</Roll></div>
     </div>
   )
   return (

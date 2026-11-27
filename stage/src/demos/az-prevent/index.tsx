@@ -33,16 +33,16 @@ export default function AzPrevent() {
         return (
           <div className="azt-card" style={{ left: c ? 0 : 28, top: c ? 16 : 22, width: c ? 342 : 644, height: 420, padding: 0 }}>
             <div className="azt-top" style={{ margin: 0, padding: c ? '16px 20px 10px' : '18px 28px 8px' }}>
-              <span style={{ fontSize: c ? 17 : 20, fontWeight: 650 }}>How to prevent the next one</span>
+              <span style={{ fontSize: c ? 15 : 20, fontWeight: 650 }}>How to prevent the next one</span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <span className="azt-lab" style={{ textTransform: 'none', fontSize: 14, minWidth: 54 }}><Roll>{`${s.n} of 3`}</Roll></span>
                 <span className="azt-btn" data-target="clr" data-cursor="pointer">Clear</span>
               </span>
             </div>
             {ROWS.map(([t, d], i) => (
-              <div key={t} className="azt-row" data-target={`r${i}`} data-cursor="pointer" style={{ padding: c ? '0 20px' : '0 28px', ...(c ? { height: 60 } : {}) }}>
+              <div key={t} className="azt-row" data-target={`r${i}`} data-cursor="pointer" style={{ padding: c ? '0 20px' : '0 28px', ...(c ? { height: 'auto', minHeight: 56, paddingTop: 8, paddingBottom: 8 } : {}) }}>
                 <span className="azt-box" data-on={s.n > i || undefined}><Check size={16} strokeWidth={3} /></span>
-                <div style={{ flex: 1 }}><div className="azt-rt" style={c ? { fontSize: 17 } : undefined}>{t}</div><div className="azt-rs">{d}</div></div>
+                <div style={{ flex: 1 }}><div className="azt-rt" style={c ? { fontSize: 15 } : undefined}>{t}</div><div className="azt-rs" style={c ? { fontSize: 12.5 } : undefined}>{d}</div></div>
                 <span className="azt-rs" style={{ fontWeight: 600, width: 48, textAlign: 'right', color: s.n > i ? 'var(--az-green)' : '#9aa1a9', transition: 'color .3s ease' }}>{s.n > i ? 'Done' : 'To do'}</span>
               </div>
             ))}

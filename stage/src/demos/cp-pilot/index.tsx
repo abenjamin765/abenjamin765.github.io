@@ -3,7 +3,8 @@ import { ACCENT } from '../cp-hero/shared'
 import '../cp-hero/tiles.css'
 
 // "Prove it in a pilot": 50 stores light up over 60 days, then the number the
-// pilot was for: calls to change pickup method, about 30% before, under 10% after.
+// pilot was for: fewer calls to change pickup method. Bars are directional only;
+// the exact figures aren't cleared for publication.
 type S = { lit: number; day: number; bars: boolean }
 const initial: S = { lit: 0, day: 1, bars: false }
 
@@ -34,8 +35,8 @@ export default function CpPilot() {
           <div className="cpp-body">
             <div className="cpp-grid">{Array.from({ length: 50 }, (_, k) => <i key={k} data-on={k < s.lit || undefined} />)}</div>
             <div className="cpp-bars">
-              <div className="cpp-bar"><span>Called to change pickup<em>~30%</em></span><i style={{ transform: s.bars ? 'none' : 'scaleX(0.05)' }} /></div>
-              <div className="cpp-bar" data-new><span>In the pilot<em>&lt;10%</em></span><i style={{ transform: s.bars ? 'scaleX(0.3)' : 'scaleX(0.05)' }} /></div>
+              <div className="cpp-bar"><span>Calls to change pickup, before</span><i style={{ transform: s.bars ? 'none' : 'scaleX(0.05)' }} /></div>
+              <div className="cpp-bar" data-new><span>In the pilot</span><i style={{ transform: s.bars ? 'scaleX(0.3)' : 'scaleX(0.05)' }} /></div>
             </div>
           </div>
         </div>

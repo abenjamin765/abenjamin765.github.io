@@ -31,16 +31,20 @@
   .ty-tag--r { margin-left: auto; }
   .ty-th .ty-tag { margin-left: 8px; }
 
-  & .ss-stage[data-layout='compact'] .ty-panel { left: 12px; width: 142px; }
+  & .ss-stage[data-layout='compact'] .ty-panel { left: 10px; width: 172px; }
+  & .ss-stage[data-layout='compact'] .ty-attr { gap: 6px; padding: 0 4px 0 6px; }
+  & .ss-stage[data-layout='compact'] .ty-attr i { display: none; }
+  & .ss-stage[data-layout='compact'] .ty-attr > span:not(.ss-toggle) { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  & .ss-stage[data-layout='compact'] .ty-attr > .ss-toggle { flex: none; }
   & .ss-stage[data-layout='compact'] .ty-panel header .tl-pre { display: none; }
   & .ss-stage[data-layout='compact'] .ty-attr > span:not(.ss-toggle) { font-size: 13px; }
-  & .ss-stage[data-layout='compact'] .ty-card { left: 172px; top: 16px; width: 158px; height: 124px; }
+  & .ss-stage[data-layout='compact'] .ty-card { left: 192px; top: 16px; width: 142px; height: 124px; }
   & .ss-stage[data-layout='compact'] .ty-list { left: 188px; top: 154px; width: 142px; padding: 0 10px; }
     & .ss-stage[data-layout='compact'] .ty-table { left: 200px; top: 228px; width: 130px; }
     & .ss-stage[data-layout='compact'] .ty-th > span:nth-child(1), & .ss-stage[data-layout='compact'] .ty-td > b { flex: 1; }
   & .ss-stage[data-layout='compact'] .ty-th > span:nth-child(2), & .ss-stage[data-layout='compact'] .ty-td > .tl-meta { width: 44px; }
   & .ss-stage[data-layout='compact'] .ty-table { display: none; }
-  & .ss-stage[data-layout='compact'] .ty-list { left: 176px; width: 154px; top: 156px; }
+  & .ss-stage[data-layout='compact'] .ty-list { left: 192px; width: 142px; top: 156px; padding: 0 10px; }
   & .ss-stage[data-layout='compact'] .ty-list .ty-art2, & .ss-stage[data-layout='compact'] .ty-list .ty-tag { display: none; }
-  & .ss-stage[data-layout='compact'] .ty-list .tl-meta { font-size: 12px; white-space: nowrap; }
+  & .ss-stage[data-layout='compact'] .ty-list .tl-meta { font-size: 11.5px; white-space: nowrap; }
 }
