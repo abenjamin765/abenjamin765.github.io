@@ -1,0 +1,192 @@
+<!doctype html>
+<!--
+  Redraws of the four original Order Up markdown mockups (Price adjustments case study).
+  Each .mock is screenshotted at 3x into newsite/assets/img/folio/project--price-adjustments/markdown-*.png.
+  Content and layout follow the original low-res mockups; only the rendering is new.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --o: #f96302; --ink: #1f1f1f; --ink-2: #555; --rule: #dcdcdc; --field: #b9b9b9; --green: #1f8a4c; --dis: #ececec; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px; background: #fdfaf6; font: 13px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); display: flex; flex-direction: column; gap: 80px; align-items: flex-start; }
+  .mock { background: #fff; border: 1px solid #e3e3e3; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 18px rgba(0,0,0,.08); }
+  .x { color: var(--o); font-size: 15px; line-height: 1; }
+  h4 { margin: 0; font-weight: 400; }
+  .lbl { font-size: 11.5px; font-weight: 700; margin: 0 0 5px; }
+  .sel, .inp { height: 30px; border: 1px solid var(--field); border-radius: 2px; display: flex; align-items: center; padding: 0 9px; font-size: 12px; background: #fff; }
+  .sel { justify-content: space-between; }
+  .sel::after { content: ""; width: 7px; height: 7px; border: solid var(--o); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); }
+  .sel.dis, .inp.dis { background: var(--dis); color: #9a9a9a; border-color: #d4d4d4; }
+  .sel.dis::after { border-color: #aaa; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .radio { display: flex; align-items: center; gap: 9px; font-size: 12px; }
+  .radio i { width: 13px; height: 13px; border-radius: 50%; border: 1px solid #a8a8a8; display: inline-block; flex: none; }
+  .radio i.on { border-color: var(--green); background: radial-gradient(circle, var(--green) 0 3.6px, #fff 4.2px); }
+  .btn { height: 34px; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12.5px; }
+  .btn.fill { background: var(--o); color: #fff; }
+  .btn.line { border: 1px solid var(--o); color: var(--o); background: #fff; }
+  .thumb { width: 56px; height: 56px; flex: none; display: grid; place-items: center; }
+  .thumb img { width: 56px; height: 56px; object-fit: contain; }
+  .desc { font-size: 11.5px; color: var(--ink-2); line-height: 1.3; }
+  .strike { text-decoration: line-through; color: #777; }
+  .disc { color: var(--green); font-size: 10.5px; }
+
+  /* 1. Modal */
+  .m1 { width: 452px; padding: 16px 18px 18px; }
+  .m1 .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .m1 h4 { font-size: 15px; }
+  .m1 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .m1 .left { padding-right: 16px; display: grid; gap: 10px; }
+  .m1 .right { padding-left: 16px; border-left: 1px solid var(--rule); display: flex; flex-direction: column; }
+  .m1 .radio { justify-content: space-between; }
+  .m1 .radio span { display: flex; align-items: center; gap: 9px; }
+  .m1 .radio .inp { width: 66px; height: 26px; }
+  .m1 .notes { height: 48px; border: 1px solid var(--field); border-radius: 2px; padding: 7px 9px; color: #9a9a9a; font-size: 11.5px; }
+  .m1 .sum { display: grid; gap: 4px; font-size: 11.5px; }
+  .m1 .total { font-size: 16px; margin-top: 12px; }
+  .m1 .right .btn { margin-top: auto; }
+
+  /* 2. Item form */
+  .m2 { width: 258px; padding: 14px 16px 16px; }
+  .m2 .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .m2 h4 { font-size: 14.5px; }
+  .m2 .f { margin-bottom: 10px; }
+  .m2 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .m2 .item { display: flex; gap: 10px; border-top: 1px solid var(--rule); padding-top: 12px; margin: 0 -16px; padding-inline: 16px; }
+  .m2 .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+
+  /* 3. Order summary with adjustments */
+  .m3 { width: 220px; padding: 10px 12px 14px; }
+  .m3 .btn { height: 26px; font-size: 11px; margin-bottom: 12px; }
+  .m3 h4 { font-size: 13.5px; margin-bottom: 9px; }
+  .m3 .line { font-size: 11.5px; margin-bottom: 7px; }
+  .m3 .adj { color: var(--o); }
+  .m3 .radio { justify-content: space-between; font-size: 11.5px; margin-bottom: 6px; }
+  .m3 .radio span { display: flex; align-items: center; gap: 8px; }
+  .m3 .radio .inp { width: 50px; height: 22px; font-size: 11px; }
+  .m3 .sel { height: 24px; font-size: 11px; margin: 4px 0 12px; }
+  .m3 .tot { border-top: 1px solid var(--rule); padding-top: 9px; margin-top: 4px; font-weight: 700; font-size: 12px; }
+
+  /* 4. Fly-out anchored to the item */
+  .m4 { width: 560px; padding: 0; background: transparent; border: 0; box-shadow: none; display: grid; grid-template-columns: 1fr 172px; gap: 0 14px; }
+  .m4 .card { background: #fff; border: 1px solid #e3e3e3; border-radius: 3px; }
+  .m4 .lineitem { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+  .m4 .check { width: 14px; height: 14px; border: 1px solid #8a8a8a; border-radius: 2px; flex: none; }
+  .m4 .name { font-weight: 700; font-size: 12.5px; margin-bottom: 2px; }
+  .m4 .price { font-size: 11.5px; margin-left: auto; padding-right: 12px; line-height: 1.4; }
+  .m4 .price b { color: var(--green); font-weight: 400; font-size: 12px; }
+  .m4 .qty { font-size: 11.5px; font-weight: 700; }
+  .m4 .qty .inp { width: 70px; margin-top: 4px; font-weight: 400; }
+  .m4 .fly { position: relative; margin: 12px 0 0 0; padding: 16px 18px 18px; box-shadow: 0 2px 4px rgba(0,0,0,.06), 0 10px 28px rgba(0,0,0,.14); }
+  .m4 .fly::before { content: ""; position: absolute; top: -8px; left: 92px; width: 14px; height: 14px; background: #fff; border-left: 1px solid #e3e3e3; border-top: 1px solid #e3e3e3; transform: rotate(45deg); }
+  .m4 .fly .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .m4 .fly h4 { font-size: 19px; }
+  .m4 .fly .f { margin-bottom: 12px; }
+  .m4 .fly .lbl { font-size: 12.5px; }
+  .m4 .fly .sel, .m4 .fly .inp { height: 34px; font-size: 13px; }
+  .m4 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .m4 .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-top: 1px solid var(--rule); margin: 16px -18px 0; padding: 14px 18px 0; }
+  .m4 .btns .btn { height: 36px; font-size: 13.5px; font-weight: 400; }
+  .m4 .summary { margin-top: 12px; align-self: start; padding: 14px 14px 16px; }
+  .m4 .summary h4 { font-size: 15px; margin-bottom: 12px; }
+  .m4 .summary .row { font-size: 11.5px; margin-bottom: 9px; }
+  .m4 .summary .tot { border-top: 1px dashed #cfcfcf; padding-top: 11px; margin: 4px 0 0; font-weight: 700; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Modal over the order -->
+<div class="mock m1" id="modal">
+  <div class="head"><h4>Markdown order</h4><span class="x">✕</span></div>
+  <div class="cols">
+    <div class="left">
+      <div class="radio"><span><i></i>None</span></div>
+      <div class="radio"><span><i class="on"></i>Percentage</span><div class="inp">1%</div></div>
+      <div class="radio"><span><i></i>Dollar amount</span><div class="inp dis">$21.90</div></div>
+      <div class="sel">Customer satisfaction</div>
+      <div class="notes">Notes…</div>
+    </div>
+    <div class="right">
+      <div class="sum">
+        <div class="row"><span>Subtotal</span><span>$2,190.75</span></div>
+        <div class="row"><span>Markdown</span><span>-$21.90</span></div>
+        <div class="row"><b>New subtotal</b><b>$2,168.85</b></div>
+        <div class="row"><span>Estimated tax</span><span>$151.81</span></div>
+      </div>
+      <div class="row total"><span>Order total</span><b>$2,320.66</b></div>
+      <div class="btn fill">Apply markdown</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. A form for one item -->
+<div class="mock m2" id="item-form">
+  <div class="head"><h4>Apply markdown</h4><span class="x">✕</span></div>
+  <div class="f"><p class="lbl">Reason for Markdown</p><div class="sel">6 - Damaged</div></div>
+  <div class="f"><p class="lbl">Markdown type</p><div class="sel">Dollar amount</div></div>
+  <div class="pair">
+    <div><p class="lbl">Amount</p><div class="inp">$5.00</div></div>
+    <div><p class="lbl">Qty (of 6)</p><div class="inp">6</div></div>
+  </div>
+  <div class="item">
+    <div class="thumb"><img src="bulb.webp" alt=""></div>
+    <div>
+      <div class="desc">Philips Hue White and Color Ambiance A19 LED 60W Equivalent Dimmable…</div>
+      <div style="font-size:11.5px;margin-top:4px"><span class="strike">$50.00</span> $45.00 each</div>
+      <div class="disc">$5.00 discount (Damaged)</div>
+    </div>
+  </div>
+  <div class="btns"><div class="btn line">Cancel</div><div class="btn fill">Apply</div></div>
+</div>
+
+<!-- 3. Adjustments in the order summary -->
+<div class="mock m3" id="order-adjustments">
+  <div class="btn fill">Place order</div>
+  <h4>Order summary</h4>
+  <div class="row line"><span>4 items</span><span>$2,190.75</span></div>
+  <div class="row line"><span class="adj">Adjustments ⌄</span><span>($0.00)</span></div>
+  <div class="radio"><span><i class="on"></i>None</span></div>
+  <div class="radio"><span><i></i>Percentage</span><div class="inp dis">0</div></div>
+  <div class="radio"><span><i></i>Dollar amount</span><div class="inp dis">0</div></div>
+  <div class="sel dis">Reason for adjustment…</div>
+  <div class="row line"><span>Pre-tax total</span><span>$2,190.75</span></div>
+  <div class="row line"><span>Estimated tax</span><span>$153.35</span></div>
+  <div class="row tot"><span>Order total</span><span>$2,344.10</span></div>
+</div>
+
+<!-- 4. A fly-out anchored to the item -->
+<div class="mock m4" id="fly-out">
+  <div class="card lineitem">
+    <span class="check"></span>
+    <div class="thumb"><img src="bulb.webp" alt=""></div>
+    <div>
+      <div class="name">Light bulb</div>
+      <div class="desc">Philips Hue White and Color<br>Ambiance A19 LED 60W<br>Equivalent Dimmable…</div>
+    </div>
+    <div class="price"><span class="strike">$50.00</span><br><b>$45.00 each</b><br><span class="disc">$5.00 discount (Damaged)</span></div>
+    <div class="qty">Qty (of 6)<div class="inp">6</div></div>
+  </div>
+  <div class="card fly">
+    <div class="head"><h4>Apply markdown</h4><span class="x">✕</span></div>
+    <div class="f"><p class="lbl">Reason for Markdown</p><div class="sel">6 - Damaged</div></div>
+    <div class="f"><p class="lbl">Markdown type</p><div class="sel">Dollar amount</div></div>
+    <div class="pair">
+      <div><p class="lbl">Amount</p><div class="inp">$5.00</div></div>
+      <div><p class="lbl">Qty (of 6)</p><div class="inp dis">6</div></div>
+    </div>
+    <div class="btns"><div class="btn line">Cancel</div><div class="btn fill">Apply</div></div>
+  </div>
+  <div class="card summary">
+    <h4>Order summary</h4>
+    <div class="row"><span>4 items</span><span>$2,190.75</span></div>
+    <div class="row"><span>Markdown</span><span>-$21.90</span></div>
+    <div class="row"><span>New subtotal</span><span>$2,168.85</span></div>
+    <div class="row"><span>Estimated tax</span><span>$151.81</span></div>
+    <div class="row tot"><span>Order total</span><span>$2,320.66</span></div>
+  </div>
+</div>
+
+</body>
+</html>

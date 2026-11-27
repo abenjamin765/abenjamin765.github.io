@@ -1,33 +1,31 @@
 import { Lock } from 'lucide-react'
-import { Roll, Stage, type Act } from '../../../kit'
+import { Stage, type Act } from '../../../kit'
 import '../shapes-trace/tiles.css'
 import './boundaries.css'
 
-// Boundaries around shared identity. The catalog price changes on Product
-// and Cart Line keeps the price it recorded. The cursor sets the price and
-// later sets it back.
+// Boundaries around shared identity. The Recording gets a new version and the
+// Playlist Entry keeps the version the listener added. The cursor switches the
+// version and later switches it back.
 
-type S = { price: number; pulse: boolean }
-const initial: S = { price: 28, pulse: false }
-const poster: S = { price: 32, pulse: true }
+type S = { remaster: boolean; pulse: boolean }
+const initial: S = { remaster: false, pulse: false }
+const poster: S = { remaster: true, pulse: true }
 
 async function script(a: Act<S>) {
   await a.wait(900)
   a.mark('change')
-  await a.click({ at: 'price', x: 0.5, y: 0.9 })
-  a.put({ price: 32 })
+  await a.click({ at: 'version', x: 0.5, y: 0.9 })
+  a.put({ remaster: true })
   await a.wait(700)
   a.put({ pulse: true })
   await a.move('rest')
   await a.wait(2400)
   a.mark('reset')
-  await a.click({ at: 'price', x: 0.5, y: 0.9 })
-  a.put({ price: 28, pulse: false })
+  await a.click({ at: 'version', x: 0.5, y: 0.9 })
+  a.put({ remaster: false, pulse: false })
   await a.move('rest')
   await a.wait(700)
 }
-
-const usd = (n: number) => `$${n.toFixed(2)}`
 
 export default function ShapesBoundaries() {
   return (
@@ -36,13 +34,13 @@ export default function ShapesBoundaries() {
         <>
           <div className="bd-wrap" />
           <section className="bd-card bd-product">
-            <span className="bd-chip">Product</span>
-            <div className="bd-row"><span className="tl-pre">Price</span><b className="bd-price" data-target="price" data-cursor="pointer" data-changed={s.price !== 28 || undefined} data-flash={s.pulse || undefined}><Roll>{usd(s.price)}</Roll></b></div>
+            <span className="bd-chip">Recording</span>
+            <div className="bd-row"><span className="tl-pre">Version</span><b className="bd-price" data-target="version" data-cursor="pointer" data-changed={s.remaster || undefined} data-flash={s.pulse || undefined}>{s.remaster ? 'Remaster' : 'Studio'}</b></div>
           </section>
           <section className="bd-card bd-line" data-pulse={s.pulse || undefined}>
-            <span className="bd-chip bd-chip--line">Cart Line</span>
-            <div className="bd-row"><span className="tl-pre">Qty</span><b>2</b></div>
-            <div className="bd-row"><span className="tl-pre">Line price</span><b>$28.00</b><span className="bd-rec"><Lock size={12} strokeWidth={2} />recorded</span></div>
+            <span className="bd-chip bd-chip--line">Playlist Entry</span>
+            <div className="bd-row"><span className="tl-pre">Position</span><b>3</b></div>
+            <div className="bd-row"><span className="tl-pre">Version</span><b>Studio</b><span className="bd-rec"><Lock size={12} strokeWidth={2} />recorded</span></div>
           </section>
           <div className="bd-break" data-on={s.pulse || undefined}><span>not linked</span></div>
           <span data-target="rest" style={{ position: 'absolute', left: 300, top: 262 }} />

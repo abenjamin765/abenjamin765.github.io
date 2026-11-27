@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Classroom assignment management · Renaissance · Aaron Benjamin</title>
-  <meta name="description" content="How I challenged an MVP and brought student progress into Renaissance’s assignment hub, so teachers could see who needed help without leaving the page.">
+  <meta name="description" content="How research changed the team’s direction on Renaissance’s assignment hub, so teachers could see who needed help without leaving the page.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Classroom assignment management · Renaissance · Aaron Benjamin">
-  <meta property="og:description" content="How I challenged an MVP and brought student progress into Renaissance’s assignment hub, so teachers could see who needed help without leaving the page.">
+  <meta property="og:description" content="How research changed the team’s direction on Renaissance’s assignment hub, so teachers could see who needed help without leaving the page.">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://www.aaronbenjamin.design/assets/og/classroom-assignments.png">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/site.css?v=1795719125">
+  <link rel="stylesheet" href="/site.css?v=1795723800">
   <link rel="stylesheet" href="/newsite/assets/cases/classroom-demo.css">
 </head>
 <body>
@@ -40,27 +40,27 @@
       <header class="wrap case-hero">
         <p class="eyebrow">Renaissance · Classroom assignment management</p>
         <h1>Show teachers which students need help today.</h1>
-        <p class="deck">Renaissance’s new hub gathered assignments from several learning products into one list. But to see which students needed help, teachers still had to leave it. I pushed back on that MVP and got product, research and engineering behind a different direction. It shipped in six weeks.</p>
+        <p class="deck">Renaissance’s new hub gathered assignments from several learning products into one list. Version 1 went to a limited group of teachers, and to see which students needed help, they still had to leave it. More research gave the team a shared picture of the problem, and we changed direction together. Version 2 shipped six weeks after the first research session.</p>
       </header>
 
       <div class="wrap hero-stage"><div data-stage="assignment-hub" class="stage-slot"></div></div>
 
       <div class="wrap">
         <dl class="snapshot">
-          <div><dt>Role</dt><dd>Lead product designer. I set direction, designed the interactions, led the shared modeling and saw it through delivery.</dd></div>
+          <div><dt>Role</dt><dd>Senior UX Designer. I set direction, designed the interactions, led the shared modeling and saw it through delivery.</dd></div>
           <div><dt>Team</dt><dd>Product manager, UX research, 5 engineers, owners of three product APIs</dd></div>
           <div><dt>Timeline</dt><dd>4 weeks of research and design, 2 weeks of development</dd></div>
-          <div><dt>Outcome</dt><dd>41% fewer exits to product reports; the hub met its adoption goal</dd></div>
+          <div><dt>Outcome</dt><dd>41% fewer exits to product reports; 23% more teachers using the hub each week</dd></div>
         </dl>
 
         <section class="chapter" aria-labelledby="problem">
           <p class="label">The problem</p>
           <div>
             <h2 id="problem">The hub brought assignments together, but the teacher’s task was still split across products.</h2>
-            <p>Teachers assign work in several Renaissance products: skills practice, reading, quizzes. Version 1 of the hub collected all of it into a single table with sorting, filtering and completion counts. The team, me included, expected that to be enough.</p>
-            <p>It wasn’t. A count like “11/16” told teachers how many students had finished, but not who had finished or who hadn’t started. To find out, they opened a report in the original product, which took them out of the hub.</p>
+            <p>Teachers assign work in several Renaissance products: skills practice, reading, quizzes. Version 1 of the hub collected all of it into a single table with sorting, filtering and completion counts. The team, me included, expected that to be enough. Version 1 went out to a limited group of teachers.</p>
+            <p>It wasn’t enough. Watching how those teachers used it showed the same gap in several ways. A count like “11/16” told teachers how many students had finished, but not who had finished or who hadn’t started. To find out, they opened a report in the original product, which took them out of the hub.</p>
             <p class="pullquote">Assignments was the app’s most-visited page, and the page that sent the most users away to individual products.</p>
-            <p>I argued that showing which students needed help belonged in the core experience, not in a later phase. The question teachers bring to this page is “Who needs my help today?”, so the hub would only feel complete once it could answer that.</p>
+            <p>I thought showing which students needed help belonged in the core experience, not in a later phase. The question teachers bring to this page is “Who needs my help today?”, and the hub couldn’t answer it. But the team had already built Version 1, so before changing it we went back to teachers.</p>
             <figure class="figure">
               <img src="/newsite/assets/img/folio/project--assignment-management/responsive/teacher-current-state-storyboard-v1.png-1536.webp" width="1536" height="1024" loading="lazy" alt="Three-panel storyboard: a teacher sees an 11-of-16 completion count, leaves Assignments to open a separate product report, then finds the students there.">
               <figcaption>Before: one count, then a trip to another product to see the names behind it.</figcaption>
@@ -72,12 +72,13 @@
           <p class="label">Options explored</p>
           <div>
             <h2 id="options">Three directions, tested with ten teachers.</h2>
-            <p>I got the go-ahead to test alternatives to Version 1. Our research partners ran moderated sessions with five current users and five teachers new to the product suite, comparing V1 with two prototypes I designed.</p>
+            <p>The team agreed to test alternatives to Version 1. Our research partners ran moderated sessions with five current users and five teachers new to the product suite, comparing V1 with two prototypes I designed.</p>
             <div class="options">
               <div class="option"><span class="verdict">Baseline</span><div><strong>V1: flat table with counts</strong>Easy to scan by date, but teachers couldn’t tell who needed help without leaving.</div></div>
               <div class="option"><span class="verdict">Dropped</span><div><strong>A student-first dashboard</strong>Strong for at-risk students, but it competed with teachers’ mental model. They plan by assignment, not by student roster.</div></div>
               <div class="option chosen"><span class="verdict">Chosen</span><div><strong>Urgency groups that expand to students</strong>Keeps the assignment as the way in, sorted the way teachers already triage, with the students who need attention one click away.</div></div>
             </div>
+            <p>The sessions gave everyone the same evidence to look at. The team agreed to move forward with urgency groups.</p>
           </div>
         </section>
 
@@ -125,7 +126,7 @@
           <p class="label">Scope</p>
           <div>
             <h2 id="scope">Keep the release focused on what teachers need to act on.</h2>
-            <p>A fuller performance summary was tempting, and the team wanted it. I proposed holding it back, so the first release covered only what teachers needed to act on: urgency groups and student tables. I co-wrote the requirements with the product manager and carried the direction through interaction states, engineering working sessions and handoff in a React app inside an Angular shell.</p>
+            <p>A fuller performance summary was tempting, and the team wanted it. I proposed holding it back, so the first release covered only what teachers needed to act on: urgency groups and student tables. The summary went on the roadmap. I co-wrote the requirements with the product manager and carried the direction through interaction states, engineering working sessions and handoff in a React app inside an Angular shell.</p>
           </div>
         </section>
 
@@ -143,8 +144,8 @@
         </section>
 
         <div class="reflection">
-          <p class="eyebrow">What I took forward</p>
-          <p>Merging products into one hub was only the start. It became useful once teachers could see what to do next without leaving.</p>
+          <p class="eyebrow">Looking back</p>
+          <p>I would have worked on alignment earlier, before our different assumptions about the hub were built into Version 1. Research settled it, but it would have cost less before anything shipped.</p>
         </div>
 
         <a class="next-case" href="/work/green-loom.html">
@@ -166,7 +167,7 @@
       <p class="fine"><span>© 2026 Aaron Benjamin</span><a href="/">Back to all work</a></p>
     </div>
   </footer>
-  <script type="module" src="/assets/stage/mount-DKpza_MS.js"></script>
+  <script type="module" src="/assets/stage/mount-D5UbByNE.js"></script>
   <script src="/newsite/assets/cases/assignment-demo.js" defer></script>
   <script src="/newsite/assets/cases/assignment-comparison.js" defer></script>
 </body>

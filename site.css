@@ -136,6 +136,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .snapshot dd { margin: 0; font-size: 15px; line-height: 1.5; }
 
 .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 40px 0; }
+.metrics:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .metric { border-top: 2px solid var(--ink); padding-top: 16px; }
 .metric b { display: block; font: 600 clamp(40px, 5vw, 56px)/1 var(--sans); letter-spacing: -0.035em; }
 .metric span { display: block; margin-top: 10px; font-size: 15px; color: var(--ink-2); }
@@ -225,6 +226,11 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .tile--tint-blue { background: linear-gradient(160deg, #e9eefc, #dfe6fb); }
 .tile--tint-sand { background: linear-gradient(160deg, #f6f6f7, #ededef); }
 .tile--dark { background: #15161a; }
+.iters-row { display: flex; justify-content: center; align-items: center; }
+.iters-row > div { margin: -24px -16px; }
+.iters img { display: block; max-width: 100%; height: auto; }
+.iterations { margin: clamp(32px, 5vw, 56px) 0; }
+@media (max-width: 860px) { .iters-row { flex-direction: column; } }
 .tile--dark h3 { color: #fafafa; }
 .tile--dark p { color: #a1a1aa; }
 @media (max-width: 860px) {
