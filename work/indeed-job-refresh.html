@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Job Refresh · Indeed · Aaron Benjamin</title>
-  <meta name="description" content="How I turned a duplicate-and-repost workaround into Job Refresh, so employers can renew an existing Indeed job post with a meaningful update instead of posting it again.">
+  <meta name="description" content="A/B tests on Indeed’s Sponsored Jobs funnel, many of which failed, showed that employers sponsor for value, not friction. Then I turned a duplicate-and-repost workaround into Job Refresh, which renews an existing job post with a meaningful update.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Job Refresh · Indeed · Aaron Benjamin">
-  <meta property="og:description" content="How I turned a duplicate-and-repost workaround into Job Refresh, so employers can renew an existing Indeed job post with a meaningful update instead of posting it again.">
+  <meta property="og:description" content="A/B tests on Indeed’s Sponsored Jobs funnel, many of which failed, showed that employers sponsor for value, not friction. Then I turned a duplicate-and-repost workaround into Job Refresh, which renews an existing job post with a meaningful update.">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://www.aaronbenjamin.design/assets/og/indeed-job-refresh.png">
   <meta property="og:image:width" content="1200">
@@ -39,26 +39,42 @@
       <header class="wrap case-hero">
         <p class="eyebrow">Indeed · Employer tools · Job Refresh</p>
         <h1>Renew a job post without posting it twice.</h1>
-        <p class="deck">Employers copied stale jobs to look fresh and usually left the original open, so one opening became several active posts. I proposed Refresh: renew the existing post through a meaningful update. It ran as a six-month free trial, then joined Sponsored Jobs.</p>
+        <p class="deck">I led A/B tests on Indeed’s Sponsored Jobs funnel, and many of them failed. Adding friction to the free path didn’t make employers sponsor a job. Job Refresh offered something of value instead: renew a stale post with a real update, without posting it twice.</p>
       </header>
 
       <div class="wrap hero-stage"><div data-stage="in-hero" class="stage-slot"></div></div>
 
       <div class="wrap">
         <dl class="snapshot">
-          <div><dt>Role</dt><dd>Senior UX Designer. I handled research, the cross-team proposal, information architecture, interaction design, messaging and prototypes.</dd></div>
+          <div><dt>Role</dt><dd>Senior UX Designer. I led A/B tests on the Sponsored Jobs funnel. For Job Refresh I handled research, the cross-team proposal, information architecture, interaction design, messaging and prototypes.</dd></div>
           <div><dt>Team</dt><dd>Product owner, lead engineer, and the engineers exploring duplicate reduction</dd></div>
           <div><dt>Timeline</dt><dd>A six-month free trial for a segment of free posts, then a Sponsored Jobs feature</dd></div>
           <div><dt>Outcome</dt><dd>Employers said Refresh saved time and effort compared with reposting</dd></div>
         </dl>
+
+        <section class="chapter" aria-labelledby="tests">
+          <p class="label">The tests</p>
+          <div>
+            <h2 id="tests">We tested the Sponsored Jobs funnel, and many tests failed.</h2>
+            <p>I was on the Monetization team, which was looking for more value in Sponsored Jobs. Before Job Refresh, I led A/B tests on the funnel that takes an employer from a free post to a sponsored one. The team tested four things:</p>
+            <ul>
+              <li><strong>The funnel UI:</strong> updates to the screens an employer goes through to sponsor a job.</li>
+              <li><strong>The value proposition:</strong> how we explained what sponsoring gets an employer.</li>
+              <li><strong>Contextual entry points:</strong> new places to sponsor a job from.</li>
+              <li><strong>Freemium models:</strong> different lines between what a free post gets and what a sponsored one adds.</li>
+            </ul>
+            <p>Many tests failed. The ones that made the free path worse didn’t work: more friction in the UI, delayed data, filters that were harder to find. To put it crassly, we learned that we couldn’t annoy employers into sponsoring a job. We needed to offer something of value.</p>
+            <p>The tests helped develop new growth in sponsored jobs. That lesson shaped Job Refresh.</p>
+          </div>
+        </section>
 
         <section class="chapter" aria-labelledby="problem">
           <p class="label">The problem</p>
           <div>
             <h2 id="problem">The workaround revealed a different product need.</h2>
             <figure class="spot"><img src="/newsite/img/work/illustrated/indeed-job-refresh-hero-v2.webp" alt="Illustration: an employer with a calendar and a stack of duplicated job posts." loading="lazy" width="1983" height="793"></figure>
-            <p>It started with the Monetization team looking for more value in Sponsored Jobs. I proposed a feature inventory and a Kano-based look at employer expectations, then built three prototype directions with product and engineering, including applicant search and filtering. A strategy deck compared seven freemium models.</p>
-            <p>That last one raised a harder question. Our product manager was the first to point out that ranking or recommending candidates could carry bias into who gets hired, and the team paused to research it. Applicant search and filtering stayed explorations. I had been designing how to show a ranking without first asking whether to rank.</p>
+            <p>To find that value, I proposed a feature inventory and a Kano-based look at employer expectations, then built three prototype directions with product and engineering, including applicant search and filtering. A strategy deck compared seven freemium models.</p>
+            <p>Applicant search and filtering raised a harder question. Our product manager was the first to point out that ranking or recommending candidates could carry bias into who gets hired, and the team paused to research it. Search and filtering stayed explorations. I had been designing how to show a ranking without first asking whether to rank.</p>
             <p>While testing applicant-management concepts with employers, I kept seeing the same thing. They duplicated stale posts so the job looked active again, and usually left the original open. Nobody prompted it.</p>
             <p>I took the finding to my product owner and lead engineer. A separate platform effort was already trying to reduce duplicates. My research explained why more kept appearing.</p>
             <figure class="figure">

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit · A dating app with 24-hour profiles · Aaron Benjamin</title>
+  <meta name="description" content="Orbit is a dating app I designed and built as a side project: anonymous color-and-animal names, profiles that last a day, and five conversations at a time. It reached a public beta with fewer than 1,000 users in Atlanta.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Orbit · A dating app with 24-hour profiles · Aaron Benjamin">
+  <meta property="og:description" content="Orbit is a dating app I designed and built as a side project: anonymous color-and-animal names, profiles that last a day, and five conversations at a time. It reached a public beta with fewer than 1,000 users in Atlanta.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.aaronbenjamin.design/work/orbit.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/assets/figma/aaron-hero.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/site.css?v=1795723800">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="/">Aaron Benjamin</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#work">Work</a>
+        <a class="hide-sm" href="/#about">About</a>
+        <a href="/resume.html">Résumé</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article>
+      <header class="wrap case-hero">
+        <p class="eyebrow">Orbit · Side project · Public beta ended</p>
+        <h1>A dating app where your profile lasts one day and you talk to five people.</h1>
+        <p class="deck">Orbit is a dating app I designed and built on my own. Everyone gets a random color-and-animal name instead of a username, profiles reset every day, and each person can have up to five people in their orbit. It reached a public beta with fewer than 1,000 users in Atlanta. The beta has ended, and there hasn’t been a public launch.</p>
+      </header>
+
+      <div class="wrap">
+        <dl class="snapshot">
+          <div><dt>Role</dt><dd>Solo. I wrote the press release and FAQ, the voice guide and the developer spec, then designed and built the app, with AI coding agents working through the build phases I planned.</dd></div>
+          <div><dt>Users</dt><dd>Fewer than 1,000 people in the Atlanta public beta</dd></div>
+          <div><dt>Timeline</dt><dd>June 2025 – March 2026, from the first concept documents to the latest rewrite</dd></div>
+          <div><dt>Status</dt><dd>The beta has ended. No public launch.</dd></div>
+        </dl>
+
+        <section class="chapter" aria-labelledby="problem">
+          <p class="label">The problem</p>
+          <div>
+            <h2 id="problem">Dating apps reward endless browsing.</h2>
+            <p>I started with an Amazon-style press release and FAQ, written before any code. It named five problems with online dating: endless swiping and decision fatigue, stale profiles from people who stopped using the app, over-polished profiles, ghosting, and apps that collect more personal data than they need.</p>
+            <p>Each problem got one rule in response. If you can only pick five people a day, you have to choose. If every profile expires within a day, everyone you see was active today. If a profile is one selfie and a short headline, there’s little to polish.</p>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="rules">
+          <p class="label">The rules</p>
+          <div>
+            <h2 id="rules">Four constraints shape the whole product.</h2>
+            <p><strong>Profiles last a day.</strong> The press release set a 24-hour session from sign-up. In the build, everyone resets together at local midnight, and the header counts down to it.</p>
+            <p><strong>Five people at a time.</strong> Your orbit holds up to five people. When it’s full, you can’t invite anyone else, and you stop appearing in other people’s Discover feeds until the reset.</p>
+            <p><strong>No names.</strong> When you create a profile, Orbit gives you a codename made of a color and an animal, like “coral fox.” It’s the only name anyone sees, and it has to be unique within 100 miles of you.</p>
+            <p><strong>No swiping.</strong> To connect, you send an invitation with a short message of up to 140 characters. The other person accepts or doesn’t. The only other action on a card is “hide,” which lasts until the reset. The press release promised no algorithms; the build does rank Discover, by a match score from sun-sign compatibility and distance.</p>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="voice">
+          <p class="label">Voice</p>
+          <div>
+            <h2 id="voice">I wrote a voice guide before the first screen.</h2>
+            <p>The guide describes Orbit as “bold and weird,” “emotionally available (but not mushy),” and “minimalist and suggestive,” and it lists words to avoid: swipe, match, profile, algorithm. Some of the lines it gives as examples:</p>
+            <p class="pullquote">“You’re not a name. You’re a Violet Lizard.”</p>
+            <p class="pullquote">“This app will not fix you. But it might feel nice for 24 hours.”</p>
+            <p>Inside the app, the copy is quieter. The guide asks for “one good line per screen” during onboarding, and a separate content style guide keeps errors and limits plain. The welcome screen says “See who’s out there.” The selfie step says “Snap a picture that would make your parents proud.” The sign-in screen says “we won’t store your number beyond today.” When the feed is empty, it says “No one nearby right now. Check back later.”</p>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="craft">
+          <p class="label">The screens</p>
+          <div>
+            <h2 id="craft">Black and white, with color only in the photos.</h2>
+            <p>The interface is black rules, white cards and lowercase text, so the photos and codenames are the only things that stand out. The codename is the largest type on every card. The countdown to midnight stays in the header on every tab, so the daily reset is always in view.</p>
+            <figure class="figure breakout">
+              <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">
+                <img src="/assets/img/orbit/profile-confirm.webp" width="780" height="1688" loading="lazy" style="width:calc(25% - 12px);min-width:150px;border:1px solid var(--rule)" alt="Orbit onboarding confirmation screen titled “confirmation,” asking “is everything right?” above a profile card for “blue penguin,” age 34, 1m away, with a silhouette placeholder photo, the headline “i love telling dad jokes.” and back and finish buttons.">
+                <img src="/assets/img/orbit/discover.webp" width="780" height="1688" loading="lazy" style="width:calc(25% - 12px);min-width:150px;border:1px solid var(--rule)" alt="Orbit Discover tab. The header shows the codename “crimson rabbit” and a countdown of 07:55:07. Below are Discover, My orbit and Settings tabs, and a card for “violet owl,” age 31, 1.4m away, with the headline “will trade hot takes for good tacos” and hide and invite to orbit buttons.">
+                <img src="/assets/img/orbit/my-orbit-full.webp" width="780" height="1688" loading="lazy" style="width:calc(25% - 12px);min-width:150px;border:1px solid var(--rule)" alt="Orbit My orbit tab with the message “your orbit is full. cancel a pending invite or remove someone to add more.” above a list of five codenames, violet owl, coral fox, azure whale, amber deer and emerald koala, each with distance, age and an open chat button.">
+                <img src="/assets/img/orbit/chat.webp" width="780" height="1688" loading="lazy" style="width:calc(25% - 12px);min-width:150px;border:1px solid var(--rule)" alt="Orbit chat with “coral fox.” Five short text messages alternate between outlined and black bubbles, ending with “we have until midnight to decide” and a moon emoji, above a message field, a send button and a 500-character counter.">
+              </div>
+              <figcaption>Onboarding confirmation, Discover, a full orbit, and a chat. Rendered from the Orbit codebase as of September 2025, using the app’s own components in its Storybook with sample profiles and messages. The silhouette is the app’s placeholder photo.</figcaption>
+            </figure>
+            <p>Chats have their own rules. Either person can end a chat. Only the person who ended it can resume it that day; the other person sees “chat ended.” Messages are text and emoji only, up to 500 characters. Selfies can only be taken with the in-app camera, not uploaded.</p>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="options">
+          <p class="label">Options considered</p>
+          <div>
+            <h2 id="options">Two places where I chose against the default.</h2>
+            <p>While writing the requirements, I worked through a decision checklist for each part of the app, with a recommended option for every item. Most items took the recommendation. These two didn’t.</p>
+            <div class="options">
+              <div class="option"><span class="verdict">Dropped</span><div><strong>Allow duplicate codenames</strong>The recommended option, and the simplest. Two people near each other could have had the same name.</div></div>
+              <div class="option chosen"><span class="verdict">Chosen</span><div><strong>Unique within 100 miles</strong>A codename is regenerated until no one else nearby has it that day.</div></div>
+              <div class="option"><span class="verdict">Dropped</span><div><strong>Location optional</strong>The recommended option let people continue if they denied location.</div></div>
+              <div class="option chosen"><span class="verdict">Chosen</span><div><strong>Location required</strong>Discover is a feed of people nearby, ranked partly by distance, and it hides anyone without a location.</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="beta">
+          <p class="label">The beta</p>
+          <div>
+            <h2 id="beta">It ran with fewer than 1,000 people in Atlanta, then ended.</h2>
+            <p>Orbit reached a public beta with fewer than 1,000 users in Atlanta. The September build includes a beta-feedback form in Settings that saves reports for me to review. The beta has ended, and I haven’t had time to return to a public launch.</p>
+            <p>I don’t have numbers to report on retention, invitations or conversations. The beta showed that the product could run with real people in one city. It didn’t show whether the five-person limit and the daily reset make dating better.</p>
+            <p>Since then I’ve started a rewrite on Next.js and Supabase. It keeps the five-person orbit, the codenames, invitations with a message, and the reset at local midnight. It hasn’t launched.</p>
+          </div>
+        </section>
+
+        <a class="next-case" href="/work/price-adjustments.html">
+          <p class="eyebrow">Next case · The Home Depot</p>
+          <h2>Apply a discount without starting the order over.</h2>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="wrap">
+      <h2>Working on something complicated? Let’s talk.</h2>
+      <p class="contact-links">
+        <a href="mailto:hello@aaronbenjamin.design">hello@aaronbenjamin.design</a>
+        <a href="https://www.linkedin.com/in/aaronbenjamindesign/">LinkedIn</a>
+        <a href="/newsite/assets/Aaron-Benjamin-Resume.pdf">Résumé (PDF)</a>
+      </p>
+      <p class="fine"><span>© 2026 Aaron Benjamin</span><a href="/">Back to all work</a></p>
+    </div>
+  </footer>
+  <script type="module" src="/assets/stage/mount-BaYhmBOH.js"></script>
+</body>
+</html>
