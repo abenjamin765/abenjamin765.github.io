@@ -23,9 +23,10 @@ async function script(a: Act<S>) {
   await a.move({ wide: { x: 290, y: 280 }, compact: { x: 290, y: 280 } })
   await a.wait(2000)
   a.put({ out: true })
-  await a.wait(180)
+  await a.wait(400)
+  // reset fully hidden, and let the status roll settle before fading back in
   a.snap({ agreed: 0, picked: false })
-  await a.wait(60)
+  await a.wait(500)
   a.put({ out: false })
   await a.wait(300)
 }

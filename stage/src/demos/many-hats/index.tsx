@@ -59,7 +59,7 @@ async function script(a: Act<S>) {
   await a.wait(700)
   a.mark('payoff')
   a.put({ pr: 3 })
-  void a.move({ wide: { x: 820, y: 400 }, compact: { x: 300, y: 560 } })
+  void a.move({ wide: { x: 820, y: 400 }, compact: { x: 300, y: 500 } })
   await a.wait(2400)
   a.mark('next')
   a.put({ out: 'up' })
@@ -114,7 +114,7 @@ function Pr({ pr }: { pr: number }) {
 
 export default function ManyHats() {
   return (
-    <Stage width={960} height={480} compact={{ below: 600, width: 358, height: 600 }} initial={initial} poster={poster} script={script} play="loop" accent="#2747d6" cursor={{ at: { wide: { x: 860, y: 330 }, compact: { x: 330, y: 330 } } }} className="mh">
+    <Stage width={960} height={480} compact={{ below: 600, width: 358, height: 540 }} initial={initial} poster={poster} script={script} play="loop" accent="#2747d6" cursor={{ at: { wide: { x: 860, y: 330 }, compact: { x: 330, y: 330 } } }} className="mh">
       {(s, _r, layout) => {
         const compact = layout === 'compact'
         const body = (
