@@ -12,7 +12,7 @@ async function script(a: Act<S>) {
   await a.wait(1200)
   await a.click('pay')
   await a.set({ pay: true })
-  await a.move('go', { duration: 500 })
+  await a.move({ at: 'go', x: 0.88, y: 0.55 }, { duration: 500 })  // rest past the label, not on it
   await a.wait(2800)
   await a.click('pay')
   await a.set({ pay: false })
