@@ -68,3 +68,9 @@ The plan called for the before/after prototype as an interactive slide. Rendered
 | API spacing | 20px left vs 16px right margins; no top inset in the table panel; long JSON lines touched the edge | Even 24px margins, a 16px gutter, matching insets, 12px code |
 
 Demo changes are shared with the case page (checked). All checks pass at the six sizes.
+
+## 8. Review round 2
+
+- Model slide recomposed as c-wide: headline and lede in one row, the diagram across the full width; products are side-by-side cards with the icon pinned top-left, shared chips, then the result anchored at the bottom; a non-breaking hyphen keeps "product‑specific" whole so the headline sets in two lines. On phones the cards stack and the lede is dropped.
+- Hub: a group heading after an open card gets top margin (16px wide, 14px compact; shared with the case page).
+- Storyboard: more space above it (row gap 4u).

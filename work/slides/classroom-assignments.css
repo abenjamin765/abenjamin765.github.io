@@ -4,11 +4,11 @@
    header and the white margins go, so it can run nearly full width. It bleeds into the bottom padding. */
 .board { box-sizing: border-box; aspect-ratio: 1496 / 655; height: calc(100% + var(--pad) - 2 * var(--u)); width: auto; max-width: 100%; align-self: start; overflow: hidden; border-radius: 0; }
 .board img { display: block; width: 102.67%; height: auto; margin: -17.05% 0 0 -1.34%; }
-.c-wide:has(.board) { row-gap: calc(2.4 * var(--u)); }
+.c-wide:has(.board) { row-gap: calc(4 * var(--u)); }
 
 /* The assignment model: one card of fields (shared chips in blue, the result slot in amber) rendering into the
    three products, each filling the result its own way. */
-.model { --d: 140ms; margin: 0; align-self: center; display: grid; grid-template-columns: minmax(calc(15 * var(--u)), 15fr) calc(3.4 * var(--u)) minmax(0, 37fr); align-items: center; gap: calc(1.4 * var(--u)); }
+.model { --d: 140ms; margin: 0; align-self: center; display: grid; grid-template-columns: calc(20 * var(--u)) calc(4 * var(--u)) minmax(0, 1fr); align-items: center; gap: calc(1.4 * var(--u)); }
 .chip { display: inline-flex; align-items: baseline; gap: .35em; padding: calc(.45 * var(--u)) calc(.9 * var(--u)); border-radius: calc(.6 * var(--u)); font-size: var(--t-small); line-height: 1.2; white-space: nowrap; }
 .chip b { font-weight: 600; }
 .chip--shared { background: #e6f1fb; color: #1b5aa6; }
@@ -23,15 +23,23 @@
 .key--shared::before { background: #e6f1fb; box-shadow: inset 0 0 0 1px #1b5aa6; }
 .key--result::before { background: #fdf3e1; box-shadow: inset 0 0 0 1px #d9a441; }
 .model-arrow { width: 100%; height: auto; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.model-products { display: grid; gap: calc(1.2 * var(--u)); }
-.stage .model-products li { display: grid; grid-template-columns: calc(3.2 * var(--u)) minmax(0, 1fr) auto; column-gap: calc(1.2 * var(--u)); row-gap: calc(.8 * var(--u)); align-items: center; padding: calc(1.4 * var(--u)) calc(1.6 * var(--u)); border-radius: calc(1.2 * var(--u)); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 6px 18px rgba(0, 0, 0, .08); font-size: var(--t-body); }
-.mp-tile { grid-row: 1 / 3; display: grid; place-items: center; width: calc(3.2 * var(--u)); height: calc(3.2 * var(--u)); border-radius: calc(.7 * var(--u)); background: #ececec; color: #8a8a8a; }
+/* Products side by side, each card: icon top-left beside its title, then the shared chips, then its own result. */
+.model-products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(1.6 * var(--u)); align-items: stretch; }
+.stage .model-products li { display: grid; grid-template-columns: calc(4.2 * var(--u)) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: calc(1.4 * var(--u)); row-gap: calc(1.6 * var(--u)); align-items: start; min-height: calc(24 * var(--u)); box-sizing: border-box; padding: calc(2 * var(--u)); border-radius: calc(1.4 * var(--u)); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 6px 18px rgba(0, 0, 0, .08); font-size: var(--t-lede); }
+.mp-tile { grid-row: 1; align-self: start; display: grid; place-items: center; width: calc(4.2 * var(--u)); height: calc(4.2 * var(--u)); border-radius: calc(.9 * var(--u)); background: #ececec; color: #8a8a8a; }
 .mp-tile.is-blue { background: #e6f1fb; color: #1b6bc4; }
 .mp-tile svg { width: 58%; height: 58%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.mp-title { min-width: 0; line-height: 1.25; }
+.mp-title { min-width: 0; line-height: 1.25; align-self: center; }
 .mp-title b { font-weight: 600; }
-.mp-fields { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: calc(.6 * var(--u)); }
-.mp-result { justify-self: end; }
+.mp-fields { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; gap: calc(.7 * var(--u)); }
+.mp-fields .chip { font-size: var(--t-body); }
+.mp-result { grid-column: 1 / -1; grid-row: 3; justify-self: start; align-self: end; font-size: var(--t-lede); }
+.model-card { padding: calc(2.4 * var(--u)); }
+.model-fields .chip { font-size: var(--t-lede); }
+/* A wider measure for this slide's headline, so it sets in two lines. */
+#model .copy { grid-column: 1 / 8; }
+#model .lede { grid-column: 8 / -1; }
+#model h2 { max-width: 22ch; }
 
 /* Exits: Assignments, with the reports teachers left for drawn out one by one. */
 .exits-fig { --d: 200ms; margin: 0; align-self: center; }
@@ -110,7 +118,14 @@
   .model-fields .chip { font-size: var(--t-small); }
   .model-key { display: flex !important; gap: 4cqw !important; }
   .model-arrow { width: 9cqw; justify-self: center; rotate: 90deg; }
-  .stage .model-products li { padding: 3cqw 3.4cqw; border-radius: 3cqw; column-gap: 3cqw; }
+  .model-products { grid-template-columns: minmax(0, 1fr); gap: 2.4cqw; }
+  .stage .model-products li { grid-template-columns: 8cqw minmax(0, 1fr) auto; grid-template-rows: auto auto; padding: 3cqw 3.4cqw; border-radius: 3cqw; column-gap: 3cqw; row-gap: 2cqw; }
+  .stage .model-products li { min-height: 0; font-size: var(--t-body); }
+  .mp-tile { width: 8cqw; height: 8cqw; }
+  .mp-fields { grid-column: 2 / -1; }
+  .mp-fields .chip, .model-fields .chip { font-size: var(--t-small); }
+  .mp-result { grid-column: 3; grid-row: 1; align-self: start; font-size: var(--t-small); }
+  #model .lede { display: none; }  /* the headline says it and the diagram shows it */
   .mp-tile { width: 8cqw; height: 8cqw; border-radius: 2cqw; }
   .scope { grid-template-columns: minmax(0, 1fr); }
   .scope-col { min-height: 0; padding: 4cqw; }
