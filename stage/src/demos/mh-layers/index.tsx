@@ -33,16 +33,17 @@ export default function Layers() {
       {(s, _r, layout) => {
         const c = layout === 'compact'
         // Compact bands stack the label over its chips, so skill names show in full
-        const bx = c ? 12 : 206, bw = c ? 190 : 520, y0 = c ? 14 : 24, step = c ? 70 : 66, bh = c ? 64 : 58
+        // Wide bands end 24px from the right edge, the same inset as the top and the cards on the left
+        const bx = c ? 12 : 190, bw = c ? 190 : 486, y0 = c ? 14 : 24, step = c ? 70 : 66, bh = c ? 64 : 58
         const by = (i: number) => y0 + i * step
-        const cx = c ? 204 : 24, cw = c ? 126 : 160
+        const cx = c ? 204 : 24, cw = c ? 126 : 148
         // the correction lands where the Project chip appears
         const chipX = c ? bx + 14 : bx + 14 + 76 + 12, chipY = c ? by(3) + 33 : by(3) + bh / 2 - 11
         const enter = c ? 200 : -240, land = chipX - 12 - cx
         const c1y = by(3) + bh / 2 - (c ? 36 : 28), c2y = by(1) + bh / 2 - (c ? 38 : 32)
         const t1 = s.c1 === 0 ? enter : s.c1 === 1 ? 0 : land
         const t2 = s.c2 === 0 ? enter : 0
-        const gx = c ? 198 : bx - 10
+        const gx = c ? 198 : bx - 9
         return (
           <>
             {LAYERS.map((l, i) => (
