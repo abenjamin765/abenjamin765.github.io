@@ -10,7 +10,6 @@ let target = null; // slide a key or button is scrolling to; passing slides don'
 
 const show = (i) => {
   current = i;
-  slides[i].classList.add('is-in'); // entry choreography plays once per slide
   count.textContent = `${i + 1} / ${slides.length}`;
   bar.style.transform = `scaleX(${(i + 1) / slides.length})`;
   prev.disabled = i === 0;
@@ -36,6 +35,18 @@ const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
   history.replaceState(null, '', `#${e.target.id}`);
 }), { rootMargin: '-50% 0px -50% 0px' });
 slides.forEach((s) => seen.observe(s));
+
+// Entry choreography: start once a slide fills the middle band of the screen (so it plays where you can see it),
+// reset once it has left entirely (so it replays next visit, out of sight).
+const arrive = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('is-in')), { rootMargin: '-30% 0px -30% 0px' });
+const leave = new IntersectionObserver((entries) => entries.forEach((e) => !e.isIntersecting && e.target.classList.remove('is-in')), { rootMargin: '-2px 0px' }); // a neighbour touching the edge counts as gone
+slides.forEach((s) => { arrive.observe(s); leave.observe(s); });
+
+// Wide demos keep their wide design on the 16:9 stage; on the portrait phone stage they use their compact design.
+const stacked = matchMedia('(orientation: portrait) and (max-width: 700px)');
+const fitDemos = () => document.querySelectorAll('[data-wide]').forEach((d) => d.toggleAttribute('data-ss-wide', !stacked.matches));
+stacked.addEventListener('change', fitDemos);
+fitDemos();
 ['wheel', 'touchstart'].forEach((t) => addEventListener(t, () => (target = null), { passive: true }));
 show(0);
 
@@ -45,7 +56,8 @@ if (linked) addEventListener('load', () => setTimeout(() => linked.scrollIntoVie
 
 addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === 'Escape') return (location.href = exit.href);
+  if (e.key === 'f' && fsButton && !e.target.closest('input, textarea')) return toggleFullscreen();
+  if (e.key === 'Escape') return document.fullscreenElement ? undefined : (location.href = exit.href);
   if (e.key === ' ' && e.target.closest('a, button')) return;
   const step = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key];
   const to = { Home: 0, End: slides.length - 1 }[e.key] ?? (step && current + step);
@@ -56,3 +68,18 @@ addEventListener('keydown', (e) => {
 
 prev.addEventListener('click', () => go(current - 1));
 next.addEventListener('click', () => go(current + 1));
+
+// Full screen, where the browser allows it (not iPhone Safari). F toggles it too.
+const fsButton = document.fullscreenEnabled ? document.querySelector('.deck-fs') : null;
+function toggleFullscreen() {
+  return document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+}
+if (fsButton) {
+  fsButton.hidden = false;
+  fsButton.addEventListener('click', toggleFullscreen);
+  // The viewport changes size: keep the same slide in view and report the state.
+  document.addEventListener('fullscreenchange', () => {
+    fsButton.setAttribute('aria-pressed', String(!!document.fullscreenElement));
+    requestAnimationFrame(() => slides[current].scrollIntoView());
+  });
+}

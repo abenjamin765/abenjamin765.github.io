@@ -33,7 +33,8 @@ async function script(a: Act<S>) {
 
 type Geo = { row: { l: number; t: number; w: number; h: number }; sum: { l: number; t: number; w: number }; menu: { left: number; top: number } }
 const G: Record<Layout, Geo> = {
-  wide: { row: { l: -40, t: 40, w: 452, h: 132 }, sum: { l: 428, t: 56, w: 256 }, menu: { left: 214, top: 90 } },
+  // Row and summary share a top edge and sit centred in the 300px stage
+  wide: { row: { l: -40, t: 84, w: 452, h: 132 }, sum: { l: 428, t: 84, w: 256 }, menu: { left: 214, top: 134 } },
   compact: { row: { l: -40, t: 14, w: 382, h: 136 }, sum: { l: 16, t: 164, w: 310 }, menu: { left: 134, top: 62 } },
 }
 
