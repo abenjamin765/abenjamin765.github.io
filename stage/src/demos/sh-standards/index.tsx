@@ -6,12 +6,12 @@ import './standards.css'
 // Nothing is promoted automatically. Shapes notices two song rows that look
 // alike and asks about a shared pattern. The reviewer opens the queue row's
 // difference, keeps it as a variation, and the decision is recorded: the
-// search row is documented as an implementation, nothing is promoted. A new
-// suggestion arriving resets the loop.
+// search row is documented as an implementation, nothing is promoted. The
+// question fading back in resets the loop.
 
-type S = { note: boolean; kept: boolean; resolved: boolean; leaving: boolean }
-const START: S = { note: false, kept: false, resolved: false, leaving: false }
-const poster: S = { note: false, kept: true, resolved: true, leaving: false }
+type S = { note: boolean; kept: boolean; resolved: boolean }
+const START: S = { note: false, kept: false, resolved: false }
+const poster: S = { note: false, kept: true, resolved: true }
 
 async function script(a: Act<S>) {
   await a.wait(500)
@@ -29,13 +29,11 @@ async function script(a: Act<S>) {
   a.put({ resolved: true })
   await a.move('rest')
   await a.wait(2400)
-  // a new suggestion arrives: the sheet leaves and comes back unresolved
+  // a new suggestion arrives: the decision fades back to the question in
+  // place, so the tile is never empty
   a.mark('reset')
-  a.put({ leaving: true })
-  await a.wait(450)
-  await a.snap({ ...START, leaving: true })
-  await a.set({ leaving: false })
-  await a.wait(900)
+  a.put(START)
+  await a.wait(1100)
 }
 
 export default function ShapesStandards() {
@@ -43,7 +41,7 @@ export default function ShapesStandards() {
     <Stage<S> width={340} height={300} initial={START} poster={poster} script={script} cursor={{ at: 'rest' }} className="tl sd">
       {(s) => (
         <>
-          <section className="sd-sheet tl-surface" data-leaving={s.leaving || undefined}>
+          <section className="sd-sheet tl-surface">
             <header className="sd-head">
               <Roll variant="fade" className="sd-title">{s.resolved ? 'Search row → documented implementation' : '2 song rows look alike'}</Roll>
               <div className="sd-sub" data-off={s.resolved || undefined}>Make a shared pattern?</div>

@@ -14,8 +14,8 @@
   .rv-pin { position: absolute; transition: box-shadow 0.3s ease; z-index: 3; }
 
   .rv-list { position: absolute; left: 372px; right: 28px; top: 28px; height: 330px; padding: 4px 16px 0; border-radius: 14px; }
-  .rv-list header { display: flex; align-items: center; justify-content: space-between; height: 46px; font-size: 14px; }
-  .rv-item { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 8px; margin: 0 -8px; border-top: 1px solid rgba(17, 24, 39, 0.07); transition: background-color 0.4s ease; }
+  .rv-list header { display: flex; align-items: center; justify-content: space-between; height: 42px; font-size: 14px; }
+  .rv-item { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 8px; margin: 0 -8px; border-top: 1px solid rgba(17, 24, 39, 0.07); transition: background-color 0.4s ease; }
   .rv-item[data-hl] { background: #f1f4fd; }
   .rv-n { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #ebedf0; font-size: 12px; font-weight: 600; color: #374151; transition: background-color 0.3s ease, color 0.3s ease; }
   .rv-item[data-hl] .rv-n { background: #2747d6; color: #fff; }
