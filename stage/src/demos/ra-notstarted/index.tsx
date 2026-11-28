@@ -46,7 +46,7 @@ async function script(a: Act<S>) {
 export default function RaNotStarted() {
   return (
     <Stage<S> width={340} height={300} compact={{ below: 600, width: 342, height: 300 }} initial={{ sorted: false }} poster={{ sorted: true }} script={script} play="loop"
-      cursor={{ at: REST, style: 'arrow' }} className="rt rn">
+      cursor={{ at: REST }} className="rt rn">
       {(s) => {
         const pos = order(s.sorted)
         return (

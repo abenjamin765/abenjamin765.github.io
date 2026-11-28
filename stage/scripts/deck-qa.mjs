@@ -50,6 +50,7 @@ for (const tag of sizes) {
       return [...st.querySelectorAll('h1,h2,p,li,figure,img,svg,canvas,.demo,[class*="c-"] > *')]
         .filter((e) => { const q = e.getBoundingClientRect(); return q.width && q.height && (q.bottom > r.bottom + 1 || q.right > r.right + 1 || q.top < r.top - 1 || q.left < r.left - 1) })
         .filter((e) => !e.closest('.demo--bare'))
+        .filter((e) => e.matches('.demo') || !e.closest('.demo'))  // demo content is clipped by its frame; check the frame
         .map((e) => `${e.tagName.toLowerCase()}.${String(e.className.baseVal ?? e.className).split(' ')[0]}`).slice(0, 3)
     }, id)
     if (over.length) problems.push(`${tag} #${id} overflows the stage: ${over.join(', ')}`)

@@ -1,7 +1,8 @@
 .ra { --ease: cubic-bezier(0.23, 1, 0.32, 1); }
-.ra .ra-code { position: absolute; top: 24px; left: 20px; width: 360px; box-sizing: border-box; padding: 12px 0 12px 14px; border-radius: 12px; background: #fff; box-shadow: var(--ss-shadow-hero); }
-.ra .ra-code .ss-code { font-size: 12.5px; line-height: 20px; }
-.ra .ra-page { top: 24px; left: 396px; width: 288px; height: 420px; padding: 0 20px; }
+/* Even 24px outer margins, a 16px gutter, and matching 16-18px insets inside both panels */
+.ra .ra-code { position: absolute; top: 24px; left: 24px; width: 352px; box-sizing: border-box; padding: 16px 16px 16px 18px; border-radius: 12px; background: #fff; box-shadow: var(--ss-shadow-hero); }
+.ra .ra-code .ss-code { font-size: 12px; line-height: 20px; }  /* the longest line clears the panel's right inset */
+.ra .ra-page { top: 24px; left: 392px; width: 284px; height: 420px; padding: 8px 18px 0; }
 .ra .rt-row { height: 60px; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; }
 .ra .rt-tile { width: 36px; height: 36px; }
 .ra .rt-title { font-size: 14px; }

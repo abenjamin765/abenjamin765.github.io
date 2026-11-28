@@ -42,9 +42,10 @@ Vary compositions by content. Don't let two neighbouring slides share one unless
 | Timeline | `ol.timeline` > `li[style="--mark: …"]` > `b` + text | second item at 700ms | stacked |
 | Unit chart | `div.units[style="--cols; --rows; --unit-hi; --unit-on"][data-total][data-highlight]` > `canvas` | highlighted units lit; the rest spread in waves from the top on arrival | cell fits 86cqw wide / 70cqw tall |
 | Spot art | `img.spot-art` from `/assets/img/spots/`, on white (never on a grey box) | rises 24px | full width |
-| Text cards + stamps | `div.gallery.gallery--cards` (`--n`, default 3) > `figure.pat` (`.is-chosen`) > `div.pat-card` (`strong` + `span`) + `b.stamp` | as the gallery; dropped cards dim | one column |
+| Text cards + stamps | `div.gallery.gallery--cards` (`--n`, default 3) > `figure.pat` (`.is-chosen`) > `div.pat-card` (`strong` + `span`) + `b.stamp` (any word: Dropped, Baseline, Chosen); stamps straddle the card's top edge | as the gallery; unchosen cards dim | one column |
 | Shot | `img.shot`: a product capture or redrawn mockup in a composition (never upscaled past its grid area) | rises 24px | full width |
 | Facts | `ul.facts` > `li`: results as a short list with a rule-mark | stagger | stacked |
+| Stats | `div.stats` > `p.stat` > `b` (the number) + what it counts | after the rest | side by side, smaller |
 | Long statement | `p.statement.statement--long` for a 25–35-word reflection | as statement | as statement |
 | Per-shape drawings | `.only-l` / `.only-p` on two versions of one SVG (e.g. lanes left-to-right vs columns down) | — | swaps |
 
@@ -71,14 +72,14 @@ Vary compositions by content. Don't let two neighbouring slides share one unless
 | gl-board, gl-gate | 700×300 | 342×300 (600) | or-midnight, or-endchat | 700×300 | 342×300 (560) |
 | gl-axes, gl-pricebook | 340×300 | 342×300 (300) | or-five, or-invite | 340×300 | 342×300 (480) |
 | hd-anchor | 700×330 | 342×480 (560) | price-markdown | 960×480 | 358×470 (640) |
-| hd-reversible | 700×300 | 342×330 (560) | ra-urgency | 700×300 | 342×300 (600) |
+| hd-reversible | 700×300 | 342×330 (560) | ra-urgency | 700×440 | 342×440 (600) |
 | hd-language, hd-rules | 340×300 | 342×300 (480) | ra-api | 700×300 | 342×330 (600) |
 | hl-hero | 960×480 | 358×436 (600) | ra-model, ra-notstarted | 340×300 | 342×300 (600) |
 | hl-learning, hl-scale | 700×300 | 342×300 (600) | shapes-trace | 960×480 | 358×452 (600) |
 | hl-mentors, hl-prompts | 340×300 | 342×300 (600) | sh-types, sh-review | 700×300 | 342×300 (600) |
 | | | | sh-boundaries, sh-standards | 340×300 | none |
 
-Read `or-hero`'s compact height from its source (`H.compact`) when that deck is built. Demos are shared with the case pages: after any demo change, rebuild (`cd stage && npx vite build`) and check the case page too.
+Read `or-hero`'s compact height from its source (`H.compact`) when that deck is built. The demo cursor defaults to the circle (`kit/cursor.tsx`); phone-context demos use `style: 'touch'`. Demos are shared with the case pages: after any demo change, rebuild (`cd stage && npx vite build`) and check the case page too.
 
 ## Choreography
 

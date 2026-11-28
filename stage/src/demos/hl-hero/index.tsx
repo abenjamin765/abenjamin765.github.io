@@ -66,7 +66,7 @@ async function script(a: Act<S>) {
 export default function HlHero() {
   return (
     <Stage<S> width={960} height={480} compact={{ below: 600, width: 358, height: 436 }} initial={initial} poster={poster} script={script} play="loop"
-      cursor={{ at: { wide: GEO.wide.rest, compact: GEO.compact.rest }, style: 'arrow' }} className="hl hh">
+      cursor={{ at: { wide: GEO.wide.rest, compact: GEO.compact.rest } }} className="hl hh">
       {(s, _r, layout) => {
         const g = GEO[layout]
         const c = cols(s.adv)

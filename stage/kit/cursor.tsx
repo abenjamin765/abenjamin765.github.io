@@ -62,7 +62,8 @@ function SolidArrow() {
 }
 
 /** The cursor element. The stage moves it (a transform on cursorRef) and marks it pressed or idle. */
-export function Cursor({ cursorRef, style = 'real', kind }: { cursorRef: Ref<HTMLDivElement>; style?: CursorStyle; kind: CursorKind }) {
+// Default is the circle, used across the portfolio for consistency; 'touch' marks phone contexts.
+export function Cursor({ cursorRef, style = 'circle', kind }: { cursorRef: Ref<HTMLDivElement>; style?: CursorStyle; kind: CursorKind }) {
   return (
     <div ref={cursorRef} className="ss-cursor" data-style={style} data-kind={kind} aria-hidden>
       {style === 'touch' && <span className="ss-cursor__streak" />}

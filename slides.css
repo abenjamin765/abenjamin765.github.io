@@ -72,6 +72,10 @@ html { scroll-snap-type: y mandatory; }
 .facts { display: grid; gap: calc(1.2 * var(--u)); }
 .stage .facts li { position: relative; padding-left: calc(2.4 * var(--u)); color: var(--ink-2); }
 .facts li::before { content: ""; position: absolute; left: 0; top: .62em; width: calc(1.2 * var(--u)); height: 2px; background: var(--ink); }
+/* Stats: big numbers in a row, each with what it counts. */
+.stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: calc(3 * var(--u)); }
+.stage .stat { border-top: 2px solid var(--ink); padding-top: calc(1.2 * var(--u)); color: var(--ink-2); }
+.stat b { display: block; margin-bottom: calc(.6 * var(--u)); font-size: calc(4.4 * var(--u)); font-weight: 600; letter-spacing: -0.035em; line-height: 1; color: var(--ink); }
 /* A visual drawn twice, once per frame shape: .only-l shows on 16:9, .only-p on 9:16. */
 .stage .only-p { display: none; }
 
@@ -195,9 +199,11 @@ html { scroll-snap-type: y mandatory; }
 /* Text cards in a row, stamped like the gallery (options with no image of their own). */
 .gallery--cards { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); grid-template-rows: auto; align-self: auto; }
 .pat-card { font-size: var(--t-body); line-height: 1.45; height: 100%; box-sizing: border-box; display: grid; align-content: start; gap: calc(.8 * var(--u)); padding: calc(2.4 * var(--u)) calc(2.2 * var(--u)) calc(2.6 * var(--u)); border: 1px solid var(--rule); border-radius: calc(1.6 * var(--u)); color: var(--ink-2); transition: opacity 400ms ease var(--dim, 0ms); }
-.pat-card strong { font-size: calc(2.2 * var(--u)); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); padding-right: calc(10 * var(--u)); }
+.pat-card strong { font-size: calc(2.2 * var(--u)); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); }
 .pat.is-chosen .pat-card { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.gallery--cards .stamp { left: auto; top: calc(1.6 * var(--u)); right: calc(1.4 * var(--u)); translate: 0 0; font-size: calc(1.5 * var(--u)); }
+/* Stamps straddle the card's top edge, so they never cover its words. */
+.gallery--cards { padding-top: calc(1.4 * var(--u)); }
+.gallery--cards .stamp { left: auto; top: 0; right: calc(1.6 * var(--u)); translate: 0 -50%; font-size: calc(1.5 * var(--u)); }
 .pat-card { --dim: calc(var(--t) + 520ms); }
 .slide.is-in .gallery--cards .pat:not(.is-chosen) .pat-card { opacity: .55; }
 
@@ -221,7 +227,7 @@ html { scroll-snap-type: y mandatory; }
    Sequences that are the explanation step at a slower beat: flows build node by node, diagrams draw,
    gallery items are stamped in turn, unit charts spread.
    Hidden only under .deck-ready (set inline in <head>), so without JS everything is simply visible. */
-.stage :is(.label, h1, h2, .statement, .lede, .byline, .links, .demo, .spot-art, .shot, .facts li, .seq-steps li, .seq-app, .seq-tag, .cards li, .verdicts li, .pat, .timeline li, .note, .units) {
+.stage :is(.label, h1, h2, .statement, .lede, .byline, .links, .demo, .spot-art, .shot, .facts li, .stat, .seq-steps li, .seq-app, .seq-tag, .cards li, .verdicts li, .pat, .timeline li, .note, .units) {
   transition: opacity 500ms var(--ease) var(--d, 0ms), transform 600ms var(--ease) var(--d, 0ms);
   .deck-ready .slide:not(.is-in) & { opacity: 0; transform: translateY(var(--rise, 10px)) scale(var(--from, 1)); }
 }
@@ -248,8 +254,8 @@ html { scroll-snap-type: y mandatory; }
 .stage .links { --d: 180ms; }
 .stage :is(.demo, .spot-art, .shot) { --rise: 24px; --from: .98; --d: 140ms; }
 .stage .pat { --rise: 16px; --from: .97; }
-.stage :is(.cards li, .verdicts li, .timeline li, .facts li) { --rise: 8px; --d: 160ms; }
-.stage :is(.cards li, .verdicts li, .facts li):nth-child(2) { --d: 215ms; }
+.stage :is(.cards li, .verdicts li, .timeline li, .facts li, .stat) { --rise: 8px; --d: 160ms; }
+.stage :is(.cards li, .verdicts li, .facts li, .stat):nth-child(2) { --d: 215ms; }
 .stage :is(.cards li, .verdicts li, .facts li):nth-child(3) { --d: 260ms; }
 .stage :is(.cards li, .verdicts li):nth-child(4) { --d: 300ms; }
 .stage :is(.cards li, .verdicts li):nth-child(5) { --d: 335ms; }
@@ -343,12 +349,14 @@ html { scroll-snap-type: y mandatory; }
   .stage .timeline li { padding-bottom: 4cqw; }
   .timeline b { font-size: 7cqw; }
   .stage .note { font-size: var(--t-small); }
+  .stat b { font-size: 9cqw; }
   .stage .only-l { display: none; }
   .stage .only-p { display: block; }
   .gallery--cards { grid-template-columns: minmax(0, 1fr); gap: 3cqw; }
   .pat-card { padding: 3.4cqw 3.6cqw; border-radius: 3cqw; font-size: var(--t-small); }
-  .pat-card strong { font-size: var(--t-lede); padding-right: 22cqw; }
-  .gallery--cards .stamp { top: 3cqw; right: 3cqw; font-size: 3cqw; }
+  .pat-card strong { font-size: var(--t-lede); }
+  .gallery--cards { padding-top: 3cqw; gap: 5cqw; }
+  .gallery--cards .stamp { right: 3cqw; font-size: 3cqw; }
   .units { --cell: min(calc(86cqw / var(--cols)), calc(70cqw / var(--rows))); justify-self: start !important; }
 }
 

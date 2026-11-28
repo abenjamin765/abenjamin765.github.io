@@ -6,7 +6,7 @@
   background: #fff; border-radius: 14px 14px 0 0; box-shadow: var(--ss-shadow-hero);
   font-family: Roboto, Inter, system-ui, sans-serif; color: #222; font-size: 15px;
 }
-.ah .ss-stage[data-layout='compact'] .ah-page { top: 12px; left: 16px; width: 326px; height: 424px; min-height: 0; padding: 0 12px; }
+.ah .ss-stage[data-layout='compact'] .ah-page { top: 12px; left: 12px; width: 334px; height: 424px; min-height: 0; padding: 4px 20px 0; }
 
 .ah-group { display: flex; align-items: center; gap: 12px; height: 44px; margin-bottom: 10px; color: #666; font-size: 16px; font-weight: 600; }
 .ah-group svg { flex: none; color: #8a8a8a; }
@@ -60,15 +60,17 @@
 .ah-short { display: none; }
 
 /* Compact (358): window-width rows, no pill or menu, short score */
-.ah .ss-stage[data-layout='compact'] .ah-card { margin: -8px -8px 0; padding: 8px 8px 0; }
+/* Compact: the card sits 8px inside the page and its content lines up with the group headers */
+.ah .ss-stage[data-layout='compact'] .ah-card { margin: -8px -12px 0; padding: 8px 12px 2px; }
 .ah .ss-stage[data-layout='compact'] .ah-row { grid-template-columns: 38px minmax(0, 1fr); gap: 12px; height: 64px; }
 .ah .ss-stage[data-layout='compact'] .ah-tile { width: 38px; height: 38px; }
 .ah .ss-stage[data-layout='compact'] .ah-pill,
 .ah .ss-stage[data-layout='compact'] .ah-more,
 .ah .ss-stage[data-layout='compact'] .ah-sub { display: none; }
-.ah .ss-stage[data-layout='compact'] .ah-title { font-size: 14px; }
+.ah .ss-stage[data-layout='compact'] .ah-title { font-size: 14px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .ah .ss-stage[data-layout='compact'] .ah-group { height: 36px; margin-bottom: 6px; font-size: 14px; }
-.ah .ss-stage[data-layout='compact'] .ah-tr { grid-template-columns: minmax(0, 1fr) 118px 46px; gap: 6px; padding: 0 10px; font-size: 13px; height: 34px; }
+.ah .ss-stage[data-layout='compact'] .ah-tr { grid-template-columns: minmax(0, 1fr) 116px 40px; gap: 6px; padding: 0 12px; font-size: 13px; height: 34px; }
+.ah .ss-stage[data-layout='compact'] .ah-table { margin-bottom: 14px; }
 .ah .ss-stage[data-layout='compact'] .ah-wide { display: none; }
 .ah .ss-stage[data-layout='compact'] .ah-short { display: inline; }
 .ah .ss-stage[data-layout='compact'] .ah-body { height: 170px; }

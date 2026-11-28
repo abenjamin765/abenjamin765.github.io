@@ -24,7 +24,7 @@ async function script(a: Act<S>) {
 export default function HlScale() {
   return (
     <Stage<S> width={700} height={300} compact={{ below: 600, width: 342, height: 300 }} initial={{ n: 6 }} poster={{ n: 16 }} script={script} play="loop"
-      cursor={{ at: { wide: REST, compact: { x: 300, y: 262 } }, style: 'arrow' }} className="hl ht">
+      cursor={{ at: { wide: REST, compact: { x: 300, y: 262 } } }} className="hl ht">
       {(s) => (
         <div className="hl-page ht-page">
           <div className="hs-top">
