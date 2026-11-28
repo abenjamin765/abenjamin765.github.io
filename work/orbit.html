@@ -39,6 +39,8 @@
         <p class="deck">Orbit is a dating app I designed and built on my own. Everyone gets a random color-and-animal name instead of a username, profiles reset every day, and each person can have up to five people in their orbit. It reached a public beta with fewer than 1,000 users in Atlanta. The beta has ended, and there hasn’t been a public launch.</p>
       </header>
 
+      <div class="wrap hero-stage"><div data-stage="or-hero" class="stage-slot"></div></div>
+
       <div class="wrap">
         <dl class="snapshot">
           <div><dt>Role</dt><dd>Solo. I wrote the press release and FAQ, the voice guide and the developer spec, then designed and built the app, with AI coding agents working through the build phases I planned.</dd></div>
@@ -60,12 +62,25 @@
           <p class="label">The rules</p>
           <div>
             <h2 id="rules">Four constraints shape the whole product.</h2>
-            <p><strong>Profiles last a day.</strong> The press release set a 24-hour session from sign-up. In the build, everyone resets together at local midnight, and the header counts down to it.</p>
+            <p><strong>Profiles last a day.</strong> The press release set a 24-hour session from sign-up. In the build, everyone resets together at local midnight, and a countdown to it stays on screen.</p>
             <p><strong>Five people at a time.</strong> Your orbit holds up to five people. When it’s full, you can’t invite anyone else, and you stop appearing in other people’s Discover feeds until the reset.</p>
             <p><strong>No names.</strong> When you create a profile, Orbit gives you a codename made of a color and an animal, like “coral fox.” It’s the only name anyone sees, and it has to be unique within 100 miles of you.</p>
             <p><strong>No swiping.</strong> To connect, you send an invitation with a short message of up to 140 characters. The other person accepts or doesn’t. The only other action on a card is “hide,” which lasts until the reset. The press release promised no algorithms; the build does rank Discover, by a match score from sun-sign compatibility and distance.</p>
           </div>
         </section>
+
+        <section class="chapter decisions" aria-labelledby="decisions">
+          <p class="label">Key decisions</p>
+          <div>
+            <h2 id="decisions">Each rule has a place on the screen.</h2>
+          </div>
+        </section>
+        <div class="bento" role="list">
+          <article class="tile tile--wide tile--tint-blue" role="listitem"><div class="tile-copy"><h3>Your profile lasts until midnight</h3><p>Everyone resets together at local midnight, and the countdown stays on screen. Onboarding says it before you start: “this will be your profile until midnight.”</p></div><div class="tile-stage" data-stage="or-midnight"></div></article>
+          <article class="tile tile--narrow tile--paper" role="listitem"><div class="tile-copy"><h3>Invite with a message, not a swipe</h3><p>An invitation carries a message of up to 140 characters. The other person accepts or doesn’t.</p></div><div class="tile-stage" data-stage="or-invite"></div></article>
+          <article class="tile tile--narrow tile--dark" role="listitem"><div class="tile-copy"><h3>Five people, then you’re full</h3><p>With five in your orbit, you can’t invite anyone else, and you stop appearing in Discover until the reset.</p></div><div class="tile-stage" data-stage="or-five"></div></article>
+          <article class="tile tile--wide tile--tint-sand" role="listitem"><div class="tile-copy"><h3>Either person can end a chat</h3><p>Only the person who ended it can resume it that day. The other person sees “chat ended.”</p></div><div class="tile-stage" data-stage="or-endchat"></div></article>
+        </div>
 
         <section class="chapter" aria-labelledby="voice">
           <p class="label">Voice</p>
@@ -74,24 +89,16 @@
             <p>The guide describes Orbit as “bold and weird,” “emotionally available (but not mushy),” and “minimalist and suggestive,” and it lists words to avoid: swipe, match, profile, algorithm. Some of the lines it gives as examples:</p>
             <p class="pullquote">“You’re not a name. You’re a Violet Lizard.”</p>
             <p class="pullquote">“This app will not fix you. But it might feel nice for 24 hours.”</p>
-            <p>Inside the app, the copy is quieter. The guide asks for “one good line per screen” during onboarding, and a separate content style guide keeps errors and limits plain. The welcome screen says “See who’s out there.” The selfie step says “Snap a picture that would make your parents proud.” The sign-in screen says “we won’t store your number beyond today.” When the feed is empty, it says “No one nearby right now. Check back later.”</p>
+            <p>Inside the app, the copy is quieter. The guide asks for “one good line per screen” during onboarding, and a separate content style guide keeps errors and limits plain. The welcome screen says “See who’s out there.” The selfie step says “snap a picture of your face that would make your parents proud.” The sign-in screen says “we won’t store your number beyond today.” When the feed is empty, it says “there isn’t anyone around right now. check back later.”</p>
           </div>
         </section>
 
         <section class="chapter" aria-labelledby="craft">
           <p class="label">The screens</p>
           <div>
-            <h2 id="craft">Black and white, with color only in the photos.</h2>
-            <p>The interface is black rules, white cards and lowercase text, so the photos and codenames are the only things that stand out. The codename is the largest type on every card. The countdown to midnight stays in the header on every tab, so the daily reset is always in view.</p>
-            <figure class="figure breakout">
-              <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">
-                <img src="/assets/img/orbit/profile-confirm.webp" width="780" height="1688" loading="lazy" style="width:calc(25% - 12px);min-width:150px;border:1px solid var(--rule)" alt="Orbit onboarding confirmation screen titled “confirmation,” asking “is everything right?” above a profile card for “blue penguin,” age 34, 1m away, with a silhouette placeholder photo, the headline “i love telling dad jokes.” and back and finish buttons.">
-                <img src="/assets/img/orbit/discover.webp" width="780" height="1688" loading="lazy" style="width:calc(25% - 12px);min-width:150px;border:1px solid var(--rule)" alt="Orbit Discover tab. The header shows the codename “crimson rabbit” and a countdown of 07:55:07. Below are Discover, My orbit and Settings tabs, and a card for “violet owl,” age 31, 1.4m away, with the headline “will trade hot takes for good tacos” and hide and invite to orbit buttons.">
-                <img src="/assets/img/orbit/my-orbit-full.webp" width="780" height="1688" loading="lazy" style="width:calc(25% - 12px);min-width:150px;border:1px solid var(--rule)" alt="Orbit My orbit tab with the message “your orbit is full. cancel a pending invite or remove someone to add more.” above a list of five codenames, violet owl, coral fox, azure whale, amber deer and emerald koala, each with distance, age and an open chat button.">
-                <img src="/assets/img/orbit/chat.webp" width="780" height="1688" loading="lazy" style="width:calc(25% - 12px);min-width:150px;border:1px solid var(--rule)" alt="Orbit chat with “coral fox.” Five short text messages alternate between outlined and black bubbles, ending with “we have until midnight to decide” and a moon emoji, above a message field, a send button and a 500-character counter.">
-              </div>
-              <figcaption>Onboarding confirmation, Discover, a full orbit, and a chat. Rendered from the Orbit codebase as of September 2025, using the app’s own components in its Storybook with sample profiles and messages. The silhouette is the app’s placeholder photo.</figcaption>
-            </figure>
+            <h2 id="craft">A gradient feed, white cards and two signal colors.</h2>
+            <p>Discover sits on a gradient that runs from cyan through violet to coral, and each person is a white card: codename, age, distance, one selfie and a short headline. The “orbit” wordmark is a heavy serif; everything else is lowercase system type. Yellow is kept for the two moves that bring someone closer, accepting an invite and opening a chat. Red marks the moves that push someone away: hide, cancel and report. Messages you send sit in a purple gradient. Your codename and the countdown to midnight stay in the bottom bar on every tab, so the daily reset is always in view.</p>
+            <p>The animations on this page are recreated from the current Figma design, with its sample profiles.</p>
             <p>Chats have their own rules. Either person can end a chat. Only the person who ended it can resume it that day; the other person sees “chat ended.” Messages are text and emoji only, up to 500 characters. Selfies can only be taken with the in-app camera, not uploaded.</p>
           </div>
         </section>
@@ -139,6 +146,6 @@
       <p class="fine"><span>© 2026 Aaron Benjamin</span><a href="/">Back to all work</a></p>
     </div>
   </footer>
-  <script type="module" src="/assets/stage/mount-BaYhmBOH.js"></script>
+  <script type="module" src="/assets/stage/mount-DQT0maaa.js"></script>
 </body>
 </html>
