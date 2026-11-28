@@ -1,0 +1,79 @@
+/* Slideshow view of a case study: one idea per full-viewport slide.
+   Scroll-snap does the paging (wheel, trackpad, swipe, Space); slides.js adds arrow keys, the counter and the URL hash. */
+html { scroll-snap-type: y mandatory; }
+
+.deck-bar { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; padding-inline: var(--gutter); font-size: 14px; white-space: nowrap; color: #8a8a93; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); transition: background-color 200ms ease; }
+.on-dark .deck-bar { background: color-mix(in srgb, var(--ink) 88%, transparent); }
+.deck-bar a { color: inherit; text-decoration: none; }
+.deck-bar a:hover { color: var(--accent); }
+.deck-tools { display: flex; align-items: center; gap: 20px; }
+.deck-count { font-variant-numeric: tabular-nums; }
+.deck-progress { position: fixed; inset: auto 0 0; z-index: 5; height: 3px; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform 300ms var(--ease); }
+.deck-nav { position: fixed; right: var(--gutter); bottom: 24px; z-index: 5; display: flex; gap: 8px; }
+.deck-nav button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform 160ms var(--ease), border-color 150ms ease, opacity 150ms ease; }
+.deck-nav button:active { transform: scale(0.97); }
+.deck-nav button:disabled { opacity: .35; cursor: default; transform: none; }
+@media (hover: hover) and (pointer: fine) { .deck-nav button:not(:disabled):hover { border-color: var(--ink); } }
+@media (hover: none) { .deck-nav { display: none; } } /* touch: swipe instead */
+
+.slide { min-height: 100svh; scroll-snap-align: start; display: grid; align-content: center; gap: 28px; max-width: var(--wide); margin-inline: auto; padding: 88px var(--gutter) 96px; }
+.slide h1 { font-size: clamp(44px, 6.4vw, 88px); max-width: 16ch; }
+.slide h2 { font-size: clamp(32px, 4.2vw, 56px); max-width: 20ch; }
+.slide p { margin: 0; }
+.slide .eyebrow { margin: 0; }
+.slide .lede { font-size: clamp(19px, 1.9vw, 24px); color: var(--ink-2); max-width: 44ch; }
+.slide .hint { font-size: 14px; color: var(--muted); }
+.slide--split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(32px, 5vw, 72px); }
+.slide--split h1 { font-size: clamp(40px, 4.8vw, 68px); }
+.slide-copy { display: grid; gap: 24px; align-content: center; }
+.slide-visual img { width: auto; max-height: 62svh; margin-inline: auto; }
+.slide .spot, .slide .flow, .slide .options, .slide .metrics, .slide .snapshot { margin: 0; }
+.slide .snapshot { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; padding-block: 32px; }
+.slide .snapshot dd { font-size: clamp(16px, 1.5vw, 19px); }
+.slide .flow li { font-size: 16px; padding: 8px 12px; }
+
+/* Full-bleed dark slide for the one line worth remembering. */
+.slide--dark { background: var(--ink); color: var(--paper); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
+.slide--dark .eyebrow { color: #a1a1aa; }
+.slide .quote { font: 500 clamp(32px, 4.4vw, 60px)/1.15 var(--sans); letter-spacing: -0.025em; max-width: 22ch; text-wrap: balance; }
+
+.points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
+.points li { border-top: 2px solid var(--ink); padding-top: 16px; font-size: 17px; color: var(--ink-2); }
+.points strong { display: block; margin-bottom: 6px; font-size: 20px; color: var(--ink); }
+
+/* A decision tile from the case, sized to the viewport. */
+.slide .tile { min-height: 0; height: min(66svh, 580px); justify-content: center; }
+.slide .tile-stage { margin-top: 0; padding-top: 0; } /* no copy above it here, so center instead of sitting on the bottom edge */
+
+.deck-links { display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 18px; }
+
+/* Entry choreography, played once per slide when it first becomes current (slides.js adds .is-in).
+   Lead (headline) rises furthest; support (lede, visual) follows shorter; groups stagger with shrinking gaps; decoration only fades.
+   Hidden only under .deck-ready (set inline in <head>), so without JS everything is simply visible. */
+.slide :is(.eyebrow, h1, h2, .quote, .lede, .hint, .deck-links, .slide-visual, .spot, .tile, .stage-slot, .points > li, .metric, .option, .flow-row, .snapshot > div) {
+  transition: opacity 500ms var(--ease) var(--d, 0ms), transform 600ms var(--ease) var(--d, 0ms);
+  .deck-ready .slide:not(.is-in) & { opacity: 0; transform: translateY(var(--rise, 10px)) scale(var(--from, 1)); }
+  @media (prefers-reduced-motion: reduce) { --rise: 0px !important; --from: 1 !important; --d: 0ms !important; }
+  @media print { opacity: 1 !important; transform: none !important; }
+}
+.slide :is(h1, h2, .quote) { --rise: 16px; }
+.slide .eyebrow { --rise: 0px; }
+.slide .lede { --d: 90ms; }
+.slide .hint { --rise: 0px; --d: 240ms; }
+.slide .deck-links { --d: 180ms; }
+.slide :is(.slide-visual, .spot, .tile, .stage-slot) { --rise: 20px; --from: .98; --d: 140ms; }
+.slide :is(.points > li, .metric, .option, .flow-row, .snapshot > div) { --rise: 8px; --d: 160ms; }
+.slide :is(.points > li, .metric, .option, .flow-row, .snapshot > div):nth-child(2) { --d: 220ms; }
+.slide :is(.points > li, .metric, .option, .flow-row, .snapshot > div):nth-child(3) { --d: 265ms; }
+.slide :is(.points > li, .metric, .option, .flow-row, .snapshot > div):nth-child(4) { --d: 300ms; }
+
+@media (max-width: 420px) { .deck-bar > a:first-child { display: none; } .deck-tools { width: 100%; justify-content: space-between; } }
+@media (max-width: 860px) {
+  .slide--split, .points { grid-template-columns: 1fr; }
+  .slide .tile { height: auto; }
+  .slide-visual img { max-height: 44svh; }
+}
+@media print {
+  html { scroll-snap-type: none; }
+  .deck-bar, .deck-nav, .deck-progress { display: none; }
+}

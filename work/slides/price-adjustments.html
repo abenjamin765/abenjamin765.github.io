@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slideshow · Price adjustments in Order Up · Aaron Benjamin</title>
+  <meta name="description" content="A slideshow version of how I redesigned markdowns in The Home Depot’s Order Up so associates could adjust a price without abandoning the order.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://www.aaronbenjamin.design/work/price-adjustments.html">
+  <link rel="icon" href="/assets/figma/aaron-hero.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/site.css?v=1795887950">
+  <script>document.documentElement.classList.add('deck-ready')</script>
+  <link rel="stylesheet" href="/slides.css?v=1795887950">
+</head>
+<body>
+  <header class="deck-bar">
+    <a href="/">Aaron Benjamin</a>
+    <div class="deck-tools">
+      <span class="deck-count" aria-live="polite">1 / 14</span>
+      <a class="deck-exit" href="/work/price-adjustments.html">Read the full case ✕</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="slide slide--split" id="start" aria-label="Title">
+      <div class="slide-copy">
+        <p class="eyebrow">The Home Depot · Order Up · Price adjustments</p>
+        <h1>Apply a discount without starting the order over.</h1>
+        <p class="lede">A 7-step, 2-app workaround became 3 steps inside the order, in all 2,300 stores.</p>
+        <p class="hint">Scroll, swipe or use the arrow keys.</p>
+      </div>
+      <div data-stage="price-markdown" class="stage-slot"></div>
+    </section>
+
+    <section class="slide" id="snapshot" aria-label="Snapshot">
+      <p class="eyebrow">Snapshot</p>
+      <dl class="snapshot">
+        <div><dt>Role</dt><dd>Staff UX Designer. I ran the store research myself, then designed, prototyped and tested the workflow end to end.</dd></div>
+        <div><dt>Team</dt><dd>Product manager, 6 engineers, store operations, a field research partner</dd></div>
+        <div><dt>Timeline</dt><dd>5 months, from store visits to chain-wide rollout</dd></div>
+        <div><dt>Outcome</dt><dd>Markdowns went from 7 steps to 3, in all 2,300 stores</dd></div>
+      </dl>
+    </section>
+
+    <section class="slide slide--split" id="problem" aria-label="The problem">
+      <div class="slide-copy">
+        <p class="eyebrow">The problem</p>
+        <h2>A routine request turned into a restart.</h2>
+        <p class="lede">Price matches and damage discounts happen many times a day in every store. Order Up had no consistent way to handle them.</p>
+      </div>
+      <figure class="spot"><img src="/assets/img/spots/price-adjustments.webp" alt="Illustration: a puzzled associate in an orange apron tangled in a long receipt at a register." width="1400" height="565"></figure>
+    </section>
+
+    <section class="slide" id="workaround" aria-label="The workaround">
+      <p class="eyebrow">Research · 12 stores</p>
+      <h2>Every store had the same workaround.</h2>
+      <p class="lede">Print a receipt, cancel the order, rebuild it in another app, then apply the discount. Customers stood waiting through all of it.</p>
+      <figure class="flow" aria-label="Steps to apply one markdown, before and after">
+        <div class="flow-row"><span class="flow-label">Before · 7 steps, 2 apps</span><ol><li>Print receipt</li><li>Cancel order</li><li>Open second app</li><li>Scan receipt</li><li>Rebuild order</li><li>Apply discount</li><li>Check out again</li></ol></div>
+        <div class="flow-row is-after"><span class="flow-label">After · 3 steps, 1 app</span><ol><li>Apply markdown</li><li>Enter amount</li><li>Apply</li></ol></div>
+      </figure>
+    </section>
+
+    <section class="slide slide--dark" id="insight" aria-label="Insight">
+      <p class="eyebrow">What I heard</p>
+      <p class="quote">Managers trusted associates to make the call. The software didn’t.</p>
+    </section>
+
+    <section class="slide" id="constraints" aria-label="Constraints">
+      <p class="eyebrow">Constraints</p>
+      <h2>Flexibility had to live inside business rules.</h2>
+      <ul class="points">
+        <li><strong>Approval</strong>Over $50 needs a manager, through an approval workflow that couldn’t change.</li>
+        <li><strong>Budget</strong>Each store has a fixed customer-satisfaction budget that markdowns draw from.</li>
+        <li><strong>Allocation</strong>A markdown on the whole order has to be split across SKUs for inventory and finance.</li>
+        <li><strong>Interruption</strong>Associates leave mid-task for calls and customers, and have to find their place again.</li>
+      </ul>
+    </section>
+
+    <section class="slide slide--split" id="modal" aria-label="My first idea">
+      <div class="slide-copy">
+        <p class="eyebrow">Where I started</p>
+        <h2>I argued for a modal. The stores proved me wrong.</h2>
+        <p class="lede">Testing in their own stores, associates kept getting interrupted. The modal covered the item being adjusted, so when they came back they’d lost track of which line they were changing.</p>
+      </div>
+      <div class="slide-visual"><img src="/newsite/assets/img/folio/project--price-adjustments/markdown-modal.webp" width="536" height="340" alt="Redrawn mockup: a Markdown order modal with None, Percentage and Dollar amount options, a reason, notes, and the recalculated order total."></div>
+    </section>
+
+    <section class="slide slide--split" id="options" aria-label="Options explored">
+      <div class="slide-copy">
+        <p class="eyebrow">Options explored</p>
+        <h2>Four patterns, tested in the stores.</h2>
+        <div class="options">
+          <div class="option"><span class="verdict">Dropped</span><div><strong>Modal dialog</strong>Hid the item being changed.</div></div>
+          <div class="option"><span class="verdict">Dropped</span><div><strong>Separate page</strong>Broke the conversation with the customer.</div></div>
+          <div class="option"><span class="verdict">Dropped</span><div><strong>Inline row editor</strong>Too crowded on handheld devices.</div></div>
+          <div class="option chosen"><span class="verdict">Chosen</span><div><strong>Fly-out anchored to the item</strong>Item and total stay visible; easy to come back to.</div></div>
+        </div>
+      </div>
+      <div class="slide-visual"><img src="/newsite/assets/img/folio/project--price-adjustments/markdown-fly-out.webp" width="644" height="523" alt="Redrawn mockup: an Apply markdown fly-out opening beneath the light bulb line item, beside the order summary."></div>
+    </section>
+
+    <section class="slide slide--split" id="anchor" aria-label="Decision 1">
+      <div class="slide-copy">
+        <p class="eyebrow">Decision 1 of 4</p>
+        <h2>Anchor the form to the item.</h2>
+        <p class="lede">The fly-out opens beside the line being changed, never over it. Price, discount and new total stay visible while the associate explains the math.</p>
+      </div>
+      <div class="tile tile--tint-orange"><div class="tile-stage" data-stage="hd-anchor"></div></div>
+    </section>
+
+    <section class="slide slide--split" id="language" aria-label="Decision 2">
+      <div class="slide-copy">
+        <p class="eyebrow">Decision 2 of 4</p>
+        <h2>Use their word.</h2>
+        <p class="lede">“Adjustment” became “markdown,” the word associates already used. Training adopted it too.</p>
+      </div>
+      <div class="tile tile--paper"><div class="tile-stage" data-stage="hd-language"></div></div>
+    </section>
+
+    <section class="slide slide--split" id="rules" aria-label="Decision 3">
+      <div class="slide-copy">
+        <p class="eyebrow">Decision 3 of 4</p>
+        <h2>Put the rules inside the flow.</h2>
+        <p class="lede">Over $50 hands off to manager approval with the order context attached. Every markdown records a reason.</p>
+      </div>
+      <div class="tile tile--dark"><div class="tile-stage" data-stage="hd-rules"></div></div>
+    </section>
+
+    <section class="slide slide--split" id="reversible" aria-label="Decision 4">
+      <div class="slide-copy">
+        <p class="eyebrow">Decision 4 of 4</p>
+        <h2>Make every markdown reversible.</h2>
+        <p class="lede">Apply, update or remove at the item or order level. Being able to undo is what made associates trust the feature over the workaround.</p>
+      </div>
+      <div class="tile tile--tint-sand"><div class="tile-stage" data-stage="hd-reversible"></div></div>
+    </section>
+
+    <section class="slide" id="outcome" aria-label="Outcome">
+      <p class="eyebrow">Outcome</p>
+      <h2>From a 50-store pilot to every store.</h2>
+      <div class="metrics">
+        <div class="metric"><b>7 → 3</b><span>steps to apply a markdown, in one app instead of two</span></div>
+        <div class="metric"><b>2,300</b><span>stores using it after rollout</span></div>
+        <div class="metric"><b>50</b><span>pilot stores for 90 days before rollout</span></div>
+      </div>
+      <p class="lede">Every markdown now records a reason, so adjustments that used to vanish into workarounds became visible to store leadership. Pilot stores recorded less unexplained shrink.</p>
+    </section>
+
+    <section class="slide slide--dark" id="end" aria-label="Looking back">
+      <p class="eyebrow">Looking back</p>
+      <p class="quote">I would have spent more time watching associates work before proposing anything.</p>
+      <p class="deck-links">
+        <a href="/work/price-adjustments.html">Read the full case</a>
+        <a href="/work/price-adjustments.html#price-markdown-demo">Try the prototype</a>
+        <a href="/work/classroom-assignments.html">Next case · Renaissance</a>
+        <a href="mailto:hello@aaronbenjamin.design">hello@aaronbenjamin.design</a>
+      </p>
+    </section>
+  </main>
+
+  <div class="deck-progress" aria-hidden="true"></div>
+  <div class="deck-nav">
+    <button type="button" data-go="-1" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+    <button type="button" data-go="1" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <script type="module" src="/assets/stage/mount-DQT0maaa.js"></script>
+  <script src="/slides.js?v=1795887950" defer></script>
+</body>
+</html>
