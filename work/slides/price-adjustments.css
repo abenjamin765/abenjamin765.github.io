@@ -1,0 +1,34 @@
+/* Price adjustments deck: pieces only this deck uses. The shared system is /slides.css. */
+
+/* Modal scene: the order behind, dimmed, and the modal popping over the item it hides. */
+.c-mirror .scene { grid-column: 1 / 9; }
+.c-mirror:has(.scene) .copy { grid-column: 9 / -1; padding-left: calc(1 * var(--u)); }
+.scene { position: relative; align-self: stretch; display: grid; place-items: center; }
+.scene-list { position: absolute; inset: calc(4 * var(--u)) calc(3 * var(--u)); display: grid; align-content: center; gap: calc(1.4 * var(--u)); padding: calc(2 * var(--u)); border: 1px solid var(--rule); border-radius: var(--radius); }
+.scene-list i { height: calc(6.4 * var(--u)); border-radius: calc(.8 * var(--u)); background: var(--paper-2); }
+.scene-list .is-item { display: grid; align-items: center; padding-inline: calc(2 * var(--u)); font-style: normal; font-size: var(--t-small); font-weight: 600; color: #9a3412; background: #fff6ef; box-shadow: inset 0 0 0 2px #e96b2d; }
+.scene-scrim { position: absolute; inset: calc(4 * var(--u)) calc(3 * var(--u)); border-radius: var(--radius); background: rgba(17, 17, 19, .28); }
+.scene-modal { position: relative; width: 92%; height: auto; }
+
+/* The order lands with the other visuals; then it dims and the modal pops over the item (centred, slight overshoot). */
+.stage .scene-list {
+  --rise: 24px; --from: .98; --d: 140ms;
+  transition: opacity 500ms var(--ease) var(--d), transform 600ms var(--ease) var(--d);
+  .deck-ready .slide:not(.is-in) & { opacity: 0; transform: translateY(var(--rise)) scale(var(--from)); }
+}
+.scene-scrim { transition: opacity 300ms ease 600ms; }
+.scene-modal { transition: opacity 200ms ease 720ms, transform 520ms cubic-bezier(.34, 1.56, .64, 1) 720ms; }
+.deck-ready .slide:not(.is-in) .scene-scrim { opacity: 0; }
+.deck-ready .slide:not(.is-in) .scene-modal { opacity: 0; transform: scale(.9); }
+@media (prefers-reduced-motion: reduce) {
+  .deck-ready .slide .scene-modal { transform: none !important; }
+  .scene-scrim, .scene-modal { transition-delay: 0ms !important; }
+}
+
+@media (orientation: portrait) and (max-width: 700px) {
+  .c-mirror .scene { height: 86cqw; }
+  .scene-list { inset: 4cqw 0; gap: 3cqw; padding: 3cqw; }
+  .scene-list i { height: 12cqw; border-radius: 2cqw; }
+  .scene-scrim { inset: 4cqw 0; }
+  .scene-modal { width: 100%; }
+}

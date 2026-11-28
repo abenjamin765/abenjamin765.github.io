@@ -83,3 +83,39 @@ if (fsButton) {
     requestAnimationFrame(() => slides[current].scrollIntoView());
   });
 }
+
+// Unit charts: one dot per unit on a canvas (see .units in slides.css). The first data-highlight units are lit from
+// the start; each time the slide arrives the rest light up in waves from the top, with some jitter so it reads as a
+// spread rather than a wipe. Under reduced motion it shows the end state.
+document.querySelectorAll('.units').forEach((box) => {
+  const slide = box.closest('.slide'), cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
+  const total = +box.dataset.total, lit = +(box.dataset.highlight || 0);
+  const WAIT = 750, SPREAD = 1800, FADE = 260;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let cols, rows, t0 = null, raf = 0, turn = [];
+  const read = (name, fallback) => getComputedStyle(box).getPropertyValue(name).trim() || fallback;
+  const draw = (now) => {
+    const w = box.clientWidth, h = box.clientHeight, dpr = devicePixelRatio || 1;
+    cols = +read('--cols', 50); rows = +read('--rows', Math.ceil(total / cols));
+    if (turn.length !== total) turn = Array.from({ length: total }, (_, i) => (i < lit ? -1 : (Math.floor(i / cols) / rows) * 0.7 + Math.random() * 0.3));
+    if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    const c = w / cols, r = c * 0.34, el = t0 === null ? -1 : now - t0 - WAIT;
+    const off = read('--unit-off', '#e4e4e7'), on = read('--unit-on', '#ea7a3c'), hi = read('--unit-hi', '#9a3412');
+    let busy = false;
+    turn.forEach((at, i) => {
+      const k = at < 0 ? 1 : el < 0 ? 0 : Math.min(1, Math.max(0, (el - at * SPREAD) / FADE));
+      if (at >= 0 && t0 !== null && k < 1) busy = true;
+      const x = (i % cols + 0.5) * c, y = (Math.floor(i / cols) + 0.5) * c;
+      const dot = (fill, alpha) => { ctx.globalAlpha = alpha; ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); };
+      if (at < 0) dot(hi, 1);
+      else { if (k < 1) dot(off, 1); if (k > 0) dot(on, k); }
+    });
+    ctx.globalAlpha = 1;
+    if (busy) raf = requestAnimationFrame(draw);
+  };
+  const play = () => { cancelAnimationFrame(raf); t0 = performance.now() - (still.matches ? 1e6 : 0); raf = requestAnimationFrame(draw); };
+  const reset = () => { cancelAnimationFrame(raf); t0 = null; draw(0); };
+  new MutationObserver(() => (slide.classList.contains('is-in') ? play() : reset())).observe(slide, { attributes: true, attributeFilter: ['class'] });
+  new ResizeObserver(() => { cancelAnimationFrame(raf); draw(performance.now()); }).observe(box);
+});

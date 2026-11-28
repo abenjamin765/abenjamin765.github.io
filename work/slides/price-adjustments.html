@@ -13,7 +13,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/site.css?v=1795887950">
   <script>document.documentElement.classList.add('deck-ready')</script>
-  <link rel="stylesheet" href="/slides.css?v=1795892639">
+  <link rel="stylesheet" href="/slides.css?v=1795894898">
+  <link rel="stylesheet" href="/work/slides/price-adjustments.css?v=1795894898">
 </head>
 <body>
   <header class="deck-bar">
@@ -34,12 +35,12 @@
           <p class="lede">A 7-step, 2-app workaround became 3 steps inside the order, in all 2,300 stores.</p>
           <p class="byline">Staff UX Designer · 5 months · with a product manager, 6 engineers, store operations and a field research partner</p>
         </div>
-        <div class="demo demo--hero" data-stage="price-markdown" data-ss-fill></div>
+        <div class="demo demo--bare" style="--ar-l: .762; --max: 620px" data-stage="price-markdown" data-ss-fill></div>
       </div></div>
     </section>
 
     <section class="slide" id="problem" aria-label="The problem">
-      <div class="stage"><div class="frame c-problem">
+      <div class="stage"><div class="frame c-stack">
         <div class="copy">
           <h2>A routine markdown meant restarting the order.</h2>
           <p class="lede">The workaround I saw in all 12 stores I visited:</p>
@@ -62,20 +63,20 @@
     </section>
 
     <section class="slide" id="insight" aria-label="Insight">
-      <div class="stage"><div class="frame c-insight">
+      <div class="stage"><div class="frame c-art">
         <p class="statement">Managers trusted associates to make the call. The software didn’t.</p>
         <img class="spot-art" src="/assets/img/spots/price-adjustments.webp" width="1400" height="565" alt="Illustration: a puzzled associate in an orange apron tangled in a long receipt at a register.">
       </div></div>
     </section>
 
     <section class="slide" id="constraints" aria-label="Constraints">
-      <div class="stage"><div class="frame c-rules">
+      <div class="stage"><div class="frame c-stack">
         <div class="copy">
           <h2>Flexibility had to live inside business rules.</h2>
         </div>
-        <ul class="minis">
+        <ul class="cards">
           <li>
-            <svg class="mini" viewBox="0 0 200 100" aria-hidden="true">
+            <svg class="dg" viewBox="0 0 200 100" aria-hidden="true">
               <rect class="m-grey" x="6" y="46" width="188" height="14" rx="7"/>
               <path class="m-tint grow" d="M100 46H187a7 7 0 0 1 0 14H100Z"/>
               <path class="m-ink draw" pathLength="1" d="M100 34V72"/>
@@ -86,7 +87,7 @@
             <strong>Approval</strong><span>Over $50 goes to a manager, through an approval workflow that couldn’t change.</span>
           </li>
           <li>
-            <svg class="mini" viewBox="0 0 200 100" aria-hidden="true">
+            <svg class="dg" viewBox="0 0 200 100" aria-hidden="true">
               <text class="m-muted" x="6" y="28">Store budget</text>
               <rect class="m-frame" x="6" y="40" width="188" height="24" rx="6"/>
               <rect class="m-fill grow" style="--k:0ms" x="10" y="44" width="44" height="16" rx="3"/>
@@ -98,7 +99,7 @@
             <strong>Budget</strong><span>Every markdown draws from a fixed customer-satisfaction budget.</span>
           </li>
           <li>
-            <svg class="mini" viewBox="0 0 200 100" aria-hidden="true">
+            <svg class="dg" viewBox="0 0 200 100" aria-hidden="true">
               <rect class="m-tintbox" x="6" y="34" width="72" height="32" rx="8"/>
               <text class="m-warm" x="42" y="55" text-anchor="middle">Order</text>
               <path class="m-ink draw" pathLength="1" d="M78 50H100M100 18V82M100 18H118M100 50H118M100 82H118"/>
@@ -109,7 +110,7 @@
             <strong>Allocation</strong><span>An order markdown has to be split across SKUs.</span>
           </li>
           <li>
-            <svg class="mini" viewBox="0 0 200 100" aria-hidden="true">
+            <svg class="dg" viewBox="0 0 200 100" aria-hidden="true">
               <path class="m-line draw" pathLength="1" d="M6 50H74"/>
               <rect class="m-dash" x="78" y="36" width="44" height="28" rx="14"/>
               <text class="m-muted" x="100" y="55" text-anchor="middle">Call</text>
@@ -138,7 +139,7 @@
     </section>
 
     <section class="slide" id="options" aria-label="Options explored">
-      <div class="stage"><div class="frame c-options">
+      <div class="stage"><div class="frame c-gallery">
         <div class="copy">
           <h2>Four patterns, tested in the stores.</h2>
           <ul class="verdicts">
@@ -164,7 +165,7 @@
           <h2>Anchor the form to the item.</h2>
         </div>
         <p class="lede">It opens beside the line being changed, never over it, so price, discount and new total stay visible.</p>
-        <div class="demo demo--wide demo--anchor tile--tint-sand" data-stage="hd-anchor" data-ss-wide data-wide data-ss-fill></div>
+        <div class="demo tile--tint-sand" style="--ar-l: 2.121; --ar-p: .7125" data-stage="hd-anchor" data-ss-wide data-wide data-ss-fill></div>
       </div></div>
     </section>
 
@@ -175,7 +176,7 @@
           <h2>Use their word.</h2>
           <p class="lede">Associates already said “markdown.” Training adopted it too.</p>
         </div>
-        <div class="demo demo--square tile--paper" data-stage="hd-language" data-ss-fill></div>
+        <div class="demo tile--paper" style="--ar-l: 1.133; --ar-p: 1.14" data-stage="hd-language" data-ss-fill></div>
       </div></div>
     </section>
 
@@ -186,7 +187,7 @@
           <h2>Put the rules inside the flow.</h2>
           <p class="lede">Over $50 hands off to a manager with the order attached. Every markdown records a reason.</p>
         </div>
-        <div class="demo demo--square tile--dark" data-stage="hd-rules" data-ss-fill></div>
+        <div class="demo tile--dark" style="--ar-l: 1.133; --ar-p: 1.14" data-stage="hd-rules" data-ss-fill></div>
       </div></div>
     </section>
 
@@ -197,12 +198,12 @@
           <h2>Make every markdown reversible.</h2>
           <p class="lede">Undo is what made associates trust it over the workaround.</p>
         </div>
-        <div class="demo demo--wide tile--tint-sand" data-stage="hd-reversible" data-ss-wide data-wide data-ss-fill></div>
+        <div class="demo tile--tint-sand" style="--ar-l: 2.333; --ar-p: 1.036" data-stage="hd-reversible" data-ss-wide data-wide data-ss-fill></div>
       </div></div>
     </section>
 
     <section class="slide" id="steps" aria-label="Seven steps to three">
-      <div class="stage"><div class="frame c-steps">
+      <div class="stage"><div class="frame c-stack">
         <div class="copy">
           <h2>Seven steps became three.</h2>
           <p class="lede">One app instead of two, inside the order itself.</p>
@@ -221,16 +222,16 @@
     </section>
 
     <section class="slide" id="rollout" aria-label="Pilot and rollout">
-      <div class="stage"><div class="frame c-rollout">
+      <div class="stage"><div class="frame c-chart">
         <div class="copy">
           <h2>From a 50-store pilot to every store.</h2>
           <ol class="timeline">
-            <li class="tl-pilot"><b>50 stores</b>Pilot for 90 days, with check-ins at 30 and 60 days</li>
-            <li class="tl-all"><b>2,300 stores</b>Rolled out to the whole chain</li>
+            <li style="--mark: #9a3412"><b>50 stores</b>Pilot for 90 days, with check-ins at 30 and 60 days</li>
+            <li style="--mark: #ea7a3c"><b>2,300 stores</b>Rolled out to the whole chain</li>
           </ol>
           <p class="note">Pilot stores recorded less unexplained shrink: every markdown now carries a reason that store leaders can see.</p>
         </div>
-        <div class="stores" role="img" aria-label="Unit chart: 2,300 dots, one per store. The 50 pilot stores are dark orange; the rest turn orange as the rollout reaches them."><canvas></canvas></div>
+        <div class="units" style="--cols: 46; --rows: 50; --unit-hi: #9a3412; --unit-on: #ea7a3c" data-total="2300" data-highlight="50" role="img" aria-label="Unit chart: 2,300 dots, one per store. The 50 pilot stores are dark orange; the rest turn orange as the rollout reaches them."><canvas></canvas></div>
       </div></div>
     </section>
 
@@ -256,37 +257,6 @@
     <button type="button" data-go="1" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   </div>
   <script type="module" src="/assets/stage/mount-3wQq7e5s.js"></script>
-  <script>
-    // Rollout chart: one dot per store. The 50 pilot stores start lit; when the slide arrives the rest light up
-    // in waves that spread from the pilot. Replays on each visit; under reduced motion it shows the end state.
-    (() => {
-      const slide = document.getElementById('rollout'), box = slide.querySelector('.stores'), cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
-      const COLS = 46, ROWS = 50, PILOT = 50, WAIT = 750, SPREAD = 1800, FADE = 260;
-      const OFF = [228, 228, 231], ON = [234, 122, 60], PILOTC = '#9a3412';
-      const turn = Array.from({ length: COLS * ROWS }, (_, i) => (i < PILOT ? -1 : (Math.floor(i / COLS) / ROWS) * 0.7 + Math.random() * 0.3));
-      const still = matchMedia('(prefers-reduced-motion: reduce)');
-      let t0 = null, raf = 0;
-      const mix = (a, b, k) => `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * k)).join(',')})`;
-      const draw = (now) => {
-        const w = box.clientWidth, h = box.clientHeight, dpr = devicePixelRatio || 1;
-        if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-        const c = w / COLS, r = c * 0.34, el = t0 === null ? -1 : now - t0 - WAIT;
-        let busy = false;
-        turn.forEach((at, i) => {
-          const k = at < 0 ? 1 : el < 0 ? 0 : Math.min(1, Math.max(0, (el - at * SPREAD) / FADE));
-          if (at >= 0 && t0 !== null && k < 1) busy = true;
-          ctx.fillStyle = at < 0 ? PILOTC : mix(OFF, ON, k);
-          ctx.beginPath(); ctx.arc((i % COLS + 0.5) * c, (Math.floor(i / COLS) + 0.5) * c, r, 0, 7); ctx.fill();
-        });
-        if (busy) raf = requestAnimationFrame(draw);
-      };
-      const play = () => { cancelAnimationFrame(raf); t0 = performance.now() - (still.matches ? 1e6 : 0); raf = requestAnimationFrame(draw); };
-      const reset = () => { cancelAnimationFrame(raf); t0 = null; draw(0); };
-      new MutationObserver(() => (slide.classList.contains('is-in') ? play() : reset())).observe(slide, { attributes: true, attributeFilter: ['class'] });
-      new ResizeObserver(() => { cancelAnimationFrame(raf); draw(performance.now()); }).observe(box);
-    })();
-  </script>
-  <script src="/slides.js?v=1795892639" defer></script>
+  <script src="/slides.js?v=1795894898" defer></script>
 </body>
 </html>

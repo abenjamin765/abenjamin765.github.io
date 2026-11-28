@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slideshow · {{TITLE}} · Aaron Benjamin</title>
+  <meta name="description" content="A slideshow version of {{DESCRIPTION}}">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://www.aaronbenjamin.design/work/{{SLUG}}.html">
+  <link rel="icon" href="/assets/figma/aaron-hero.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/site.css?v={{V}}">
+  <script>document.documentElement.classList.add('deck-ready')</script>
+  <link rel="stylesheet" href="/slides.css?v={{V}}">
+  <link rel="stylesheet" href="/work/slides/{{SLUG}}.css?v={{V}}">
+</head>
+<body>
+  <header class="deck-bar">
+    <a href="/">Aaron Benjamin</a>
+    <div class="deck-tools">
+      <span class="deck-count" aria-live="polite">1 / {{COUNT}}</span>
+      <button class="deck-fs" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen (F)" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span class="fs-enter">Full screen</span><span class="fs-exit">Exit full screen</span></button>
+      <a class="deck-exit" href="/work/{{SLUG}}.html">Read the full case ✕</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- One idea per slide. Compositions and primitives: docs/slides/compositions.md.
+         Every number and claim must match /work/{{SLUG}}.html word for word. -->
+
+    <section class="slide" id="start" aria-label="Title">
+      <div class="stage"><div class="frame c-title">
+        <div class="copy">
+          <p class="label">Company · Product</p>
+          <h1>The case's claim, as a headline.</h1>
+          <p class="lede">The change, in one sentence with the result.</p>
+          <p class="byline">Role · timeline · team</p>
+        </div>
+        <div class="demo demo--bare" style="--ar-l: .76; --max: 620px" data-stage="DEMO-NAME" data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="problem" aria-label="The problem">
+      <div class="stage"><div class="frame c-stack">
+        <div class="copy">
+          <h2>The problem, as a claim.</h2>
+          <p class="lede">What was observed, and where.</p>
+        </div>
+        <!-- a .seq flow, .cards of .dg diagrams, or a .seq--compare -->
+      </div></div>
+    </section>
+
+    <section class="slide" id="decision-1" aria-label="Decision 1">
+      <div class="stage"><div class="frame c-split">
+        <div class="copy">
+          <p class="label">Decision 1 of N</p>
+          <h2>The decision.</h2>
+          <p class="lede">Why, in one or two sentences.</p>
+        </div>
+        <!-- --ar-l: the demo's 16:9-stage aspect (design width / height); --ar-p: its compact design's aspect -->
+        <div class="demo tile--tint-sand" style="--ar-l: 1.133; --ar-p: 1.14" data-stage="DEMO-NAME" data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide slide--dark" id="end" aria-label="Looking back">
+      <div class="stage"><div class="frame c-close">
+        <div class="copy">
+          <p class="label">Looking back</p>
+          <p class="statement">The case's reflection, word for word.</p>
+        </div>
+        <p class="links">
+          <a href="/work/{{SLUG}}.html">Read the full case</a>
+          <a href="NEXT">Next case · NAME</a>
+          <a href="mailto:hello@aaronbenjamin.design">hello@aaronbenjamin.design</a>
+        </p>
+      </div></div>
+    </section>
+  </main>
+
+
+  <div class="deck-progress" aria-hidden="true"></div>
+  <div class="deck-nav">
+    <button type="button" data-go="-1" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+    <button type="button" data-go="1" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <script type="module" src="/assets/stage/{{MOUNT}}"></script>
+  <script src="/slides.js?v={{V}}" defer></script>
+</body>
+</html>
