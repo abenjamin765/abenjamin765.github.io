@@ -34,11 +34,11 @@ export default function OrInvite() {
       className="or"
     >
       {(s) => (
-        <div className="or-abs or-grad" style={{ left: 14, right: 14, top: 0, height: 340, borderRadius: 18 }}>
+        <div className="or-abs or-grad" style={{ left: 14, right: 14, top: 14, height: 340, borderRadius: 18 }}>
           <Card
             p={P.redMoose}
             invite={s.invite}
-            photo={s.invite ? 62 : 110}
+            photo={s.invite ? 41 : 87}
             cta={<Swap>{s.added ? 'added to orbit' : s.invite ? 'add to orbit' : 'invite to my orbit'}</Swap>}
             style={{ position: 'absolute', left: 12, right: 12, top: 12 }}
           />

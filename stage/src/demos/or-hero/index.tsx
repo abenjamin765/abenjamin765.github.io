@@ -17,7 +17,7 @@ const poster: S = { splash: false, scrolled: true, dialog: false, msg: MSG, tab:
 // Per layout: the phone's width and top, and the screen height (points) the stage shows
 const GEO: Record<Layout, { w: number; left: number; top: number }> = {
   wide: { w: 360, left: 300, top: 20 },
-  compact: { w: 358, left: 0, top: 14 },
+  compact: { w: 322, left: 18, top: 18 },
 }
 const H: Record<Layout, number> = { wide: 480, compact: 470 }
 const REST: Record<Layout, { x: number; y: number }> = { wide: { x: 720, y: 380 }, compact: { x: 300, y: 430 } }
