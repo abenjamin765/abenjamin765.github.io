@@ -15,7 +15,7 @@ The shared system is `/slides.css` + `/slides.js`. A deck is `/work/slides/<slug
 |---|---|---|---|
 | `c-title` | copy cols 1–7, visual 8–12, byline under the copy | copy on top, visual below, byline hidden | Slide 1 |
 | `c-stack` | headline (cols 1–9) over a full-width visual | headline, then the visual | Flows, cards, before/after |
-| `c-art` | statement top left, illustration fills the lower right | statement, illustration full width | An insight paired with a house cartoon |
+| `c-art` | statement (or `.copy`) top left, illustration fills the lower right | text, illustration full width | An insight or problem paired with a house cartoon |
 | `c-mirror` | visual cols 1–7, copy 9–12 | copy first, then visual | Variety after a split |
 | `c-split` | copy 1–5, visual 6–12 | copy, visual | Square demos, decisions |
 | `c-side` | copy 1–4, wide visual 5–12 | copy, visual | Wide (700×300) demos |
@@ -36,14 +36,21 @@ Vary compositions by content. Don't let two neighbouring slides share one unless
 | Flow | `figure.seq` > `ol.seq-steps` > `li` (with `svg.seq-arrow` between), optional `.is-switch`, `.seq-app--a/--b` brackets, `.seq-wait` time bar | nodes build left to right at 110ms; brackets then the bar wipe in | vertical chain, brackets down the left |
 | Before/after | `figure.seq.seq--compare` > `.seq-tag`, `ol.seq-steps--before`, `.seq-tag--after`, `ol.seq-steps--after` | before appears at once; after builds | two columns |
 | Cards | `ul.cards` (`--n` columns, default 4) > `li` > `svg.dg`, `strong`, `span` | cards stagger; inside, `.draw` strokes and `.grow` bars animate | rows: diagram left, words right |
-| Diagram vocabulary | inline SVG `class="dg"`, viewBox ~200×100, text at 14; classes `m-muted m-strong m-warm m-grey m-tint m-fill m-frame m-box m-dash m-ink m-line m-dot`; `.draw` (with `pathLength="1"`), `.grow`, `--k` offset | after their card | scales with the card |
+| Diagram vocabulary | inline SVG `class="dg"`, text at 14; classes `m-muted m-strong m-warm m-grey m-tint m-tintbox m-fill m-frame m-box m-dash m-ink m-line m-dot m-head(--warm) m-warmline m-dashline m-x m-lane`; arrowheads via `<marker>` (ids unique per SVG); `.draw` (with `pathLength="1"`), `.grow`, `.pop` (fade + 6px rise), `--k` offset | after their card | scales with the card |
 | Gallery + stamps | `div.gallery` > `figure.pat` (`.is-chosen`) > `img` + `b.stamp` | items appear 600ms apart; stamp lands 380ms after; dropped items dim | 2×2 |
 | Verdicts | `ul.verdicts` > `li` (`.is-chosen`) > `strong` + reason | stagger | small type |
 | Timeline | `ol.timeline` > `li[style="--mark: …"]` > `b` + text | second item at 700ms | stacked |
 | Unit chart | `div.units[style="--cols; --rows; --unit-hi; --unit-on"][data-total][data-highlight]` > `canvas` | highlighted units lit; the rest spread in waves from the top on arrival | cell fits 86cqw wide / 70cqw tall |
 | Spot art | `img.spot-art` from `/assets/img/spots/`, on white (never on a grey box) | rises 24px | full width |
+| Text cards + stamps | `div.gallery.gallery--cards` (`--n`, default 3) > `figure.pat` (`.is-chosen`) > `div.pat-card` (`strong` + `span`) + `b.stamp` | as the gallery; dropped cards dim | one column |
+| Shot | `img.shot`: a product capture or redrawn mockup in a composition (never upscaled past its grid area) | rises 24px | full width |
+| Facts | `ul.facts` > `li`: results as a short list with a rule-mark | stagger | stacked |
+| Long statement | `p.statement.statement--long` for a 25–35-word reflection | as statement | as statement |
+| Per-shape drawings | `.only-l` / `.only-p` on two versions of one SVG (e.g. lanes left-to-right vs columns down) | — | swaps |
 
 **Colour.** Ink, ink-2, muted and rule from the site; the accent blue for "chosen"/links. Product colour only in product context (Home Depot orange `#c2410c`/`#9a3412`, tint `#fdeee3`). Run `node <dataviz skill>/scripts/validate_palette.js` for any chart palette, and label every series in text.
+
+**Text.** Every text element needs a type token (`--t-*`). Bare spans inherit the page's 17px and won't scale with the stage.
 
 **Imagery.** Product behaviour (demos, redrawn mockups) and the house cartoon set. No new illustration styles, no painted composites with baked-in lettering (creative audit).
 

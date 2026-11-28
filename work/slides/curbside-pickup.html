@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slideshow · Curbside pickup at The Home Depot · Aaron Benjamin</title>
+  <meta name="description" content="A slideshow version of how I used field research to close the feedback gap in The Home Depot’s curbside pickup, and tested it in a 50-store pilot.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://www.aaronbenjamin.design/work/curbside-pickup.html">
+  <link rel="icon" href="/assets/figma/aaron-hero.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/site.css?v=1795895673">
+  <script>document.documentElement.classList.add('deck-ready')</script>
+  <link rel="stylesheet" href="/slides.css?v=1795898488">
+  <link rel="stylesheet" href="/work/slides/curbside-pickup.css?v=1795898488">
+</head>
+<body>
+  <header class="deck-bar">
+    <a href="/">Aaron Benjamin</a>
+    <div class="deck-tools">
+      <span class="deck-count" aria-live="polite">1 / 10</span>
+      <button class="deck-fs" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen (F)" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span class="fs-enter">Full screen</span><span class="fs-exit">Exit full screen</span></button>
+      <a class="deck-exit" href="/work/curbside-pickup.html">Read the full case ✕</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="slide" id="start" aria-label="Title">
+      <div class="stage"><div class="frame c-title">
+        <div class="copy">
+          <p class="label">The Home Depot · Curbside pickup</p>
+          <h1>Stay in the car. The store knows you’re here.</h1>
+          <p class="lede">Customers waited in the lot without knowing whether the store knew they were there. I put arrival timing in the pickup email and check-in feedback in the app, and tested it in a 50-store pilot.</p>
+          <p class="byline">Staff UX Designer · early 2020, in response to COVID-19 · field research, the pilot proposal, the pickup email and app notifications</p>
+        </div>
+        <div class="demo demo--bare" style="--ar-l: .762; --max: 620px" data-stage="cp-hero" data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="problem" aria-label="The problem">
+      <div class="stage"><div class="frame c-art c-art--band">
+        <div class="copy">
+          <h2>An uncertain customer became extra work in the store.</h2>
+          <p class="lede">On store visits I kept seeing customers park, wait, then walk to the service desk to switch to in-store pickup. A change like that could send associates moving the order from one end of the store to the other.</p>
+        </div>
+        <img class="spot-art" src="/newsite/img/work/illustrated/curbside-pickup-hero-v3.webp" width="1983" height="793" alt="Illustration: an associate with a cart of orders waits by a customer’s car while the customer walks into the store.">
+      </div></div>
+    </section>
+
+    <section class="slide" id="gap" aria-label="The feedback gap">
+      <div class="stage"><div class="frame c-wide">
+        <div class="copy">
+          <h2>The wait was short. The uncertainty was not.</h2>
+        </div>
+        <p class="lede">Customers could call or open the app and still not know whether check-in had worked or an order was on its way.</p>
+        <figure class="lanes-fig" role="img" aria-label="Two lanes. Customer: park, wait (do they know I’m here?), go inside to switch to in-store pickup. Store: see arrival, prepare order, move the order across the store. An arrival signal goes from the customer to the store, through the app, a login and Wi-Fi. No confirmation comes back to the customer.">
+          <svg class="dg lanes only-l" viewBox="0 0 860 280" aria-hidden="true"><defs><marker id="lnl-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-head" d="M0 0L10 5L0 10z"/></marker><marker id="lnl-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-head m-head--warm" d="M0 0L10 5L0 10z"/></marker></defs><text class="m-lane" x="0" y="70">CUSTOMER</text><text class="m-lane" x="0" y="236">STORE</text><g class="pop" style="--k:0ms"><rect class="m-box" x="110" y="34" width="190" height="64" rx="12"/><text class="m-strong n-title" x="205" y="71" text-anchor="middle">Park</text></g><g class="pop" style="--k:250ms"><path class="m-ink" d="M205 98V190" marker-end="url(#lnl-ink)"/></g><g class="pop" style="--k:250ms"><text class="m-strong n-note" x="217" y="140">Arrival signal</text><text class="m-muted n-sub" x="217" y="158">app · login · Wi-Fi</text></g><g class="pop" style="--k:450ms"><rect class="m-box" x="110" y="200" width="190" height="64" rx="12"/><text class="m-strong n-title" x="205" y="237" text-anchor="middle">See arrival</text></g><g class="pop" style="--k:500ms"><path class="m-ink" d="M300 66H372" marker-end="url(#lnl-ink)"/></g><g class="pop" style="--k:550ms"><rect class="m-box" x="380" y="34" width="190" height="64" rx="12"/><text class="m-strong n-title" x="475" y="62" text-anchor="middle">Wait</text><text class="m-muted n-sub" x="475" y="80" text-anchor="middle">“Do they know I’m here?”</text></g><g class="pop" style="--k:600ms"><path class="m-ink" d="M300 232H372" marker-end="url(#lnl-ink)"/></g><g class="pop" style="--k:700ms"><rect class="m-box" x="380" y="200" width="190" height="64" rx="12"/><text class="m-strong n-title" x="475" y="237" text-anchor="middle">Prepare order</text></g><g class="pop" style="--k:950ms"><path class="m-ink m-warmline m-dashline" d="M475 198V108" marker-end="url(#lnl-warm)"/></g><g class="pop" style="--k:950ms"><text class="m-warm n-note" x="489" y="148">No confirmation back</text></g><path class="m-x draw" style="--k:1250ms" pathLength="1" d="M465 143L485 163"/><path class="m-x draw" style="--k:1330ms" pathLength="1" d="M485 143L465 163"/><g class="pop" style="--k:1450ms"><path class="m-ink" d="M570 66H642" marker-end="url(#lnl-ink)"/></g><g class="pop" style="--k:1500ms"><rect class="m-tintbox" x="650" y="34" width="190" height="64" rx="12"/><text class="m-warm n-title" x="745" y="62" text-anchor="middle">Go inside</text><text class="m-muted n-sub" x="745" y="80" text-anchor="middle">to switch to in-store pickup</text></g><g class="pop" style="--k:1600ms"><path class="m-ink" d="M570 232H642" marker-end="url(#lnl-ink)"/></g><g class="pop" style="--k:1700ms"><rect class="m-tintbox" x="650" y="200" width="190" height="64" rx="12"/><text class="m-warm n-title" x="745" y="228" text-anchor="middle">Move the order</text><text class="m-muted n-sub" x="745" y="246" text-anchor="middle">across the store</text></g></svg>
+          <svg class="dg lanes only-p" viewBox="0 0 380 550" aria-hidden="true"><defs><marker id="lnp-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-head" d="M0 0L10 5L0 10z"/></marker><marker id="lnp-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-head m-head--warm" d="M0 0L10 5L0 10z"/></marker></defs><text class="m-lane" x="70" y="20" text-anchor="middle">CUSTOMER</text><text class="m-lane" x="310" y="20" text-anchor="middle">STORE</text><g class="pop" style="--k:0ms"><rect class="m-box" x="0" y="36" width="140" height="60" rx="12"/><text class="m-strong n-title" x="70" y="72" text-anchor="middle">Park</text></g><g class="pop" style="--k:250ms"><path class="m-ink" d="M140 66C192 66 188 156 236 156" marker-end="url(#lnp-ink)"/></g><g class="pop" style="--k:250ms"><text class="m-muted n-mid" x="150" y="56">signal</text></g><g class="pop" style="--k:450ms"><rect class="m-box" x="240" y="126" width="140" height="60" rx="12"/><text class="m-strong n-title" x="310" y="162" text-anchor="middle">See arrival</text></g><g class="pop" style="--k:500ms"><path class="m-ink" d="M70 96V208" marker-end="url(#lnp-ink)"/></g><g class="pop" style="--k:550ms"><rect class="m-box" x="0" y="216" width="140" height="60" rx="12"/><text class="m-strong n-title" x="70" y="242" text-anchor="middle">Wait</text><text class="m-muted n-sub" x="70" y="260" text-anchor="middle">“Do they know?”</text></g><g class="pop" style="--k:600ms"><path class="m-ink" d="M310 186V298" marker-end="url(#lnp-ink)"/></g><g class="pop" style="--k:700ms"><rect class="m-box" x="240" y="306" width="140" height="60" rx="12"/><text class="m-strong n-title" x="310" y="342" text-anchor="middle">Prepare order</text></g><g class="pop" style="--k:950ms"><path class="m-ink m-warmline m-dashline" d="M240 336C192 336 196 246 148 246" marker-end="url(#lnp-warm)"/></g><path class="m-x draw" style="--k:1250ms" pathLength="1" d="M182 283L198 299"/><path class="m-x draw" style="--k:1330ms" pathLength="1" d="M198 283L182 299"/><g class="pop" style="--k:950ms"><text class="m-warm n-mid" x="190" y="366" text-anchor="middle">no confirmation</text></g><g class="pop" style="--k:1450ms"><path class="m-ink" d="M70 276V388" marker-end="url(#lnp-ink)"/></g><g class="pop" style="--k:1500ms"><rect class="m-tintbox" x="0" y="396" width="140" height="60" rx="12"/><text class="m-warm n-title" x="70" y="422" text-anchor="middle">Go inside</text><text class="m-muted n-sub" x="70" y="440" text-anchor="middle">to switch pickup</text></g><g class="pop" style="--k:1600ms"><path class="m-ink" d="M310 366V478" marker-end="url(#lnp-ink)"/></g><g class="pop" style="--k:1700ms"><rect class="m-tintbox" x="240" y="486" width="140" height="60" rx="12"/><text class="m-warm n-title" x="310" y="512" text-anchor="middle">Move the order</text><text class="m-muted n-sub" x="310" y="530" text-anchor="middle">across the store</text></g></svg>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="options" aria-label="Options explored">
+      <div class="stage"><div class="frame c-stack">
+        <div class="copy">
+          <h2>Three ways to close the feedback gap.</h2>
+        </div>
+        <div class="gallery gallery--cards" role="list" aria-label="Three options: two dropped, one chosen">
+          <figure class="pat" role="listitem"><div class="pat-card"><strong>Push more app adoption</strong><span>The plan of record. More app use could help operations, but it wouldn’t close the feedback gap on its own.</span></div><b class="stamp">Dropped</b></figure>
+          <figure class="pat" role="listitem"><div class="pat-card"><strong>Rely on automatic arrival detection</strong><span>Weak parking-lot signals and nearby errands made it an unreliable guide to when customers needed help.</span></div><b class="stamp">Dropped</b></figure>
+          <figure class="pat is-chosen" role="listitem"><div class="pat-card"><strong>Email ETA and check-in, plus app feedback</strong><span>ETA choices and check-in in the pickup email, with app notifications for success, failure and order progress. I said up front that easier email pickup could reduce the incentive to download the app.</span></div><b class="stamp">Chosen</b></figure>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="email-eta" aria-label="Decision 1">
+      <div class="stage"><div class="frame c-side">
+        <div class="copy">
+          <p class="label">Decision 1 of 3</p>
+          <h2>Ask for arrival time by email.</h2>
+          <p class="lede">ETA choices and an “I’m here” button sit in the pickup email, so customers who never open the app still tell the store they’re coming.</p>
+        </div>
+        <div class="demo tile--tint-blue" style="--ar-l: 2.333; --ar-p: 1.14" data-stage="cp-email" data-ss-wide data-wide data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="one-method" aria-label="Decision 2">
+      <div class="stage"><div class="frame c-mirror">
+        <div class="copy">
+          <p class="label">Decision 2 of 3</p>
+          <h2>Show one pickup method.</h2>
+          <p class="lede">The old confirmation promoted other ways to get an order. I cut it to curbside instructions, ETA choices, help and Spanish-language access.</p>
+        </div>
+        <div class="demo tile--paper" style="--ar-l: 1.133; --ar-p: 1.14" data-stage="cp-method" data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="the-email" aria-label="The email">
+      <div class="stage"><div class="frame c-wide">
+        <div class="copy">
+          <h2>Pickup, without the guesswork.</h2>
+        </div>
+        <p class="lede">The redesigned ready-for-pickup email, from the only capture I still have.</p>
+        <img class="shot" src="/newsite/assets/img/folio/project--curbside-pickup/responsive/hero-curbside.png-1600.webp" width="1800" height="720" alt="The curbside pickup email on two phones: collection instructions, ‘I’ll be there in’ choices of 10, 15, 20 or 30 minutes, and an ‘I’m here’ button.">
+      </div></div>
+    </section>
+
+    <section class="slide" id="check-in" aria-label="Decision 3">
+      <div class="stage"><div class="frame c-mirror">
+        <div class="copy">
+          <p class="label">Decision 3 of 3</p>
+          <h2>Answer every check-in.</h2>
+          <p class="lede">App messages acknowledge arrival, give a call-the-store path when check-in fails, and say when the order is coming out.</p>
+        </div>
+        <div class="demo tile--dark" style="--ar-l: 1.133; --ar-p: 1.14" data-stage="cp-notify" data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="pilot" aria-label="Outcome">
+      <div class="stage"><div class="frame c-split">
+        <div class="copy">
+          <p class="label">Outcome · 50 stores · 60 days</p>
+          <h2>Clearer expectations in a 50-store pilot.</h2>
+          <ul class="facts">
+            <li>Most customers said their order arrived when expected.</li>
+            <li>Fewer customers called to change their pickup method than at baseline.</li>
+            <li>Door-to-door time was shorter when the customer had given an ETA.</li>
+          </ul>
+          <p class="note">The pilot combined communication and operational changes. App downloads also rose over the same period; I don’t have the data to say why, or whether the email played any part.</p>
+        </div>
+        <div class="demo tile--tint-sand" style="--ar-l: 2.333; --ar-p: 1.14; --hb: calc(44 * var(--u))" data-stage="cp-pilot" data-ss-wide data-wide data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide slide--dark" id="end" aria-label="Looking back">
+      <div class="stage"><div class="frame c-close">
+        <div class="copy">
+          <p class="label">Looking back</p>
+          <p class="statement statement--long">We leaned on app downloads because they were easy to count, and they told us little about whether pickup was working for the people in the parking lot.</p>
+          <p class="lede">I would have worked with the team on better measures of customer value.</p>
+        </div>
+        <p class="links">
+          <a href="/work/curbside-pickup.html">Read the full case</a>
+          <a href="/work/a-to-z-first-claim.html">Next case · Amazon Seller Central</a>
+          <a href="mailto:hello@aaronbenjamin.design">hello@aaronbenjamin.design</a>
+        </p>
+      </div></div>
+    </section>
+  </main>
+
+
+  <div class="deck-progress" aria-hidden="true"></div>
+  <div class="deck-nav">
+    <button type="button" data-go="-1" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+    <button type="button" data-go="1" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <script type="module" src="/assets/stage/mount-vM2yQ2RY.js"></script>
+  <script src="/slides.js?v=1795898488" defer></script>
+</body>
+</html>

@@ -55,6 +55,8 @@ html { scroll-snap-type: y mandatory; }
 .stage .label { font-size: var(--t-small); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .stage .statement { font-size: var(--t-statement); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; max-width: 20ch; text-wrap: balance; }
 .slide--dark .label { color: #a1a1aa; }
+.slide--dark .lede { color: #c4c4cc; }
+.stage .statement--long { font-size: calc(var(--t-statement) * .78); max-width: 26ch; }
 .copy { display: grid; gap: var(--gap); align-content: center; }
 
 /* Demos (data-stage) are sized to their own design aspect and scaled up to fill (data-ss-fill), so a tinted
@@ -64,6 +66,14 @@ html { scroll-snap-type: y mandatory; }
 .demo { --ar: var(--ar-l, 1); --hb: calc(40 * var(--u)); justify-self: center; align-self: center; width: min(100%, calc(var(--hb) * var(--ar)), var(--max, 100%)); border-radius: var(--radius); overflow: hidden; }
 .demo--bare { overflow: visible; border-radius: 0; }  /* untinted demo whose card shadow may spill past the canvas */
 .spot-art { width: 100%; height: auto; }
+/* A product capture or redrawn mockup placed in a composition; never upscaled past its grid area. */
+.shot { display: block; justify-self: center; align-self: center; width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; border-radius: var(--radius); }
+/* Results as a short list with a rule-mark. */
+.facts { display: grid; gap: calc(1.2 * var(--u)); }
+.stage .facts li { position: relative; padding-left: calc(2.4 * var(--u)); color: var(--ink-2); }
+.facts li::before { content: ""; position: absolute; left: 0; top: .62em; width: calc(1.2 * var(--u)); height: 2px; background: var(--ink); }
+/* A visual drawn twice, once per frame shape: .only-l shows on 16:9, .only-p on 9:16. */
+.stage .only-p { display: none; }
 
 /* ---------- Compositions ----------
    12 columns on the 16:9 stage: one column = 5.5u, gap 2u, inner box 88u × 44u. */
@@ -79,7 +89,11 @@ html { scroll-snap-type: y mandatory; }
 
 /* Art: a statement over an illustration that fills the lower right. */
 .c-art { grid-template-rows: auto minmax(0, 1fr); row-gap: calc(2 * var(--u)); }
-.c-art .statement { grid-column: 1 / 10; align-self: start; }
+.c-art :is(.statement, .copy) { grid-column: 1 / 10; align-self: start; }
+.c-art .copy h2 { max-width: 24ch; }
+/* Band: the illustration spans the full width along the bottom, bleeding into the bottom padding. */
+.frame.c-art--band .spot-art { grid-column: 1 / -1; justify-self: stretch; width: 100%; max-height: none; align-self: end; margin-bottom: calc(-1 * var(--pad)); }
+.c-art--band .lede { max-width: 62ch; }
 .c-art .spot-art { grid-column: 4 / -1; align-self: end; justify-self: end; width: auto; max-width: 100%; max-height: 100%; }
 
 /* Visual beside copy: mirror (visual left), split (copy 5 / visual 7), side (copy 4 / wide visual 8). */
@@ -156,6 +170,12 @@ html { scroll-snap-type: y mandatory; }
 .dg .m-ink { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
 .dg .m-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
 .dg .m-line--warm { stroke: #c2410c; }
+.dg .m-head { fill: var(--ink); }
+.dg .m-head--warm { fill: #c2410c; }
+.dg .m-warmline { stroke: #c2410c; }
+.dg .m-dashline { stroke-dasharray: 6 5; }
+.dg .m-x { fill: none; stroke: #c2410c; stroke-width: 3.5; stroke-linecap: round; }
+.dg .m-lane { font-size: 12px; font-weight: 600; letter-spacing: .1em; fill: var(--muted); }
 
 /* ---------- Gallery: items appear one by one and each gets a stamp (Dropped / Chosen) ---------- */
 .gallery { align-self: stretch; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: calc(2.4 * var(--u)) calc(2 * var(--u)); }
@@ -171,6 +191,15 @@ html { scroll-snap-type: y mandatory; }
 .verdicts strong { color: var(--ink-2); font-weight: 600; }
 .stage .verdicts .is-chosen { color: var(--ink-2); }
 .verdicts .is-chosen strong { color: var(--accent); }
+
+/* Text cards in a row, stamped like the gallery (options with no image of their own). */
+.gallery--cards { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); grid-template-rows: auto; align-self: auto; }
+.pat-card { font-size: var(--t-body); line-height: 1.45; height: 100%; box-sizing: border-box; display: grid; align-content: start; gap: calc(.8 * var(--u)); padding: calc(2.4 * var(--u)) calc(2.2 * var(--u)) calc(2.6 * var(--u)); border: 1px solid var(--rule); border-radius: calc(1.6 * var(--u)); color: var(--ink-2); transition: opacity 400ms ease var(--dim, 0ms); }
+.pat-card strong { font-size: calc(2.2 * var(--u)); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); padding-right: calc(10 * var(--u)); }
+.pat.is-chosen .pat-card { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.gallery--cards .stamp { left: auto; top: calc(1.6 * var(--u)); right: calc(1.4 * var(--u)); translate: 0 0; font-size: calc(1.5 * var(--u)); }
+.pat-card { --dim: calc(var(--t) + 520ms); }
+.slide.is-in .gallery--cards .pat:not(.is-chosen) .pat-card { opacity: .55; }
 
 /* ---------- Timeline: dots on a rule; --mark colours a dot ---------- */
 .timeline { display: grid; gap: 0; margin-top: calc(1 * var(--u)); }
@@ -192,7 +221,7 @@ html { scroll-snap-type: y mandatory; }
    Sequences that are the explanation step at a slower beat: flows build node by node, diagrams draw,
    gallery items are stamped in turn, unit charts spread.
    Hidden only under .deck-ready (set inline in <head>), so without JS everything is simply visible. */
-.stage :is(.label, h1, h2, .statement, .lede, .byline, .links, .demo, .spot-art, .seq-steps li, .seq-app, .seq-tag, .cards li, .verdicts li, .pat, .timeline li, .note, .units) {
+.stage :is(.label, h1, h2, .statement, .lede, .byline, .links, .demo, .spot-art, .shot, .facts li, .seq-steps li, .seq-app, .seq-tag, .cards li, .verdicts li, .pat, .timeline li, .note, .units) {
   transition: opacity 500ms var(--ease) var(--d, 0ms), transform 600ms var(--ease) var(--d, 0ms);
   .deck-ready .slide:not(.is-in) & { opacity: 0; transform: translateY(var(--rise, 10px)) scale(var(--from, 1)); }
 }
@@ -204,6 +233,8 @@ html { scroll-snap-type: y mandatory; }
 .dg .grow { transform-box: fill-box; transform-origin: left; transition: transform 500ms var(--ease) calc(var(--d, 0ms) + 250ms + var(--k, 0ms)); }
 .deck-ready .slide:not(.is-in) .dg .draw { stroke-dashoffset: 1; }
 .deck-ready .slide:not(.is-in) .dg .grow { transform: scaleX(0); }
+.dg .pop { transform-box: fill-box; transition: opacity 400ms ease calc(var(--d, 0ms) + var(--k, 0ms)), transform 500ms var(--ease) calc(var(--d, 0ms) + var(--k, 0ms)); }
+.deck-ready .slide:not(.is-in) .dg .pop { opacity: 0; transform: translateY(6px); }
 .pat { --d: var(--t); }
 .pat:nth-child(1) { --t: 250ms; } .pat:nth-child(2) { --t: 850ms; } .pat:nth-child(3) { --t: 1450ms; }
 .pat:nth-child(4) { --t: 2050ms; } .pat:nth-child(5) { --t: 2650ms; } .pat:nth-child(6) { --t: 3250ms; }
@@ -215,11 +246,11 @@ html { scroll-snap-type: y mandatory; }
 .stage .lede { --d: 90ms; }
 .stage :is(.byline, .note) { --d: 220ms; }
 .stage .links { --d: 180ms; }
-.stage :is(.demo, .spot-art) { --rise: 24px; --from: .98; --d: 140ms; }
+.stage :is(.demo, .spot-art, .shot) { --rise: 24px; --from: .98; --d: 140ms; }
 .stage .pat { --rise: 16px; --from: .97; }
-.stage :is(.cards li, .verdicts li, .timeline li) { --rise: 8px; --d: 160ms; }
-.stage :is(.cards li, .verdicts li):nth-child(2) { --d: 215ms; }
-.stage :is(.cards li, .verdicts li):nth-child(3) { --d: 260ms; }
+.stage :is(.cards li, .verdicts li, .timeline li, .facts li) { --rise: 8px; --d: 160ms; }
+.stage :is(.cards li, .verdicts li, .facts li):nth-child(2) { --d: 215ms; }
+.stage :is(.cards li, .verdicts li, .facts li):nth-child(3) { --d: 260ms; }
 .stage :is(.cards li, .verdicts li):nth-child(4) { --d: 300ms; }
 .stage :is(.cards li, .verdicts li):nth-child(5) { --d: 335ms; }
 .stage .seq-steps li { --rise: 8px; --d: calc(160ms + var(--i, 0) * 110ms); }
@@ -237,8 +268,9 @@ html { scroll-snap-type: y mandatory; }
   .stage * { --rise: 0px !important; --from: 1 !important; --d: 0ms !important; --t: 0ms !important; --k: 0ms !important; }
   .stage .seq-wait { clip-path: none !important; }
   .deck-ready .slide .dg .draw { stroke-dashoffset: 0 !important; }
-  .deck-ready .slide .dg .grow { transform: none !important; }
+  .deck-ready .slide .dg :is(.grow, .pop) { transform: none !important; }
   .deck-ready .slide .stamp { scale: 1 !important; }
+  .pat img, .pat-card { transition-delay: 0ms !important; }
 }
 
 /* ---------- Phone landscape: same 16:9 stage, slimmer chrome ---------- */
@@ -271,6 +303,7 @@ html { scroll-snap-type: y mandatory; }
   .c-wide .demo { --hb: 98cqw; }
   .c-art { align-content: center; }
   .c-art .spot-art { justify-self: stretch; width: 100%; max-height: none; }
+  .frame.c-art--band .spot-art { margin-bottom: 0; }
   .c-close { align-content: center; }
   .stage .links { font-size: var(--t-body); gap: 2cqw 5cqw; padding-top: 6cqw; }
 
@@ -310,6 +343,12 @@ html { scroll-snap-type: y mandatory; }
   .stage .timeline li { padding-bottom: 4cqw; }
   .timeline b { font-size: 7cqw; }
   .stage .note { font-size: var(--t-small); }
+  .stage .only-l { display: none; }
+  .stage .only-p { display: block; }
+  .gallery--cards { grid-template-columns: minmax(0, 1fr); gap: 3cqw; }
+  .pat-card { padding: 3.4cqw 3.6cqw; border-radius: 3cqw; font-size: var(--t-small); }
+  .pat-card strong { font-size: var(--t-lede); padding-right: 22cqw; }
+  .gallery--cards .stamp { top: 3cqw; right: 3cqw; font-size: 3cqw; }
   .units { --cell: min(calc(86cqw / var(--cols)), calc(70cqw / var(--rows))); justify-self: start !important; }
 }
 
