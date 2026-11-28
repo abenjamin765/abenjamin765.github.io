@@ -27,7 +27,7 @@ export default function Critic() {
     <Stage width={340} height={300} compact={{ below: 400, width: 342, height: 300 }} initial={initial} poster={poster} script={script} play="loop" accent="#2747d6" className="mt">
       {(s) => (
         <>
-          <div className="mt-fade" data-out={s.out || undefined}><div className="mt-plan mt-ease" style={{ top: 70, boxShadow: '0 8px 28px rgba(0,0,0,.35)', transform: s.card === 2 ? 'none' : 'translateY(36px)' }}>
+          <div className="mt-fade" data-out={s.out || undefined}><div className="mt-plan mt-ease" style={{ top: 70, boxShadow: '0 8px 28px rgba(0,0,0,.35)', transform: s.card === 2 ? 'translateY(14px)' : 'translateY(46px)' }}>
             <div className="mt-row" data-hit={s.pinned || undefined}><span className="mt-row__t">Waitlist incentives</span></div>
             <div className="mt-fade" data-out={s.out || undefined}><div className="mt-note" data-on={s.pinned || undefined}>Objection #2 · kept on record</div></div>
             <div className="mt-row"><Bar w={64} h={8} r={4} tone={2} /></div>
