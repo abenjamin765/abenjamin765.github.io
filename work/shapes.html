@@ -39,7 +39,7 @@
       <header class="wrap case-hero">
         <p class="eyebrow">Shapes · Design system and research</p>
         <h1>One design system, from business and user objectives to delivered code.</h1>
-        <p class="deck">Shapes has three parts: a research program on artificial design intelligence, instruments an agent can call to measure and arrange a design, and Shapes Kit, a design language built through complete product specimens. I direct it. A team of specialist agents builds under my review.</p>
+        <p class="deck">Shapes has three parts: a research program on artificial design intelligence, instruments an agent can call to measure and arrange a design, and Shapes Kit, a design language built through complete product specimens. I hand-coded its early versions. Today I direct it, and specialist agents build under my review.</p>
         <span class="side-note">Independent project · in development</span>
       </header>
 
@@ -47,7 +47,7 @@
 
       <div class="wrap">
         <dl class="snapshot">
-          <div><dt>Role</dt><dd>Founder and principal investigator. I set the research agenda, the design direction and the reviews.</dd></div>
+          <div><dt>Role</dt><dd>Founder and principal investigator. I hand-coded several earlier versions of Shapes before AI coding was usable. Today I set the research agenda, the design direction and the reviews, and specialist agents build under my review.</dd></div>
           <div><dt>Team</dt><dd>Specialist agents: a research director, a technical director, engineers, a web designer, an experiment operator, a critic who audits the work, and a scribe who keeps the journal</dd></div>
           <div><dt>Status</dt><dd>On npm: <code>shapes-color-lab</code> 0.3.0 (MIT). Repository only: Geometry, Composition, the Atlas. Specified: the Semantic View Model and Shapes Kit.</dd></div>
           <div><dt>Built with</dt><dd>TypeScript for the instruments. Plain HTML, CSS and a small behaviour layer for Shapes Kit, with no framework.</dd></div>
@@ -57,8 +57,9 @@
           <p class="label">Origin</p>
           <div>
             <h2 id="origin">I’ve been building pieces of this for years.</h2>
-            <p>Shapes started as smaller things I made on my own: more primitive design systems, object libraries and components that didn’t connect to each other. The idea underneath them was the same. A design system should describe the product, from what the business and its users need down to the code that ships, and not only the parts on screen.</p>
+            <p>Shapes started as smaller things I made on my own: more primitive design systems, object libraries and components that didn’t connect to each other. I hand-coded several of those earlier versions myself, before AI coding was usable. The idea underneath them was the same. A design system should describe the product, from what the business and its users need down to the code that ships, and not only the parts on screen.</p>
             <p>The approach comes from Object-Oriented UX, which I used at Renaissance to push for shared product models across teams. On the <a href="/work/classroom-assignments.html">classroom assignment hub</a>, I facilitated an object-modeling workshop that defined shared assignment attributes and kept each product’s own outcomes.</p>
+            <p>The same principles already run in a shipped product. Envy, the design system behind <a href="/work/green-loom.html">Green Loom</a>, was built on them and includes an object library, and Green Loom is in production at a dispensary’s five stores. Green Loom is likely to move onto Shapes.</p>
             <p>AI support pulled those pieces into one system. It also gave me research capabilities I didn’t have before: controlled experiments with a fixed budget, and a journal that keeps every result, including the ones that failed.</p>
           </div>
         </section>
@@ -79,7 +80,7 @@
             <h2 id="instruments">Functions an agent calls, with a receipt for each call.</h2>
             <p>Most design help an agent gets is text: a style guide or a list of rules. An agent can read “keep contrast accessible” and still ship grey on white. A Shapes instrument takes a stated input and returns a measured relationship, with a receipt that records the input, the result and the premises behind it.</p>
             <ul>
-              <li><b>Color Lab</b>, on npm. A library, a CLI (<code>shapes-color</code>) and an MCP server. <code>measure</code> returns contrast and colour difference for a pair. <code>roles</code> finds the smallest change that clears every named surface and says which surface was binding. <code>inspect</code> lists the colour pairs a stylesheet or a rendered page contains.</li>
+              <li><b>Color Lab</b>, on npm as <a href="https://www.npmjs.com/package/shapes-color-lab"><code>shapes-color-lab</code></a>. A library, a CLI (<code>shapes-color</code>) and an MCP server. <code>measure</code> returns contrast and colour difference for a pair. <code>roles</code> finds the smallest change that clears every named surface and says which surface was binding. <code>inspect</code> lists the colour pairs a stylesheet or a rendered page contains.</li>
               <li><b>Geometry</b>, repository only, with a browser playground. <code>construct</code> generates nested or spaced alternatives with the cost of each in pixels. <code>explore</code> sweeps one variable and reports where the result changes.</li>
               <li><b>Composition</b>, repository only, with a browser playground. It starts from content and declared relations (“this action must be visible without scrolling”), arranges a structure, and lists which relations each alternative breaks.</li>
               <li><b>Semantic View Model</b>, a specification and a lab. It describes a product’s subjects, attributes, actions, relationships, collections and intentions once, so the same product can be shown more than one way.</li>
@@ -106,6 +107,7 @@
 }</code></pre>
               <figcaption>A Color Lab receipt for the delayed-status text in Harbourlight’s first slice, run from the repository build. The <code>limits</code> field says what the number doesn’t cover. Trimmed; “…” marks removed fields.</figcaption>
             </figure>
+            <p>Color Lab is a developer tool. Its users are developers and the agents they run, so I designed it the way you would design an API. The MCP server exposes only two tools, <code>color_catalog</code> and <code>color_run</code>, and an agent looks up the rest of the operations through the catalog. The Shapes studio uses the same pattern: its tool list carries 17 core tools (about 9.6 KB), and every other operation is fetched through <code>studio_catalog</code> and <code>studio_run</code>. Tiering cut the tool list an agent reads from 96 KB to 9.7 KB. The receipt is the output contract: the same input always returns the same result and the same SHA-256 digest. The <code>limits</code> field says what a result doesn’t cover. The role solver reports a <code>searchStatus</code> of <code>found</code>, <code>exhausted-within-beam</code> or <code>proven-infeasible</code>, and when the optional browser isn’t installed, <code>inspect</code> answers <code>BROWSER_UNAVAILABLE</code> with the install step instead of guessing.</p>
             <p>The instruments have to earn their place against what an agent already knows. In one Geometry comparison, the Shapes arm cut a portfolio’s distinct corner radii from 29 to 5. In my review I found that the control agents hadn’t been given the published one-line CSS rule for nested radii, so the comparison mostly measured who knew the formula. The operation was reclassified as a utility, and every control arm now gets the published rule for its task.</p>
           </div>
         </section>
