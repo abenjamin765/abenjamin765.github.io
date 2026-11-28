@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slideshow · Orbit, a dating app with 24-hour profiles · Aaron Benjamin</title>
+  <meta name="description" content="A slideshow version of how I designed and built Orbit on my own: a dating app where profiles last a day, everyone has a color-and-animal codename, and each person can have up to five people in their orbit.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://www.aaronbenjamin.design/work/orbit.html">
+  <link rel="icon" href="/assets/figma/aaron-hero.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/site.css?v=1795907342">
+  <script>document.documentElement.classList.add('deck-ready')</script>
+  <link rel="stylesheet" href="/slides.css?v=1795907342">
+  <link rel="stylesheet" href="/work/slides/orbit.css?v=1795907342">
+</head>
+<body>
+  <header class="deck-bar">
+    <a href="/">Aaron Benjamin</a>
+    <div class="deck-tools">
+      <span class="deck-count" aria-live="polite">1 / 14</span>
+      <button class="deck-fs" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen (F)" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span class="fs-enter">Full screen</span><span class="fs-exit">Exit full screen</span></button>
+      <a class="deck-exit" href="/work/orbit.html">Read the full case ✕</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="slide" id="start" aria-label="Title">
+      <div class="stage"><div class="frame c-title">
+        <div class="copy">
+          <p class="label">Orbit · Side project · Public beta ended</p>
+          <h1>A dating app where your profile lasts one day.</h1>
+          <p class="lede">Everyone gets a random color-and-animal name instead of a username, profiles reset every day, and each person can have up to five people in their orbit. I designed and built it on my own.</p>
+          <p class="byline">Solo · press release and FAQ, voice guide, developer spec, then design and build, with AI coding agents working through the build phases I planned · June&nbsp;2025&nbsp;–&nbsp;March&nbsp;2026</p>
+        </div>
+        <div class="demo" style="--ar-l: .762; --ar-p: .762" data-stage="or-hero" data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="problem" aria-label="The problem">
+      <div class="stage"><div class="frame c-split">
+        <div class="copy">
+          <h2>Dating apps reward endless browsing.</h2>
+          <p class="lede">Before any code, I wrote an Amazon-style press release and FAQ. It named five problems with online dating.</p>
+        </div>
+        <figure class="prfaq" role="img" aria-label="The press release and FAQ named five problems: endless swiping and decision fatigue; stale profiles from people who stopped using the app; over-polished profiles; ghosting; and apps that collect more personal data than they need.">
+          <div class="prfaq-head"><span class="or-wordmark">orbit</span><span class="prfaq-kicker">Press release and FAQ</span></div>
+          <ol class="prfaq-list">
+            <li>Endless swiping and decision fatigue</li>
+            <li>Stale profiles from people who stopped using the app</li>
+            <li>Over-polished profiles</li>
+            <li>Ghosting</li>
+            <li>Apps that collect more personal data than they need</li>
+          </ol>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="rules" aria-label="The rules">
+      <div class="stage"><div class="frame c-wide">
+        <div class="copy">
+          <h2>Four constraints shape the whole product.</h2>
+        </div>
+        <p class="lede">Each problem got one rule in response. If every profile expires within a day, everyone you see was active today.</p>
+        <ol class="rules">
+          <li><span class="rule-tok" aria-hidden="true"><span class="tok-clock">11<i>:</i>13</span></span><strong>Profiles last a&nbsp;day.</strong><span>Everyone resets together at local midnight.</span></li>
+          <li><span class="rule-tok" aria-hidden="true"><span class="tok-slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span><strong>Five people at&nbsp;a&nbsp;time.</strong><span>Your orbit holds up to five people.</span></li>
+          <li><span class="rule-tok" aria-hidden="true"><span class="tok-name">coral fox</span></span><strong>No names.</strong><span>A color-and-animal codename is the only name anyone sees.</span></li>
+          <li><span class="rule-tok" aria-hidden="true"><span class="tok-msg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>hey! want to connect?</span></span><strong>No swiping.</strong><span>An invitation carries a message of up to 140 characters.</span></li>
+        </ol>
+      </div></div>
+    </section>
+
+    <section class="slide" id="reset" aria-label="One midnight for everyone">
+      <div class="stage"><div class="frame c-mirror">
+        <div class="copy">
+          <p class="label">The reset</p>
+          <h2>One midnight for everyone.</h2>
+          <p class="lede">The press release set a 24‑hour session from sign-up. In the build, everyone resets together at local midnight, and a hide lasts until then too.</p>
+        </div>
+        <figure class="dials" role="img" aria-label="Two 24-hour dials, each with three people as concentric orbits. Press release: each person’s 24 hours start at their own sign-up time, so their days end at different times. Build: people sign up at different times, but every arc ends at local midnight.">
+          <div class="dial">
+            <svg class="dg" viewBox="0 -18 240 258" aria-hidden="true">
+              <g class="pop" style="--k:0ms"><circle class="d-track" cx="120" cy="120" r="96"/><circle class="d-track" cx="120" cy="120" r="74"/><circle class="d-track" cx="120" cy="120" r="52"/><path class="d-tick" d="M120 16v60"/><text class="d-mid m-muted" x="120" y="-4" text-anchor="middle">midnight</text></g>
+              <path class="d-arc d-arc--c draw" style="--k:150ms" pathLength="1" d="M36.86,72 A96 96 0 1 1 203.14,168 A96 96 0 1 1 36.86,72"/>
+              <path class="d-arc d-arc--v draw" style="--k:300ms" pathLength="1" d="M172.33,172.33 A74 74 0 1 1 67.67,67.67 A74 74 0 1 1 172.33,172.33"/>
+              <path class="d-arc d-arc--r draw" style="--k:450ms" pathLength="1" d="M94,165.03 A52 52 0 1 1 146,74.97 A52 52 0 1 1 94,165.03"/>
+              <g class="pop" style="--k:100ms"><circle class="d-dot d-dot--c" cx="36.86" cy="72" r="7"/><circle class="d-dot d-dot--v" cx="172.33" cy="172.33" r="7"/><circle class="d-dot d-dot--r" cx="94" cy="165.03" r="7"/></g>
+            </svg>
+            <p class="dial-cap"><b>Press release</b>Each person’s 24 hours start at sign-up</p>
+          </div>
+          <div class="dial dial--build">
+            <svg class="dg" viewBox="0 -18 240 258" aria-hidden="true">
+              <g class="pop" style="--k:0ms"><circle class="d-track" cx="120" cy="120" r="96"/><circle class="d-track" cx="120" cy="120" r="74"/><circle class="d-track" cx="120" cy="120" r="52"/><text class="d-mid m-strong" x="120" y="-4" text-anchor="middle">midnight</text></g>
+              <path class="d-arc d-arc--c draw" style="--k:1250ms" pathLength="1" d="M36.86,72 A96 96 0 0 1 120,24"/>
+              <path class="d-arc d-arc--v draw" style="--k:1250ms" pathLength="1" d="M172.33,172.33 A74 74 0 1 1 120,46"/>
+              <path class="d-arc d-arc--r draw" style="--k:1250ms" pathLength="1" d="M94,165.03 A52 52 0 0 1 120,68"/>
+              <g class="pop" style="--k:1150ms"><circle class="d-dot d-dot--c" cx="36.86" cy="72" r="7"/><circle class="d-dot d-dot--v" cx="172.33" cy="172.33" r="7"/><circle class="d-dot d-dot--r" cx="94" cy="165.03" r="7"/></g>
+              <path class="d-reset draw" style="--k:1900ms" pathLength="1" d="M120 12v64"/>
+            </svg>
+            <p class="dial-cap"><b>Build</b>Everyone resets at local midnight</p>
+          </div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="midnight" aria-label="On screen 1">
+      <div class="stage"><div class="frame c-wide">
+        <div class="copy">
+          <p class="label">On screen · 1 of 4</p>
+          <h2>Your profile lasts until midnight.</h2>
+        </div>
+        <p class="lede">Onboarding says it before you start, and the countdown to midnight stays in the bottom bar on every tab.</p>
+        <div class="demo tile--tint-blue" style="--ar-l: 2.333; --ar-p: 1.14" data-stage="or-midnight" data-ss-wide data-wide data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="invite" aria-label="On screen 2">
+      <div class="stage"><div class="frame c-split">
+        <div class="copy">
+          <p class="label">On screen · 2 of 4</p>
+          <h2>Invite with a message, not a swipe.</h2>
+          <p class="lede">The other person accepts or doesn’t. The only other action on a card is “hide.”</p>
+          <p class="note">The press release promised no algorithms; the build does rank Discover, by a match score from sun-sign compatibility and distance.</p>
+        </div>
+        <div class="demo tile--paper" style="--ar-l: 1.133; --ar-p: 1.14" data-stage="or-invite" data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="five" aria-label="On screen 3">
+      <div class="stage"><div class="frame c-wide">
+        <div class="copy">
+          <p class="label">On screen · 3 of 4</p>
+          <h2>Five people, then you’re full.</h2>
+        </div>
+        <p class="lede">With five in your orbit, you can’t invite anyone else, and no one new can find you until the reset.</p>
+        <div class="pair">
+          <div class="pair-side">
+            <p class="pair-cap">What you see</p>
+            <div class="demo tile--dark" style="--ar-l: 1.133; --ar-p: 1.14" data-stage="or-five" data-ss-fill></div>
+          </div>
+          <figure class="pair-side orbitfig" role="img" aria-label="Diagram: you at the centre of an orbit with five people. An invitation outward is blocked. In other people’s Discover feeds, the place where you would appear is empty until the reset.">
+            <p class="pair-cap">From the outside</p>
+            <svg class="dg only-l" viewBox="0 0 520 300" aria-hidden="true">
+              <defs>
+                <linearGradient id="of-sil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fe3f7"/><stop offset=".55" stop-color="#c9b4f6"/><stop offset="1" stop-color="#f6b8d8"/></linearGradient>
+                <linearGradient id="of-feed" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#22bbe9"/><stop offset=".5" stop-color="#ae7bec"/><stop offset="1" stop-color="#f35263"/></linearGradient>
+                <marker id="of-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="m-head" d="M0 0L10 5L0 10z"/></marker>
+              </defs>
+              <circle class="o-ring draw" style="--k:0ms" pathLength="1" cx="150" cy="150" r="100"/>
+              <g class="pop" style="--k:150ms"><circle class="o-you" cx="150" cy="150" r="32"/><text class="o-you-t" x="150" y="155" text-anchor="middle">you</text></g>
+              <g class="pop" style="--k:500ms"><circle class="o-slot" cx="208.78" cy="69.1" r="18"/></g>
+              <g class="pop" style="--k:620ms"><circle class="o-slot" cx="245.11" cy="180.9" r="18"/></g>
+              <g class="pop" style="--k:740ms"><circle class="o-slot" cx="150" cy="250" r="18"/></g>
+              <g class="pop" style="--k:860ms"><circle class="o-slot" cx="54.89" cy="180.9" r="18"/></g>
+              <g class="pop" style="--k:980ms"><circle class="o-slot" cx="91.22" cy="69.1" r="18"/></g>
+              <g class="pop" style="--k:1300ms"><path class="m-ink" d="M266 150h72" marker-end="url(#of-head)"/><path class="o-x" d="M294 140l16 20m0-20-16 20"/><text class="o-lab m-strong" x="302" y="110" text-anchor="middle">no new</text><text class="o-lab m-strong" x="302" y="128" text-anchor="middle">invites</text></g>
+              <g class="pop" style="--k:1600ms">
+                <rect class="o-feed" x="372" y="40" width="64" height="212" rx="12"/><rect class="o-card" x="379" y="48" width="50" height="58" rx="7"/><rect class="o-gap" x="379" y="114" width="50" height="58" rx="7"/><text class="o-gap-t" x="404" y="147" text-anchor="middle">you</text><rect class="o-card" x="379" y="180" width="50" height="58" rx="7"/>
+                <rect class="o-feed" x="446" y="40" width="64" height="212" rx="12"/><rect class="o-card" x="453" y="48" width="50" height="58" rx="7"/><rect class="o-card" x="453" y="114" width="50" height="58" rx="7"/><rect class="o-gap" x="453" y="180" width="50" height="58" rx="7"/><text class="o-gap-t" x="478" y="213" text-anchor="middle">you</text>
+              </g>
+              <g class="pop" style="--k:1800ms"><text class="o-lab m-muted" x="150" y="292" text-anchor="middle">your orbit, full</text><text class="o-lab m-muted" x="441" y="292" text-anchor="middle">other people’s discover</text></g>
+            </svg>
+            <svg class="dg only-p" viewBox="0 44 340 241" aria-hidden="true">
+              <defs>
+                <linearGradient id="of-sil-p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fe3f7"/><stop offset=".55" stop-color="#c9b4f6"/><stop offset="1" stop-color="#f6b8d8"/></linearGradient>
+                <linearGradient id="of-feed-p" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#22bbe9"/><stop offset=".5" stop-color="#ae7bec"/><stop offset="1" stop-color="#f35263"/></linearGradient>
+                <marker id="of-head-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="m-head" d="M0 0L10 5L0 10z"/></marker>
+              </defs>
+              <circle class="o-ring draw" style="--k:0ms" pathLength="1" cx="105" cy="140" r="78"/>
+              <g class="pop" style="--k:150ms"><circle class="o-you" cx="105" cy="140" r="26"/><text class="o-you-t" x="105" y="145" text-anchor="middle">you</text></g>
+              <g class="pop" style="--k:500ms"><circle class="o-slot o-slot--p" cx="150.85" cy="76.9" r="15"/></g>
+              <g class="pop" style="--k:620ms"><circle class="o-slot o-slot--p" cx="179.18" cy="164.1" r="15"/></g>
+              <g class="pop" style="--k:740ms"><circle class="o-slot o-slot--p" cx="105" cy="218" r="15"/></g>
+              <g class="pop" style="--k:860ms"><circle class="o-slot o-slot--p" cx="30.82" cy="164.1" r="15"/></g>
+              <g class="pop" style="--k:980ms"><circle class="o-slot o-slot--p" cx="59.15" cy="76.9" r="15"/></g>
+              <g class="pop" style="--k:1300ms"><path class="m-ink" d="M192 140h42" marker-end="url(#of-head-p)"/><path class="o-x" d="M206 132l13 16m0-16-13 16"/><text class="o-lab m-strong" x="213" y="102" text-anchor="middle">no new</text><text class="o-lab m-strong" x="213" y="119" text-anchor="middle">invites</text></g>
+              <g class="pop" style="--k:1600ms">
+                <rect class="o-feed o-feed--p" x="246" y="50" width="42" height="176" rx="9"/><rect class="o-card" x="251" y="57" width="32" height="48" rx="5"/><rect class="o-gap" x="251" y="111" width="32" height="48" rx="5"/><text class="o-gap-t" x="267" y="139" text-anchor="middle">you</text><rect class="o-card" x="251" y="165" width="32" height="48" rx="5"/>
+                <rect class="o-feed o-feed--p" x="294" y="50" width="42" height="176" rx="9"/><rect class="o-card" x="299" y="57" width="32" height="48" rx="5"/><rect class="o-card" x="299" y="111" width="32" height="48" rx="5"/><rect class="o-gap" x="299" y="165" width="32" height="48" rx="5"/><text class="o-gap-t" x="315" y="193" text-anchor="middle">you</text>
+              </g>
+              <g class="pop" style="--k:1800ms"><text class="o-lab m-muted" x="105" y="264" text-anchor="middle">your orbit, full</text><text class="o-lab m-muted" x="291" y="255" text-anchor="middle">other people’s</text><text class="o-lab m-muted" x="291" y="273" text-anchor="middle">discover</text></g>
+            </svg>
+          </figure>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="endchat" aria-label="On screen 4">
+      <div class="stage"><div class="frame c-side">
+        <div class="copy">
+          <p class="label">On screen · 4 of 4</p>
+          <h2>Either person can end a chat.</h2>
+          <p class="lede">Only the person who ended it can resume it that day. Messages are text and emoji only, up to 500 characters.</p>
+        </div>
+        <div class="demo tile--tint-sand" style="--ar-l: 2.333; --ar-p: 1.14" data-stage="or-endchat" data-ss-wide data-wide data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide slide--dark" id="voice-line" aria-label="From the voice guide">
+      <div class="stage"><div class="frame c-close">
+        <div class="copy">
+          <p class="label">From the voice guide</p>
+          <p class="statement hang">“You’re not a name. You’re a Violet Lizard.”</p>
+          <p class="lede hang">“This app will not fix you. But it might feel nice for 24 hours.”</p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="voice" aria-label="Voice">
+      <div class="stage"><div class="frame c-wide">
+        <div class="copy">
+          <h2>I wrote a voice guide before the first screen.</h2>
+        </div>
+        <p class="lede">Inside the app, the copy is quieter. The guide asks for “one good line per screen” during onboarding.</p>
+        <div class="voice">
+          <div class="guide">
+            <p class="guide-kicker">Voice guide</p>
+            <ul class="guide-traits"><li>“bold and weird”</li><li>“emotionally available (but not mushy)”</li><li>“minimalist and suggestive”</li></ul>
+            <p class="guide-kicker">Words to avoid</p>
+            <p class="guide-avoid"><s>swipe</s><s>match</s><s>profile</s><s>algorithm</s></p>
+          </div>
+          <ul class="lines" aria-label="Lines in the app">
+            <li><b>welcome</b>See who’s out there.</li>
+            <li><b>selfie step</b>snap a picture of your face that would make your parents proud.</li>
+            <li><b>sign-in</b>we won’t store your number beyond today.</li>
+            <li><b>empty feed</b>there isn’t anyone around right now. check back later.</li>
+          </ul>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="screens" aria-label="The screens">
+      <div class="stage"><div class="frame c-mirror">
+        <div class="copy">
+          <h2>A gradient feed, white cards and two signal colors.</h2>
+          <p class="lede">Yellow is kept for the two moves that bring someone closer. Red marks the moves that push someone away.</p>
+          <p class="note">The animations in this deck are recreated from the current Figma design, with its sample profiles.</p>
+        </div>
+        <figure class="spec" role="img" aria-label="Orbit’s visual language: Discover sits on a gradient from cyan through violet to coral. Yellow accepts an invite or opens a chat. Red hides, cancels and reports. Messages you send sit in a purple gradient. The wordmark is a heavy serif; everything else is lowercase system type.">
+          <div class="spec-grad"><span>cyan</span><span>violet</span><span>coral</span></div>
+          <div class="spec-row">
+            <div class="spec-cell"><span class="ob ob--yellow">add to orbit</span><span class="ob ob--yellow ob--sm">open chat</span><p class="spec-cap"><b>Closer</b>accept an invite, open a chat</p></div>
+            <div class="spec-cell"><span class="ob ob--red">hide</span><span class="ob ob--line ob--sm">cancel</span><span class="ob ob--red ob--sm">report user</span><p class="spec-cap"><b>Away</b>hide, cancel, report</p></div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-cell"><span class="ob-bubble">how are you?</span><p class="spec-cap"><b>Sent messages</b>a purple gradient</p></div>
+            <div class="spec-cell"><span class="spec-sys">invite to my orbit</span><p class="spec-cap"><b>Type</b>lowercase system type; the wordmark is a heavy serif</p></div>
+          </div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="options" aria-label="Options considered">
+      <div class="stage"><div class="frame c-gallery">
+        <div class="copy">
+          <h2>Two places where I chose against the default.</h2>
+          <p class="lede">I worked through a decision checklist for each part of the app, with a recommended option for every item. Most items took the recommendation.</p>
+        </div>
+        <div class="gallery gallery--cards" style="--n: 2" role="list" aria-label="Two decisions, each with the recommended option dropped and the other chosen">
+          <figure class="pat" role="listitem"><div class="pat-card"><strong>Allow duplicate codenames</strong><span>The recommended option, and the simplest. Two people near each other could have had the same name.</span></div><b class="stamp">Dropped</b></figure>
+          <figure class="pat is-chosen" role="listitem"><div class="pat-card"><strong>Unique within 100&nbsp;miles</strong><span>A codename is regenerated until no one else nearby has it that day.</span></div><b class="stamp">Chosen</b></figure>
+          <figure class="pat" role="listitem"><div class="pat-card"><strong>Location optional</strong><span>The recommended option let people continue if they denied location.</span></div><b class="stamp">Dropped</b></figure>
+          <figure class="pat is-chosen" role="listitem"><div class="pat-card"><strong>Location required</strong><span>Discover is a feed of people nearby, ranked partly by distance, and it hides anyone without a location.</span></div><b class="stamp">Chosen</b></figure>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="beta" aria-label="The beta">
+      <div class="stage"><div class="frame c-stack">
+        <div class="copy">
+          <h2>It ran with fewer than 1,000 people in Atlanta, then ended.</h2>
+          <p class="lede">I don’t have numbers to report on retention, invitations or conversations.</p>
+        </div>
+        <figure class="seq" style="--n: 5" aria-label="From the concept documents to design and build with AI coding agents, a public beta in Atlanta, the end of the beta, and a rewrite on Next.js and Supabase that hasn’t launched. June 2025 to March 2026.">
+          <ol class="seq-steps">
+            <li>Concept documents<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
+            <li>Design and build, with AI coding agents<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
+            <li>Public beta in Atlanta<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
+            <li class="is-warm">The beta ends<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
+            <li class="is-switch">Rewrite on Next.js and Supabase, not launched</li>
+          </ol>
+          <span class="seq-wait seq-wait--plain">June 2025 – March 2026, from the first concept documents to the latest rewrite</span>
+        </figure>
+        <p class="keeps"><span class="keeps-lab">The rewrite keeps</span><span>the five-person orbit</span><span>the codenames</span><span>invitations with a message</span><span>the reset at local midnight</span></p>
+      </div></div>
+    </section>
+
+    <section class="slide slide--dark" id="end" aria-label="What the beta showed">
+      <div class="stage"><div class="frame c-close">
+        <div class="copy">
+          <p class="label">What the beta showed</p>
+          <p class="statement statement--long">The beta showed that the product could run with real people in one city. It didn’t show whether the five-person limit and the daily reset make dating better.</p>
+        </div>
+        <p class="links">
+          <a href="/work/orbit.html">Read the full case</a>
+          <a href="/work/price-adjustments.html">Next case · The Home Depot</a>
+          <a href="mailto:hello@aaronbenjamin.design">hello@aaronbenjamin.design</a>
+        </p>
+      </div></div>
+    </section>
+  </main>
+
+
+  <div class="deck-progress" aria-hidden="true"></div>
+  <div class="deck-nav">
+    <button type="button" data-go="-1" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+    <button type="button" data-go="1" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <script type="module" src="/assets/stage/mount-B_EfHjsV.js"></script>
+  <script src="/slides.js?v=1795907342" defer></script>
+</body>
+</html>

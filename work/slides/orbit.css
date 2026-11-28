@@ -1,0 +1,223 @@
+/* Orbit deck: pieces only this deck uses. The shared system is /slides.css.
+   Orbit's own language (the cyan → violet → coral gradient, yellow to bring someone closer, red to push them away,
+   white cards, lowercase system type, a heavy serif wordmark) appears only in product context: the press release's
+   masthead, the rule tokens, the dials' orbits, the in-app lines and the specimen. The stage and type stay the portfolio's. */
+.stage {
+  --or-grad: linear-gradient(168deg, #22bbe9 0%, #ae7bec 50%, #f35263 100%);
+  --or-cyan: #22bbe9; --or-violet: #ae7bec; --or-coral: #f35263;
+  --or-yellow: #efb435; --or-red: #e8455a; --or-warm: #fbefea;
+  --or-sys: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.or-wordmark { font-family: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight: 900; letter-spacing: -0.035em; line-height: 1; color: #fff; }
+
+/* Ledes avoid a one-word last line. */
+.stage .lede { text-wrap: pretty; }
+
+/* Quotes hang, so the words line up with the label above. */
+.stage .statement.hang, .stage .lede.hang { text-indent: -.42em; }
+
+/* 2 · The press release and FAQ as a document: an Orbit masthead, then its five problems. */
+.prfaq { margin: 0; align-self: center; justify-self: center; width: min(100%, calc(44 * var(--u))); border-radius: calc(1.4 * var(--u)); overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(20, 24, 28, .08), 0 14px 36px rgba(20, 24, 28, .12); }
+.prfaq-head { display: flex; align-items: baseline; justify-content: space-between; gap: calc(2 * var(--u)); padding: calc(2.2 * var(--u)) calc(2.8 * var(--u)) calc(2 * var(--u)); background: var(--or-grad); }
+.prfaq-head .or-wordmark { font-size: calc(4.4 * var(--u)); }
+.prfaq-kicker { font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+.stage .prfaq-list { display: grid; padding: calc(1 * var(--u)) calc(2.8 * var(--u)) calc(1.6 * var(--u)); counter-reset: pr; }
+.stage .prfaq-list li { counter-increment: pr; display: grid; grid-template-columns: calc(3 * var(--u)) 1fr; align-items: baseline; padding: calc(1.15 * var(--u)) 0; font-size: var(--t-lede); line-height: 1.3; color: var(--ink); }
+.prfaq-list li + li { border-top: 1px solid var(--rule); }
+.prfaq-list li::before { content: counter(pr); font-size: var(--t-small); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* 3 · The four rules as a typographic row: each an Orbit token, the rule set large, one line under it. */
+#rules .frame { grid-template-rows: auto auto; align-content: center; row-gap: calc(7 * var(--u)); }
+.rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(2.4 * var(--u)); }
+.stage .rules li { display: grid; grid-template-rows: calc(4.4 * var(--u)) auto auto; align-content: start; gap: calc(1.2 * var(--u)); padding-top: calc(1.8 * var(--u)); border-top: 2px solid var(--ink); color: var(--ink-2); }
+.rules strong { font-size: calc(3.6 * var(--u)); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; color: var(--ink); }
+.rule-tok { display: flex; align-items: center; font-family: var(--or-sys); }
+.tok-clock { display: inline-flex; align-items: center; padding: calc(.5 * var(--u)) calc(1.1 * var(--u)); border-radius: 4px; box-shadow: inset 0 0 0 1px #dedede, 0 2px 6px rgba(0, 0, 0, .05); font-size: calc(2 * var(--u)); line-height: 1.1; color: #333; font-variant-numeric: tabular-nums; }
+.tok-clock i { font-style: normal; padding: 0 1px; animation: or-tick 1s steps(1, end) infinite; }
+@keyframes or-tick { 50% { opacity: .2; } }
+.tok-slots { display: flex; gap: calc(.7 * var(--u)); }
+.tok-slots i { width: calc(2.6 * var(--u)); height: calc(2.6 * var(--u)); border-radius: 50%; background: #f4f4f5; box-shadow: inset 0 0 6px rgba(0, 0, 0, .08), inset 0 0 2px rgba(0, 0, 0, .16); }
+.tok-slots i::after { content: ""; display: block; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(160deg, #9fe3f7 0%, #c9b4f6 55%, #f6b8d8 100%); }
+.tok-name { padding: calc(.6 * var(--u)) calc(1.4 * var(--u)); border-radius: 99px; background: var(--or-grad); color: #fff; font-size: calc(1.7 * var(--u)); font-weight: 600; line-height: 1.1; }
+.tok-msg { display: inline-flex; align-items: center; gap: calc(.7 * var(--u)); padding: calc(.7 * var(--u)) calc(1.2 * var(--u)); border-radius: calc(.8 * var(--u)); background: var(--or-warm); box-shadow: inset 0 1.5px 0 var(--or-yellow); font-size: calc(1.35 * var(--u)); line-height: 1.1; color: #333; white-space: nowrap; }
+.tok-msg svg { flex: none; width: calc(1.6 * var(--u)); height: calc(1.6 * var(--u)); fill: none; stroke: #555; stroke-width: 1.6; stroke-linejoin: round; }
+
+/* 4 · Two 24-hour dials, three people as concentric orbits in the feed's colours. Press release: each full day starts
+   at that person's sign-up. Build: every arc runs to the same midnight, drawn last as one line through all three. */
+.dials { --d: 160ms; margin: 0; align-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: calc(3 * var(--u)); }
+.dial { display: grid; align-content: start; gap: calc(1.2 * var(--u)); justify-items: center; }
+.dial .dg { width: min(100%, calc(25 * var(--u))); }
+.dial .dg text { font-size: 15px; }
+.d-track { fill: none; stroke: #ececf0; stroke-width: 2; }
+.d-tick { fill: none; stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 3 4; }
+.d-arc { fill: none; stroke-width: 8; stroke-linecap: round; }
+.d-arc--c { stroke: var(--or-cyan); } .d-arc--v { stroke: var(--or-violet); } .d-arc--r { stroke: var(--or-coral); }
+.d-dot { stroke: #fff; stroke-width: 3; }
+.d-dot--c { fill: var(--or-cyan); } .d-dot--v { fill: var(--or-violet); } .d-dot--r { fill: var(--or-coral); }
+.d-reset { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.stage .dial-cap { display: grid; gap: calc(.4 * var(--u)); text-align: center; font-size: var(--t-body); line-height: 1.35; color: var(--ink-2); }
+.dial-cap b { font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.dial--build .dial-cap b { color: var(--ink); }
+
+/* 7 · Both sides of a full orbit: the demo (your list) beside a drawn orbit (everyone else's feeds). */
+.pair { --hd: calc(27 * var(--u)); display: grid; grid-template-columns: calc(var(--hd) * 1.133) minmax(0, 1fr); gap: calc(4 * var(--u)); align-items: start; align-self: center; }
+.pair-side { display: grid; gap: calc(1.2 * var(--u)); margin: 0; min-width: 0; }
+.stage .pair-cap { font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pair .demo { --hb: var(--hd); justify-self: start; }
+.orbitfig .dg { width: auto; height: var(--hd); max-width: 100%; justify-self: start; }
+.orbitfig { --d: 420ms; }
+.o-ring { fill: none; stroke: #d4d4d8; stroke-width: 2; }
+.o-you { fill: var(--ink); }
+.dg .o-you-t { fill: #fff; font-size: 16px; }
+.o-slot { fill: url(#of-sil); stroke: #fff; stroke-width: 3; }
+.o-slot--p { fill: url(#of-sil-p); }  /* each drawing uses its own gradients: a hidden SVG's defs don't paint */
+.o-x { fill: none; stroke: var(--or-red); stroke-width: 3.5; stroke-linecap: round; }
+.o-feed { fill: url(#of-feed); }
+.o-feed--p { fill: url(#of-feed-p); }
+.o-card { fill: #fff; }
+.o-gap { fill: rgba(255, 255, 255, .16); stroke: #fff; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.dg .o-gap-t { fill: #fff; font-size: 13px; }
+.dg .o-lab { font-size: 15px; }
+
+/* 10 · The voice guide beside the quieter lines it led to in the app (white cards on the feed gradient). */
+#voice .copy { grid-column: 1 / 8; }
+#voice .lede { grid-column: 8 / -1; }
+#voice h2 { max-width: 22ch; }
+.voice { display: grid; grid-template-columns: 5fr 7fr; gap: calc(2 * var(--u)); align-self: center; }
+.guide { display: grid; align-content: start; gap: calc(1.2 * var(--u)); padding: calc(2.4 * var(--u)) calc(2.6 * var(--u)); border-radius: calc(1.6 * var(--u)); box-shadow: inset 0 0 0 1px var(--rule); }
+.stage .guide-kicker { font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.guide-traits { display: grid; gap: calc(.5 * var(--u)); margin-bottom: calc(1.2 * var(--u)) !important; }
+.stage .guide-traits li { font-size: var(--t-lede); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; color: var(--ink); }
+.stage .guide-avoid { display: flex; flex-wrap: wrap; gap: calc(.8 * var(--u)); }
+.guide-avoid s { padding: calc(.35 * var(--u)) calc(1 * var(--u)); border-radius: calc(.6 * var(--u)); background: var(--paper-2); font-size: var(--t-body); color: var(--muted); text-decoration-color: var(--or-red); text-decoration-thickness: 2px; }
+.stage .lines { display: grid; grid-template-columns: 1fr 1fr; gap: calc(1.6 * var(--u)); padding: calc(2.4 * var(--u)); border-radius: calc(1.6 * var(--u)); background: var(--or-grad); }
+.stage .lines li { display: grid; align-content: start; gap: calc(.6 * var(--u)); padding: calc(1.4 * var(--u)) calc(1.6 * var(--u)) calc(1.6 * var(--u)); border-radius: calc(1 * var(--u)); background: #fff; box-shadow: 0 0 4px rgba(0, 0, 0, .08); font-family: var(--or-sys); font-size: var(--t-lede); line-height: 1.3; color: #333; }
+.lines b { font-family: var(--sans); font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* 11 · A specimen of the visual language: the gradient with the wordmark, the two signals as real Orbit
+   buttons, the sent-message purple and the type. */
+.spec { --d: 140ms; margin: 0; align-self: center; display: grid; gap: calc(2.4 * var(--u)); padding: calc(2.6 * var(--u)); border-radius: calc(1.6 * var(--u)); box-shadow: inset 0 0 0 1px var(--rule); }
+.spec-grad { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; height: calc(11 * var(--u)); padding: calc(1.2 * var(--u)) calc(1.6 * var(--u)); box-sizing: border-box; border-radius: calc(1 * var(--u)); background: var(--or-grad); }
+.spec-grad::before { content: "orbit"; position: absolute; left: 50%; top: 42%; translate: -50% -50%; font-family: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight: 900; letter-spacing: -0.035em; font-size: calc(5 * var(--u)); line-height: 1; color: #fff; }
+.spec-grad span { font-size: var(--t-small); font-weight: 600; color: #fff; }
+.spec-grad span:nth-child(2) { text-align: center; } .spec-grad span:nth-child(3) { text-align: right; }
+.spec-row { display: grid; grid-template-columns: 1fr 1fr; gap: calc(2.4 * var(--u)); }
+.spec-cell { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: calc(.8 * var(--u)) calc(1 * var(--u)); }
+.stage .spec-cap { flex-basis: 100%; display: grid; gap: calc(.2 * var(--u)); margin-top: calc(.4 * var(--u)); font-size: var(--t-small); line-height: 1.35; color: var(--ink-2); }
+.spec-cap b { font-size: var(--t-body); font-weight: 600; color: var(--ink); }
+.ob { display: inline-flex; align-items: center; justify-content: center; height: calc(4.2 * var(--u)); padding: 0 calc(2 * var(--u)); box-sizing: border-box; border-radius: calc(1 * var(--u)); font-family: var(--or-sys); font-size: calc(1.5 * var(--u)); font-weight: 600; white-space: nowrap; }
+.ob--yellow { background: var(--or-yellow); color: #3a2a06; }
+.ob--red { padding: 0 calc(.6 * var(--u)); color: var(--or-red); }
+.ob--line { background: #fff; box-shadow: inset 0 0 0 1px #e4e4e7; color: var(--or-red); }
+.ob--sm { height: calc(3.2 * var(--u)); padding: 0 calc(1.2 * var(--u)); border-radius: calc(.4 * var(--u)); font-size: calc(1.25 * var(--u)); }
+.ob--red.ob--sm { padding: 0 calc(.6 * var(--u)); }
+.ob-bubble { padding: calc(.9 * var(--u)) calc(1.8 * var(--u)); border-radius: calc(1 * var(--u)); background: linear-gradient(135deg, #c084fc 0%, #a855f7 100%); color: #fff; font-family: var(--or-sys); font-size: calc(1.5 * var(--u)); line-height: 1.3; }
+.spec-sys { font-family: var(--or-sys); font-size: calc(1.7 * var(--u)); font-weight: 600; color: #333; }
+
+/* 11 · A wider copy column, so the headline sets in three lines. */
+#screens .copy { grid-column: 8 / -1; }
+#screens .spec { grid-column: 1 / 8; }
+
+/* 12 · Options: two rows of a dropped recommendation and the choice; a wider copy column for the headline. */
+.c-gallery .gallery--cards { align-self: center; }
+#options .copy { grid-column: 1 / 6; }
+#options .gallery { grid-column: 6 / -1; row-gap: calc(4 * var(--u)); }
+
+/* 13 · The beta: a wider headline, and what the rewrite keeps as chips under the flow. */
+#beta h2 { max-width: 24ch; }
+#beta .copy { grid-column: 1 / 11; }
+.c-stack:has(.keeps) { row-gap: calc(3.4 * var(--u)); }
+.stage .keeps { display: flex; flex-wrap: wrap; align-items: center; gap: calc(.8 * var(--u)) calc(1 * var(--u)); margin-top: calc(-1 * var(--u)); }
+.keeps-lab { margin-right: calc(.6 * var(--u)); font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.keeps span:not(.keeps-lab) { padding: calc(.5 * var(--u)) calc(1.2 * var(--u)); border-radius: 99px; box-shadow: inset 0 0 0 1px var(--rule); font-size: var(--t-small); color: var(--ink-2); }
+
+/* Motion for this deck's pieces, in reading order. */
+.stage :is(.prfaq, .prfaq-list li, .rules li, .dial-cap, .pair-side, .guide, .lines li, .spec > *, .keeps) {
+  transition: opacity 500ms var(--ease) var(--d, 0ms), transform 600ms var(--ease) var(--d, 0ms);
+  .deck-ready .slide:not(.is-in) & { opacity: 0; transform: translateY(var(--rise, 8px)); }
+}
+.stage .prfaq { --d: 140ms; --rise: 16px; }
+.stage .prfaq-list li { --rise: 6px; --d: calc(520ms + var(--i, 0) * 120ms); }
+.prfaq-list li:nth-child(2), .lines li:nth-child(2) { --i: 1; } .prfaq-list li:nth-child(3), .lines li:nth-child(3) { --i: 2; }
+.prfaq-list li:nth-child(4), .lines li:nth-child(4) { --i: 3; } .prfaq-list li:nth-child(5) { --i: 4; }
+/* Rules land one by one at a reading beat; the five slots then fill in turn, the clock's colon ticks. */
+.stage .rules li { --d: calc(240ms + var(--i, 0) * 260ms); --rise: 12px; }
+.rules li:nth-child(2) { --i: 1; } .rules li:nth-child(3) { --i: 2; } .rules li:nth-child(4) { --i: 3; }
+.tok-slots i::after { transition: transform 360ms cubic-bezier(.34, 1.56, .64, 1) var(--f, 0ms), opacity 200ms ease var(--f, 0ms); }
+.deck-ready .slide:not(.is-in) .tok-slots i::after { transform: scale(.4); opacity: 0; }
+.tok-slots i:nth-child(1) { --f: 900ms; } .tok-slots i:nth-child(2) { --f: 1020ms; } .tok-slots i:nth-child(3) { --f: 1140ms; }
+.tok-slots i:nth-child(4) { --f: 1260ms; } .tok-slots i:nth-child(5) { --f: 1380ms; }
+.stage .dial-cap { --rise: 0px; } .stage .dial:first-child .dial-cap { --d: 700ms; } .stage .dial--build .dial-cap { --d: 1600ms; }
+.dial--build { --d: 160ms; }
+.stage .pair-side:first-child { --d: 160ms; --rise: 16px; } .stage .pair-side.orbitfig { --d: 420ms; --rise: 0px; }
+.stage .guide { --d: 160ms; --rise: 16px; }
+.stage .lines li { --d: calc(520ms + var(--i, 0) * 160ms); }
+.stage .spec > * { --rise: 10px; } .stage .spec > :nth-child(1) { --d: 160ms; } .stage .spec > :nth-child(2) { --d: 420ms; } .stage .spec > :nth-child(3) { --d: 620ms; }
+.stage .keeps { --d: 1500ms; }
+@media (prefers-reduced-motion: reduce) {
+  .tok-clock i { animation: none; }
+  .tok-slots i::after { transition-delay: 0ms !important; }
+  .deck-ready .slide .tok-slots i::after { transform: none !important; opacity: 1 !important; }
+}
+
+/* ---------- Phone portrait: the 9:16 stage ---------- */
+@media (orientation: portrait) and (max-width: 700px) {
+  #start .demo { --hb: 82cqw; }
+  .prfaq { width: 100%; }
+  .prfaq-head { padding: 4cqw 4.4cqw 3.6cqw; }
+  .prfaq-head .or-wordmark { font-size: 9cqw; }
+  .prfaq-list { padding: 1cqw 4.4cqw 2.6cqw; }
+  .stage .prfaq-list li { grid-template-columns: 6cqw 1fr; padding: 2.2cqw 0; font-size: var(--t-body); }
+
+  .rules { grid-template-columns: minmax(0, 1fr); gap: 3.6cqw; }
+  .stage .rules li { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 3cqw; row-gap: 1cqw; padding-top: 3cqw; font-size: var(--t-small); }
+  .rule-tok { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+  .rules strong { grid-column: 1; grid-row: 1; font-size: 6cqw; }
+  .rules li > span:last-child { grid-column: 1; grid-row: 2; }
+  .tok-clock { font-size: 4.2cqw; padding: 1cqw 2.2cqw; }
+  .tok-slots { gap: 1.2cqw; } .tok-slots i { width: 4.6cqw; height: 4.6cqw; }
+  .tok-name { font-size: 3.6cqw; padding: 1.2cqw 2.8cqw; }
+  .tok-msg { font-size: 3cqw; padding: 1.4cqw 2.2cqw; gap: 1.4cqw; }
+  .tok-msg svg { width: 3.4cqw; height: 3.4cqw; }
+
+  .dials { gap: 4cqw; }
+  .dial .dg { width: 100%; }
+  .stage .dial-cap { font-size: var(--t-small); }
+
+  #rules .frame { row-gap: 7cqw; }
+  .pair { --hd: 52cqw; grid-template-columns: minmax(0, 1fr); gap: 5cqw; }
+  .pair .demo { justify-self: stretch; }
+  .orbitfig .dg { width: 100%; height: auto; }
+  .dg .o-lab { font-size: 14px; }
+  #five .lede { display: none; }  /* the two captions and the drawing carry it on the phone */
+
+  #voice .lede { display: none; }
+  .voice { grid-template-columns: minmax(0, 1fr); gap: 4cqw; }
+  .guide { padding: 4cqw; gap: 2cqw; }
+  .stage .guide-traits li { font-size: var(--t-body); }
+  .guide-traits { margin-bottom: 1cqw !important; }
+  .guide-avoid s { font-size: var(--t-small); }
+  .lines { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4cqw; padding: 3cqw; border-radius: 3cqw; }
+  .stage .lines li { padding: 2.4cqw 2.8cqw 2.8cqw; border-radius: 2cqw; font-size: var(--t-small); gap: 1cqw; }
+  .lines b { font-size: 2.6cqw; }
+
+  .spec { padding: 4cqw; gap: 4cqw; }
+  .spec-grad { height: 22cqw; padding: 2.4cqw 3cqw; }
+  .spec-grad::before { font-size: 10cqw; }
+  .spec-row { gap: 4cqw; }
+  .ob { height: 8cqw; padding: 0 3.4cqw; font-size: 3.4cqw; border-radius: 2cqw; }
+  .ob--sm { height: 6.6cqw; padding: 0 2.4cqw; font-size: 2.9cqw; border-radius: 1cqw; }
+  .ob--red, .ob--red.ob--sm { padding: 0 1cqw; }
+  .ob-bubble { font-size: 3.4cqw; padding: 2cqw 3.6cqw; border-radius: 2cqw; }
+  .spec-sys { font-size: 3.6cqw; }
+  .spec-cap b { font-size: var(--t-small); }
+  #screens .note { display: none; }
+
+  #options .lede { display: none; }  /* the headline carries it; the cards need the room */
+  #options .gallery { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 8cqw 3cqw; }  /* rows fit their cards (the shared phone gallery fixes them at 36cqw) */
+  .c-gallery .pat-card span { font-size: 3cqw; }
+  .c-gallery .pat-card strong { font-size: var(--t-body); }
+
+  #beta .seq { grid-template-columns: 0 minmax(0, 1fr); column-gap: 0; }  /* no app brackets here, so no bracket column */
+  #beta .keeps { display: none; }  /* supplementary; the flow already ends on the rewrite */
+}
