@@ -1,6 +1,6 @@
 /* Dispatch tile: one order card that stays put; the lane strip and the next action change. */
 .gb .ss-stage { overflow: hidden; }
-.gb-panel { left: 24px; top: 22px; width: 652px; height: auto; padding: 0 22px 22px; }
+.gb-panel { left: 24px; top: 28px; width: 652px; height: auto; padding: 0 22px 22px; }
 .gb .ss-stage[data-layout='compact'] .gb-panel { left: 12px; width: 318px; padding: 0 14px; }
 .gb-lanes { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); height: 52px; border-bottom: 1px solid var(--gl-line); }
 .gb-lane { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--gl-mute); transition: color .3s var(--ease); }
@@ -9,7 +9,8 @@
 .gb-lane[data-on] i { background: var(--gl-jade-bg); color: var(--gl-jade-d); }
 .gb-ind { position: absolute; left: 0; bottom: -1px; width: 25%; height: 2px; background: var(--gl-jade); transition: transform .5s var(--ease); }
 .gb .ss-stage[data-layout='compact'] .gb-lane { font-size: 12px; gap: 3px; }
-.gb .ss-stage[data-layout='compact'] .gb-lane i { min-width: 16px; height: 16px; font-size: 11px; }
+.gb .ss-stage[data-layout='compact'] .gb-lane { white-space: nowrap; }
+.gb .ss-stage[data-layout='compact'] .gb-lane i { display: none; }  /* four lane names fit a phone width; the counts don't */
 .gb-card { will-change: transform; margin-top: 22px; padding: 18px 20px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--gl-line); background: #fff; transition: opacity .35s var(--ease), transform .45s var(--ease); }
 .gb-card[data-out] { opacity: 0; transform: translateX(24px); }
 .gb-top { display: flex; justify-content: space-between; font-size: 16px; font-variant-numeric: tabular-nums; }
@@ -24,3 +25,9 @@
 .gb-stack--c { justify-items: center; }
 .gb-stack > * { grid-area: 1 / 1; opacity: 0; transform: translateY(4px); transition: opacity .25s var(--ease), transform .35s var(--ease); }
 .gb-stack > [data-on] { opacity: 1; transform: none; transition-delay: .12s; }
+/* Phone width: the countdown badge and the next action don't fit side by side, so the action takes its own row. */
+.gb .ss-stage[data-layout='compact'] .gb-panel { top: 16px; padding: 0 14px 14px; }
+.gb .ss-stage[data-layout='compact'] .gb-lanes { height: 44px; }
+.gb .ss-stage[data-layout='compact'] .gb-card { margin-top: 16px; padding: 16px; }
+.gb .ss-stage[data-layout='compact'] .gb-foot { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 12px; }
+.gb .ss-stage[data-layout='compact'] .gb-next { width: 100%; }

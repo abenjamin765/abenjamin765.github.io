@@ -71,7 +71,7 @@ export default function GlHero() {
     <Stage<S>
       width={960}
       height={480}
-      compact={{ below: 640, width: 358, height: 596 }}
+      compact={{ below: 640, width: 358, height: 616 }}
       initial={initial}
       poster={poster}
       script={script}
