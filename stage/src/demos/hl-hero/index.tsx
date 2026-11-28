@@ -29,7 +29,7 @@ const cols = (adv: boolean): number[][] => [[5], adv ? [2] : [4, 2], adv ? [4, 1
 
 const GEO: Record<Layout, { cw: number; gap: number; ch: number; step: number; show: number[]; rest: { x: number; y: number }; tab: string }> = {
   wide: { cw: 196, gap: 16, ch: 92, step: 104, show: [0, 1, 2, 3], rest: { x: 770, y: 400 }, tab: '' },
-  compact: { cw: 146, gap: 10, ch: 78, step: 88, show: [1, 2], rest: { x: 300, y: 240 }, tab: '' },
+  compact: { cw: 146, gap: 10, ch: 88, step: 98, show: [1, 2], rest: { x: 300, y: 240 }, tab: '' },
 }
 
 async function script(a: Act<S>) {

@@ -8,7 +8,7 @@ import '../hl-hero/tile.css'
 // next round and the chips roll back.
 type S = { at: number; t1: boolean; t2: boolean }
 const ROWS = [['Priya', 'ret'], ['Sam', 'new'], ['Lee', 'new']] as const
-const Y = [14, 84, 154]
+const Y = [26, 106, 186]
 
 async function script(a: Act<S>) {
   await a.wait(900)
@@ -37,11 +37,11 @@ export default function HlMentors() {
             const ok = (i === 1 && s.t1) || (i === 2 && s.t2)
             return (
               <div key={n}>
-                {i > 0 && <div className="hm-sep" style={{ top: Y[i] - 7 }} />}
+                {i > 0 && <div className="hm-sep" style={{ top: Y[i] - 12 }} />}
                 <div className="hm-row" style={{ top: Y[i] }}>
-                  <span className="hl-av">{n[0]}</span><span className="nm">{n}</span>
-                  <span className="hm-chip" data-k={ok ? 'ok' : k}>{ok ? 'Trained' : k === 'ret' ? 'Returning' : 'New mentor'}</span>
-                  <span style={{ width: 82 }} />
+                  <span className="hl-av">{n[0]}</span>
+                  <span className="nm">{n}<span className="hm-chip" data-k={ok ? 'ok' : k}>{ok ? 'Trained' : k === 'ret' ? 'Returning' : 'New mentor'}</span></span>
+                  <span className="hm-slot" />
                 </div>
               </div>
             )

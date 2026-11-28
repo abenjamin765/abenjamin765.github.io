@@ -1,0 +1,181 @@
+/* UX MEOW at The Home Depot deck: pieces only this deck uses. The shared system is /slides.css. */
+
+/* ---------- Three groups converge into one program ----------
+   Each group sits in an equal third of the column (inset by margin), so the centres are exactly 1/6, 1/2 and 5/6.
+   The bracket's top and bottom edges sit at 1/6 and 5/6, and the middle line at 1/2, so they land on the box centres
+   at any size. The program box is centred, so the arrow lands on its middle. */
+.c-wide:has(.merge) { row-gap: calc(4 * var(--u)); }
+#problem .copy { grid-column: 1 / 8; }
+#problem .lede { grid-column: 8 / -1; }
+#problem h2 { max-width: 22ch; }
+.merge { --d: 160ms; margin: 0; align-self: center; display: grid; grid-template-columns: calc(42 * var(--u)) calc(9 * var(--u)) minmax(0, 1fr); }
+.merge-in { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); }
+.stage .merge-in li { display: grid; align-content: center; gap: calc(.3 * var(--u)); margin-block: calc(.7 * var(--u)); padding: calc(1.3 * var(--u)) calc(2 * var(--u)); border: 1.5px solid var(--ink); border-radius: calc(1 * var(--u)); background: var(--paper); line-height: 1.3; }
+.merge-in strong { font-size: var(--t-lede); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.merge-in span { font-size: var(--t-body); color: var(--ink-2); }
+.merge-join { position: relative; }
+.merge-join::before { content: ""; position: absolute; left: 0; width: 50%; top: 16.667%; bottom: 16.667%; border: 2px solid var(--ink); border-left: 0; border-radius: 0 calc(1.4 * var(--u)) calc(1.4 * var(--u)) 0; }
+.merge-join::after { content: ""; position: absolute; left: 0; right: calc(.3 * var(--u)); top: 50%; border-top: 2px solid var(--ink); translate: 0 -1px; }
+.merge-join i { position: absolute; right: calc(.3 * var(--u)); top: 50%; width: calc(1.2 * var(--u)); height: calc(1.2 * var(--u)); border: solid var(--ink); border-width: 2px 2px 0 0; translate: 0 -50%; rotate: 45deg; box-sizing: border-box; }
+.merge-out { align-self: center; display: grid; gap: calc(.8 * var(--u)); padding: calc(2.6 * var(--u)) calc(2.6 * var(--u)) calc(2.8 * var(--u)); border-radius: calc(1.4 * var(--u)); background: #fdeee3; box-shadow: inset 0 0 0 2px #c2410c; }
+.merge-out strong { font-size: calc(3.2 * var(--u)); font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: #9a3412; }
+.merge-out span { font-size: var(--t-lede); line-height: 1.3; color: #9a3d0c; }
+
+/* ---------- The mark, as an artifact ----------
+   ux-meow.png has an opaque grey-to-white gradient baked in, so it's framed like a capture rather than set on white.
+   Cropped to the drawing (x 330–1300, y 110–1010 of 1600×1066) as a background, so nothing hidden pokes past the stage. */
+.cat { box-sizing: border-box; aspect-ratio: 970 / 900; height: calc(42 * var(--u)); width: auto; max-width: 100%; max-height: none; outline: 1px solid var(--rule); outline-offset: -1px;
+  background: #fff url(/newsite/img/story/responsive/ux-meow.png-1600.webp) no-repeat 52.38% 66.2% / 164.95% auto; }
+
+/* ---------- The first cohort: three unit rows (no mapping of people into teams; the case gives only the totals) ---------- */
+.cohort { --d: 160ms; margin: 0; align-self: center; display: grid; gap: calc(3.2 * var(--u)); }
+.stage .co-key { display: flex; align-items: baseline; gap: calc(1 * var(--u)); font-size: var(--t-lede); color: var(--ink-2); }
+.co-key b { font-size: calc(4.4 * var(--u)); font-weight: 600; letter-spacing: -0.035em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.co-units { display: flex; gap: calc(.6 * var(--u)); margin-top: calc(1.2 * var(--u)); }
+/* A person: head and shoulders. Interns in Home Depot orange, mentors in ink. */
+.co-units i { position: relative; flex: none; width: calc(2.3 * var(--u)); height: calc(3 * var(--u)); color: #c2410c; }
+.co-units i::before { content: ""; position: absolute; left: 50%; top: 0; width: calc(1.25 * var(--u)); height: calc(1.25 * var(--u)); translate: -50% 0; border-radius: 50%; background: currentColor; }
+.co-units i::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(1.45 * var(--u)); border-radius: calc(1.2 * var(--u)) calc(1.2 * var(--u)) calc(.3 * var(--u)) calc(.3 * var(--u)); background: currentColor; }
+.co-row--mentors .co-units i { color: var(--ink); }
+/* A team: a rounded tile. */
+.co-row--teams .co-units i { width: calc(5.2 * var(--u)); border-radius: calc(.8 * var(--u)); box-shadow: inset 0 0 0 2px var(--ink); background: var(--paper-2); }
+.co-row--teams .co-units i::before, .co-row--teams .co-units i::after { content: none; }
+
+/* ---------- How a cohort ran: a track ----------
+   Four equal columns, so the share-out dot sits at exactly 50% (the case says "at the midpoint"). Events are dots,
+   stretches of work are bars. No durations: the case gives none. Check-ins run under the whole span. */
+#practice .copy { grid-column: 1 / 8; }
+#practice .lede { grid-column: 8 / -1; }
+#practice h2 { max-width: 20ch; }
+.run { margin: 0; align-self: center; display: grid; row-gap: calc(3 * var(--u)); }
+.run-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stage .run-step { position: relative; display: grid; align-content: start; gap: calc(.6 * var(--u)); padding: calc(4 * var(--u)) calc(2.4 * var(--u)) 0 0; color: var(--ink-2); line-height: 1.35; }
+.run-step strong { font-size: var(--t-lede); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.run-step span { font-size: var(--t-body); }
+/* The rail: a thin line through events, a thick bar through work. */
+.run-step::before { content: ""; position: absolute; left: 0; right: 0; top: calc(1.2 * var(--u)); height: 2px; translate: 0 -50%; background: var(--ink); }
+.run-step:not(.is-event)::before { left: calc(.6 * var(--u)); right: calc(.6 * var(--u)); height: calc(1 * var(--u)); border-radius: calc(.5 * var(--u)); background: #f3b48a; }
+.run-step.is-event::after { content: ""; position: absolute; left: 0; top: calc(1.2 * var(--u)); width: calc(2.4 * var(--u)); height: calc(2.4 * var(--u)); translate: 0 -50%; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 calc(.5 * var(--u)) var(--paper); }
+.run-step.is-last::after { content: ""; position: absolute; right: 0; top: calc(1.2 * var(--u)); width: 2px; height: calc(2.4 * var(--u)); translate: 0 -50%; background: var(--ink); }
+.run-checkins { display: flex; align-items: center; gap: calc(2 * var(--u)); padding: calc(1.4 * var(--u)) calc(2 * var(--u)); border-radius: calc(1 * var(--u)); background: var(--paper-2); }
+.run-checkins strong { flex: none; font-size: var(--t-body); font-weight: 600; color: var(--ink); }
+.run-checkins ul { display: flex; flex-wrap: wrap; gap: calc(.7 * var(--u)); }
+.stage .run-checkins li { padding: calc(.35 * var(--u)) calc(1 * var(--u)); border-radius: 99px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); font-size: var(--t-small); line-height: 1.3; color: var(--ink-2); white-space: nowrap; }
+
+/* ---------- Tenets: research to rollout, with the one tenet the case quotes set as type ---------- */
+.c-stack:has(.tenet-flow) { row-gap: calc(3.4 * var(--u)); }
+.tenet-flow .seq-steps li::before { margin-bottom: calc(.2 * var(--u)); }
+.stage .tenet-flow .seq-steps li { gap: calc(.5 * var(--u)); }
+.tenet-flow li strong { font-size: var(--t-lede); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); }
+.tenet-flow li > span { font-size: var(--t-body); font-weight: 400; line-height: 1.35; color: var(--ink-2); }
+.stage .tenet-flow .seq-steps .is-tenet { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.tenet-flow .is-tenet::before { color: #a1a1aa; }
+.stage .tenet-flow .is-tenet .tenet-kicker { font-size: var(--t-small); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #a1a1aa; }
+.stage .tenet-flow .is-tenet .tenet-lead { margin-top: calc(.4 * var(--u)); font-size: var(--t-body); font-weight: 500; color: #e4e4e7; }
+.tenet-flow .is-tenet .tenet-word { font-size: calc(3 * var(--u)); font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: #fff; }
+.stage .tenet-flow .is-tenet .tenet-note { font-size: var(--t-small); color: #a1a1aa; }
+.tenet-flow .seq-wait { font-size: var(--t-body); }
+
+/* Ledes and notes break without orphans. */
+.stage :is(.lede, .note) { text-wrap: pretty; }
+.stage .seq-wait { text-wrap: balance; }
+#tenets .lede { max-width: 48ch; }
+/* The hero board bleeds off the bottom of its canvas by design; fade it out there so the card's shadow doesn't end on a hard line. */
+#start .demo { -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 99%); mask-image: linear-gradient(to bottom, #000 84%, transparent 99%); }
+
+/* ---------- Motion for this deck's pieces ---------- */
+.stage :is(.merge-in li, .merge-out, .cat, .co-key, .run-step strong, .run-step span, .run-checkins) {
+  transition: opacity 500ms var(--ease) var(--d, 0ms), transform 600ms var(--ease) var(--d, 0ms);
+  .deck-ready .slide:not(.is-in) & { opacity: 0; transform: translateY(var(--rise, 8px)) scale(var(--from, 1)); }
+}
+.stage .merge-in li:nth-child(1) { --d: 180ms; } .stage .merge-in li:nth-child(2) { --d: 300ms; } .stage .merge-in li:nth-child(3) { --d: 420ms; }
+.merge-join::before, .merge-join::after, .merge-join i { transition: clip-path 650ms var(--ease) 750ms; }
+.merge-join::after { transition-delay: 1050ms; } .merge-join i { transition: opacity 200ms ease 1450ms; }
+.deck-ready .slide:not(.is-in) .merge-join::before, .deck-ready .slide:not(.is-in) .merge-join::after { clip-path: inset(0 100% 0 0); }
+.deck-ready .slide:not(.is-in) .merge-join i { opacity: 0; }
+.stage .merge-out { --d: 1500ms; --rise: 0px; --from: .94; }
+.stage .cat { --d: 140ms; --rise: 24px; --from: .98; }
+/* Cohort rows in turn; within a row, units pop one after another. */
+.stage .co-key { --rise: 0px; }
+.co-row:nth-child(1) { --row: 250ms; } .co-row:nth-child(2) { --row: 950ms; } .co-row:nth-child(3) { --row: 1650ms; }
+.stage .co-row .co-key { --d: var(--row); }
+.co-units i { transition: opacity 260ms ease calc(var(--row) + 150ms + var(--i) * 40ms), transform 420ms cubic-bezier(.34, 1.56, .64, 1) calc(var(--row) + 150ms + var(--i) * 40ms); }
+.deck-ready .slide:not(.is-in) .co-units i { opacity: 0; transform: translateY(6px) scale(.7); }
+/* The track builds left to right at a reading beat; then the check-ins band runs under it. */
+.run-step:nth-child(1) { --s: 200ms; } .run-step:nth-child(2) { --s: 650ms; } .run-step:nth-child(3) { --s: 1100ms; } .run-step:nth-child(4) { --s: 1550ms; }
+.stage .run-step :is(strong, span) { --d: calc(var(--s) + 150ms); }
+.stage .run-step span { --d: calc(var(--s) + 230ms); }
+.run-step::before { transition: clip-path 500ms var(--ease) var(--s); }
+.run-step::after { transition: opacity 250ms ease var(--s), scale 350ms cubic-bezier(.34, 1.56, .64, 1) var(--s); }
+.deck-ready .slide:not(.is-in) .run-step::before { clip-path: inset(0 100% 0 0); }
+.deck-ready .slide:not(.is-in) .run-step::after { opacity: 0; scale: .4; }
+.stage .run-checkins { --d: 2100ms; --rise: 0px; transition: opacity 300ms ease var(--d), clip-path 900ms var(--ease) var(--d); }
+.deck-ready .slide:not(.is-in) .run-checkins { clip-path: inset(0 100% 0 0); }
+/* A wipe needs an interpolable end state: clip-path can't animate from inset() to none, so it would jump. inset(0) is the shown state.
+   (The shared .seq-wait has the same gap; fixed here for this deck's tenet note.) */
+.merge-join::before, .merge-join::after, .run-step::before, .stage .run-checkins, .stage .seq-wait { clip-path: inset(0); }
+/* The tenet node lands a touch later and larger than the steps before it. */
+.stage .tenet-flow .is-tenet { --rise: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .merge-join::before, .merge-join::after, .merge-join i, .co-units i, .run-step::before, .run-step::after, .run-checkins { transition-delay: 0ms !important; }
+  .deck-ready .slide .merge-join::before, .deck-ready .slide .merge-join::after, .deck-ready .slide .run-step::before, .deck-ready .slide .run-checkins { clip-path: none !important; }
+  .deck-ready .slide .co-units i { transform: none !important; }
+  .deck-ready .slide .run-step::after { scale: 1 !important; }
+}
+
+/* ---------- Phone portrait (9:16) ---------- */
+@media (orientation: portrait) and (max-width: 700px) {
+  /* Groups side by side on top; a fork merges them down into the program. Centres of three equal columns: 1/6, 1/2, 5/6. */
+  .c-wide:has(.merge) { row-gap: 6cqw; }
+  .merge { grid-template-columns: minmax(0, 1fr); }
+  .merge-in { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stage .merge-in li { align-content: start; margin: 0 1cqw; padding: 2.6cqw 2.4cqw; border-radius: 2.4cqw; }
+  .merge-in strong { font-size: var(--t-body); line-height: 1.2; }
+  .merge-in span { font-size: var(--t-small); line-height: 1.3; }
+  .merge-join { height: 11cqw; }
+  .merge-join::before { left: 16.667%; right: 16.667%; width: auto; top: 0; bottom: 50%; border: 2px solid var(--ink); border-top: 0; border-radius: 0 0 2.4cqw 2.4cqw; }
+  .merge-join::after { left: 50%; right: auto; top: 50%; bottom: 1cqw; border-top: 0; border-left: 2px solid var(--ink); translate: -1px 0; }
+  .merge-join i { left: 50%; right: auto; top: auto; bottom: 1cqw; width: 2.6cqw; height: 2.6cqw; translate: -50% 0; rotate: 135deg; transform-origin: 50% 50%; margin-bottom: .2cqw; }
+  .merge-out { padding: 4cqw 4.4cqw; border-radius: 3cqw; justify-items: center; text-align: center; }
+  .merge-out strong { font-size: 6.4cqw; }
+  .merge-out span { font-size: var(--t-body); }
+  .deck-ready .slide:not(.is-in) .merge-join::before, .deck-ready .slide:not(.is-in) .merge-join::after { clip-path: inset(0 0 100% 0); }
+
+  .cat { height: auto; width: 100%; }
+
+  .cohort { gap: 6cqw; }
+  .co-key b { font-size: 9cqw; }
+  .co-units { gap: 1.6cqw; margin-top: 2.4cqw; }
+  .co-units i { width: 5.6cqw; height: 7.2cqw; }
+  .co-units i::before { width: 3cqw; height: 3cqw; }
+  .co-units i::after { height: 3.5cqw; border-radius: 2.8cqw 2.8cqw .8cqw .8cqw; }
+  .co-row--teams .co-units i { width: 12.8cqw; border-radius: 2cqw; }
+
+  /* The track turns vertical: the rail runs down the left. */
+  .run { row-gap: 5cqw; }
+  .run-steps { grid-template-columns: minmax(0, 1fr); }
+  .stage .run-step { padding: 0 0 3.6cqw 9cqw; gap: .6cqw; }
+  .run-step strong { font-size: var(--t-body); }
+  .run-step span { font-size: var(--t-small); }
+  .run-step::before { left: 2.6cqw; right: auto; top: 0; bottom: 0; width: 2px; height: auto; translate: -50% 0; }
+  .run-step:not(.is-event)::before { left: 2.6cqw; right: auto; top: 1.4cqw; bottom: 1.4cqw; width: 2.2cqw; height: auto; border-radius: 1.1cqw; }
+  .run-step.is-event::after { left: 2.6cqw; top: 2.6cqw; width: 5.2cqw; height: 5.2cqw; translate: -50% -50%; box-shadow: 0 0 0 1.2cqw var(--paper); }
+  .run-step.is-last::after { right: auto; left: 2.6cqw; top: auto; bottom: 0; width: 5.2cqw; height: 2px; translate: -50% 0; }
+  .run-checkins { display: grid; gap: 1cqw; padding: 3cqw 3.4cqw; border-radius: 2.4cqw; }
+  .run-checkins strong { font-size: var(--t-small); }
+  .run-checkins ul { display: block; }
+  .stage .run-checkins li { display: inline; padding: 0; background: none; box-shadow: none; border-radius: 0; font-size: var(--t-small); white-space: normal; }
+  .stage .run-checkins li:not(:last-child)::after { content: " · "; }
+  .deck-ready .slide:not(.is-in) .run-step::before { clip-path: inset(0 0 100% 0); }
+
+  /* Tenet flow: one column (no brackets here), words beside the step number. */
+  .tenet-flow:not(.seq--compare) { grid-template-columns: minmax(0, 1fr); row-gap: 4cqw; }
+  .stage .tenet-flow:not(.seq--compare) .seq-steps li { grid-column: 1; row-gap: .4cqw; padding: 2cqw 3cqw; }
+  .tenet-flow li > :not(svg) { grid-column: 2; }
+  .tenet-flow li strong { font-size: var(--t-body); }
+  .tenet-flow li > span { font-size: var(--t-small); }
+  .tenet-flow .is-tenet .tenet-word { font-size: 6cqw; }
+  .tenet-flow:not(.seq--compare) .seq-arrow { width: 4cqw; height: 4cqw; }
+  .tenet-flow .seq-wait { grid-column: 1; font-size: var(--t-small); }
+  #tenets .lede { display: none; }  /* the label and the flow carry it on a phone */
+}
