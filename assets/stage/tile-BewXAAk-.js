@@ -1,1 +1,0 @@
-import{j as e}from"./mount-D-HxJaWk.js";import{s as i,f as l,a as o,e as r,c as m,l as c,b as h}from"./sentry-nsg2-sQN.js";const n={liza:h,luke:c,charlie:m,echo:r,allie:o,finn:l,sentry:i},x=({who:s,size:a=28,style:t})=>e.jsx("img",{className:"mt-hat",src:n[s],width:a,height:a,alt:"",style:t});export{x as T};

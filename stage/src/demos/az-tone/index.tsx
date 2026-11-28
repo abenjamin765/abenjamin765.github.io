@@ -24,13 +24,15 @@ export default function AzTone() {
       {(s, _r, layout) => {
         const c = layout === 'compact'
         return (
-          <div className="azt-card" style={{ left: c ? 0 : 28, top: c ? 20 : 24, width: c ? 342 : 644, height: 420 }}>
+          <div className="azt-card ss-fade-b" style={{ left: c ? 12 : 28, top: c ? 20 : 24, width: c ? 318 : 644, height: 420, padding: c ? '18px 18px' : undefined }}>
             <div className="azt-top">
-              <span className="azt-chip" data-k={s.t ? 'ok' : 'warn'} style={c ? { width: 100 } : undefined}><Roll>{s.t ? 'Guidance' : 'Warning'}</Roll></span>
-              <Seg labels={['Warning', 'Guidance']} on={s.t} targets={['w', 'g']} widths={c ? [80, 88] : [84, 92]} />
+              <span className="azt-chip" data-k={s.t ? 'ok' : 'warn'} style={c ? { width: 92 } : undefined}><Roll>{s.t ? 'Guidance' : 'Warning'}</Roll></span>
+              <Seg labels={['Warning', 'Guidance']} on={s.t} targets={['w', 'g']} widths={c ? [78, 86] : [84, 92]} />
             </div>
             <div className="azt-subj" style={c ? { fontSize: 20, height: 52 } : undefined}><FadeSwap texts={SUBJ as [string, string]} on={s.t} height={c ? 52 : 56} /></div>
             <p className="azt-p" style={c ? { fontSize: 16, height: 70 } : undefined}><FadeSwap texts={LINE as [string, string]} on={s.t} height={c ? 70 : 50} /></p>
+            {/* The email continues: faint body lines that fade out, so the card reads as the top of a longer message */}
+            <div className="azt-skel" aria-hidden><i /><i /><i /><i /></div>
           </div>
         )
       }}

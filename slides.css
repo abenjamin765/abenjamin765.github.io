@@ -128,8 +128,8 @@ html { scroll-snap-type: y mandatory; }
 .stage .links { grid-row: 2; display: flex; flex-wrap: wrap; gap: calc(1 * var(--u)) calc(3 * var(--u)); padding-top: calc(4 * var(--u)); font-size: var(--t-lede); }
 
 /* ---------- Flow diagram: numbered steps joined by arrows, app brackets, a time bar ---------- */
-.seq { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: calc(2.4 * var(--u)); row-gap: calc(1.4 * var(--u)); }
-.seq-steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: calc(2.4 * var(--u)); counter-reset: step; }
+.seq { display: grid; grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr)); column-gap: calc(2.4 * var(--u)); row-gap: calc(1.4 * var(--u)); }
+.seq-steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr)); gap: calc(2.4 * var(--u)); counter-reset: step; }
 .stage .seq-steps li { counter-increment: step; position: relative; display: grid; align-content: start; gap: calc(.6 * var(--u)); min-height: calc(8 * var(--u)); padding: calc(1.2 * var(--u)) calc(1.3 * var(--u)); border: 1.5px solid var(--ink); border-radius: calc(1 * var(--u)); background: var(--paper); font-weight: 500; line-height: 1.25; }
 .seq-steps li::before { content: counter(step); font-size: var(--t-small); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .seq-steps .is-switch { border-style: dashed; color: var(--ink-2); }
@@ -139,6 +139,10 @@ html { scroll-snap-type: y mandatory; }
 .seq-app--b { grid-column: 4 / -1; }
 .seq-wait { grid-row: 3; grid-column: 1 / -1; margin-top: calc(1.2 * var(--u)); padding: calc(1 * var(--u)) calc(1.4 * var(--u)); border-radius: calc(1 * var(--u)); background: var(--paper-2); color: var(--ink-2); font-size: var(--t-body); }
 .seq-wait::before { content: "⏱  "; }
+.seq-wait--plain::before { content: none; }
+/* A consequence step: the end of a chain that lands on someone. */
+.stage .seq-steps .is-warm { border-color: #c2410c; background: #fdeee3; color: #9a3d0c; }
+.seq-steps .is-warm::before { color: #c2410c; }
 
 /* Before/after: same node size, so the shorter chain is the result. */
 .seq--compare { grid-template-columns: calc(8 * var(--u)) minmax(0, 1fr); row-gap: calc(2.4 * var(--u)); }
@@ -321,7 +325,7 @@ html { scroll-snap-type: y mandatory; }
   .seq-app { grid-column: 1; writing-mode: vertical-rl; display: grid; place-items: center; padding: 0 1.6cqw 0 0; border-top: 0; border-right: 2px solid var(--ink); }
   .seq-app--a { grid-row: 1 / 3; }
   .seq-app--b { grid-row: 4 / 8; }
-  .seq-wait { grid-column: 1 / -1; grid-row: 8; margin-top: 0; padding: 2.4cqw 3cqw; border-radius: 2.4cqw; font-size: var(--t-small); }
+  .seq-wait { grid-column: 1 / -1; grid-row: auto; margin-top: 0; padding: 2.4cqw 3cqw; border-radius: 2.4cqw; font-size: var(--t-small); }
 
   /* Cards: rows, diagram left, words right. */
   .cards { grid-template-columns: minmax(0, 1fr); gap: 3cqw; }
@@ -353,7 +357,7 @@ html { scroll-snap-type: y mandatory; }
   .stage .only-l { display: none; }
   .stage .only-p { display: block; }
   .gallery--cards { grid-template-columns: minmax(0, 1fr); gap: 3cqw; }
-  .pat-card { padding: 3.4cqw 3.6cqw; border-radius: 3cqw; font-size: var(--t-small); }
+  .pat-card { padding: 5.4cqw 3.6cqw 3.6cqw; border-radius: 3cqw; font-size: var(--t-small); }  /* clears the stamp's lower half */
   .pat-card strong { font-size: var(--t-lede); }
   .gallery--cards { padding-top: 3cqw; gap: 5cqw; }
   .gallery--cards .stamp { right: 3cqw; font-size: 3cqw; }
