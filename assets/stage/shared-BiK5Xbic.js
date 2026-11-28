@@ -1,0 +1,1 @@
+import{j as r}from"./mount-BeNEzKZc.js";const e="#29a383",p=({children:a,kind:t,target:s,hover:o})=>r.jsx("span",{className:`gl-btn${t?` gl-btn--${t}`:""}`,"data-target":s,"data-cursor":"pointer","data-hover":o||void 0,children:a});export{e as A,p as B};
