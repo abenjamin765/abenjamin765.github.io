@@ -99,7 +99,7 @@
 .stage .scope-col--now { --d: 160ms; }
 .stage .scope-col--later { --d: 520ms; }
 .stage .stats { --d: 1500ms; --rise: 8px; }
-.tb-seg, .tb-ship { transition: clip-path 600ms var(--ease) var(--d), opacity 300ms ease var(--d); }
+.tb-seg, .tb-ship { clip-path: inset(0 0 0 0); transition: clip-path 600ms var(--ease) var(--d), opacity 300ms ease var(--d); }
 .tb-seg--research { --d: 200ms; } .tb-seg--dev { --d: 600ms; } .tb-ship { --d: 900ms; } .tb-seg--after { --d: 1050ms; }
 .deck-ready .slide:not(.is-in) .tb-seg { clip-path: inset(0 100% 0 0); }
 .deck-ready .slide:not(.is-in) .tb-ship { opacity: 0; }

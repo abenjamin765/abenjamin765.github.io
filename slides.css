@@ -236,6 +236,7 @@ html { scroll-snap-type: y mandatory; }
   .deck-ready .slide:not(.is-in) & { opacity: 0; transform: translateY(var(--rise, 10px)) scale(var(--from, 1)); }
 }
 .stage .seq-wait {
+  clip-path: inset(0 0 0 0);  /* an explicit end state: inset() can't animate to none */
   transition: clip-path 900ms var(--ease) var(--d, 0ms);
   .deck-ready .slide:not(.is-in) & { clip-path: inset(0 100% 0 0); }
 }

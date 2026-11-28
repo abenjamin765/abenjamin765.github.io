@@ -40,7 +40,7 @@
   .deck-ready .slide:not(.is-in) & { opacity: 0; transform: translateY(var(--rise, 8px)); }
 }
 .stage .memo-doc { --d: 140ms; --rise: 16px; }
-.memo-fork { transition: clip-path 600ms var(--ease) 650ms; }
+.memo-fork { clip-path: inset(0 0 0 0); transition: clip-path 600ms var(--ease) 650ms; }
 .deck-ready .slide:not(.is-in) .memo-fork { clip-path: inset(0 0 100% 0); }
 .stage .memo-rev:nth-child(1) { --d: 1000ms; } .stage .memo-rev:nth-child(2) { --d: 1150ms; }
 .stage .memo-verdict { --d: 1450ms; }
