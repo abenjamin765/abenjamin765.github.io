@@ -68,7 +68,7 @@ export function Card({ p, invite, photo, cta, className, style }: { p: Person; i
       </div>
       <div className="or-card__photo" style={photo !== undefined ? { height: photo } : undefined}><img src={p.img} alt="" /></div>
       <p className="or-card__bio">{p.bio}</p>
-      <div className="or-card__msg" data-open={invite || undefined}><span><Mail size={15} strokeWidth={1.6} />hey! want to connect?</span></div>
+      <div className="or-card__msg" data-open={invite || undefined}><div><p className="or-card__bubble">hey! want to connect?</p></div></div>
       <div className="or-card__act">
         <span className="or-hide">hide</span>
         <span className="or-btn" data-yellow={invite || undefined} data-target={invite ? 'accept' : 'invite'} data-cursor="pointer">

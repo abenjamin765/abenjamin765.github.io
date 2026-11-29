@@ -21,19 +21,19 @@ async function script(a: Act<S>) {
   await a.set({ fly: false })
   await a.wait(400)
   await a.snap({ priced: false })
-  await a.move(a.layout === 'wide' ? { x: 300, y: 130 } : { x: 250, y: 60 }, { duration: 500 })
+  await a.move(a.layout === 'wide' ? { x: 300, y: 140 } : { x: 250, y: 60 }, { duration: 500 })
   await a.wait(300)
 }
 
 type Geo = { row: { l: number; t: number; w: number; h: number }; row2: { t: number } | null; fly: { l: number; t: number; w: number }; caret: number }
 const G: Record<Layout, Geo> = {
-  wide: { row: { l: -40, t: 26, w: 440, h: 112 }, row2: { t: 150 }, fly: { l: 420, t: 16, w: 264 }, caret: 26 + 56 - 16 - 6 },
+  wide: { row: { l: -40, t: 36, w: 440, h: 112 }, row2: { t: 160 }, fly: { l: 420, t: 16, w: 264 }, caret: 36 + 56 - 16 - 6 },
   compact: { row: { l: -40, t: 14, w: 382, h: 112 }, row2: null, fly: { l: 18, t: 136, w: 306 }, caret: 290 },
 }
 
 export default function HdAnchor() {
   return (
-    <Stage<S> width={700} height={300} compact={{ below: 560, width: 342, height: 450 }} initial={initial} poster={{ fly: true, priced: true }} script={script} accent={ACCENT} cursor={{ at: { wide: { x: 300, y: 130 }, compact: { x: 250, y: 60 } } }} className="pm hd-tile">
+    <Stage<S> width={700} height={330} compact={{ below: 560, width: 342, height: 480 }} initial={initial} poster={{ fly: true, priced: true }} script={script} accent={ACCENT} cursor={{ at: { wide: { x: 300, y: 140 }, compact: { x: 250, y: 60 } } }} className="pm hd-tile">
       {(s, _rect, layout) => {
         const g = G[layout]
         const compact = layout === 'compact'

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slideshow · Job Refresh at Indeed · Aaron Benjamin</title>
+  <meta name="description" content="A slideshow version of how employers copying stale job posts, and leaving the originals open, became Job Refresh: renew the original post with a real update, so one opening stays one active post.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://www.aaronbenjamin.design/work/indeed-job-refresh.html">
+  <link rel="icon" href="/assets/figma/aaron-hero.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/site.css?v=1795911636">
+  <script>document.documentElement.classList.add('deck-ready')</script>
+  <link rel="stylesheet" href="/slides.css?v=1795910684">
+  <link rel="stylesheet" href="/work/slides/indeed-job-refresh.css?v=1795917000">
+</head>
+<body>
+  <header class="deck-bar">
+    <a href="/">Aaron Benjamin</a>
+    <div class="deck-tools">
+      <span class="deck-count" aria-live="polite">1 / 11</span>
+      <button class="deck-fs" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen (F)" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span class="fs-enter">Full screen</span><span class="fs-exit">Exit full screen</span></button>
+      <a class="deck-exit" href="/work/indeed-job-refresh.html">Read the full case ✕</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="slide" id="start" aria-label="Title">
+      <div class="stage"><div class="frame c-title">
+        <div class="copy">
+          <p class="label">Indeed · Employer tools</p>
+          <h1>Renew a job post without posting it twice.</h1>
+          <p class="lede">Employers kept copying stale job posts so they looked current, and leaving the originals open. I saw it while testing employer concepts on Indeed’s Monetization team, and turned it into Job Refresh.</p>
+          <p class="byline">Senior UX Designer · led the Sponsored Jobs A/B tests; for Job Refresh, research, the cross-team proposal, information architecture, interaction design, messaging and prototypes · with a product owner and a lead engineer</p>
+        </div>
+        <div class="demo demo--bare" style="--ar-l: .762; --max: 620px" data-stage="in-hero" data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="workaround" aria-label="The workaround">
+      <div class="stage"><div class="frame c-wide">
+        <div class="copy">
+          <h2>Employers copied stale posts. One opening, two active posts.</h2>
+        </div>
+        <p class="lede">I kept seeing it while testing applicant-management concepts with employers. Nobody prompted it.</p>
+        <div class="shot board" role="img" aria-label="Storyboard: an employer sees a stale post, duplicates it, and ends up with one opening and two active posts."><img src="/newsite/assets/img/folio/project--job-refresh/responsive/employer-duplication-storyboard-v2.png-1521.webp" width="1521" height="1034" alt=""></div>
+      </div></div>
+    </section>
+
+    <section class="slide slide--dark" id="symptom" aria-label="The insight">
+      <div class="stage"><div class="frame c-close">
+        <div class="copy">
+          <p class="label">The insight</p>
+          <p class="statement">The duplicates were a symptom. The employer wanted the job to look current.</p>
+          <p class="lede">I took the finding to my product owner and lead engineer. A separate platform effort was already trying to reduce duplicates. My research explained why more kept appearing.</p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="tests" aria-label="Context: the funnel tests">
+      <div class="stage"><div class="frame c-split">
+        <div class="copy">
+          <p class="label">Why value was already the lens</p>
+          <h2>Friction didn’t sell sponsorship. Value did.</h2>
+          <p class="lede">My earlier A/B tests on the Sponsored Jobs funnel showed that making the free path worse failed. So when the duplicates showed up, I asked what value to offer, not what to block.</p>
+          <div class="stats"><p class="stat"><b>+15%</b>sponsored-job rate after the sponsor step showed what sponsoring adds to a free post</p></div>
+          <p class="note">Sponsor-step concept, Q4 at Indeed · placeholder numbers</p>
+        </div>
+        <img class="shot" src="/assets/img/indeed/sponsor-step-comparison.webp" width="1160" height="800" alt="Indeed sponsor-step concept: a table comparing a free job post with a Sponsored Job post, benefit by benefit, beside an ad budget panel with a recommended daily budget.">
+      </div></div>
+    </section>
+
+    <section class="slide" id="options" aria-label="Options explored">
+      <div class="stage"><div class="frame c-stack">
+        <div class="copy">
+          <h2>Change the behavior before cleaning up the records.</h2>
+          <p class="lede">Engineers were looking for ways to find and merge duplicates. I proposed a complementary path: help employers keep the original record alive.</p>
+        </div>
+        <div class="gallery gallery--cards" role="list" aria-label="Three options: two dropped, one chosen">
+          <figure class="pat" role="listitem"><div class="pat-card"><strong>Detect and merge duplicates</strong><span>True duplicates were hard to identify, and archiving or merging two distinct jobs was a risk we could not take.</span></div><b class="stamp">Dropped</b></figure>
+          <figure class="pat" role="listitem"><div class="pat-card"><strong>A bump button</strong><span>One click to resurface the post would have made an unchanged job look new, which is the problem we were trying to fix.</span></div><b class="stamp">Dropped</b></figure>
+          <figure class="pat is-chosen" role="listitem"><div class="pat-card"><strong>Refresh with a real update</strong><span>Renewed visibility requires a substantial, recent update to pay, job-description details or company information, on the same post.</span></div><b class="stamp">Chosen</b></figure>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="one-post" aria-label="Decision 1">
+      <div class="stage"><div class="frame c-wide">
+        <div class="copy">
+          <p class="label">Decision 1 of 4</p>
+          <h2>Renew the post, skip the copy.</h2>
+        </div>
+        <p class="lede">Refresh works on the original, so there is never a second record to clean up.</p>
+        <figure class="seq seq--compare" style="--n: 4" aria-label="The workaround: the post feels stale, the employer duplicates it and leaves the original open, so one opening has two active posts. With Refresh: the post feels stale, the employer makes a real update and refreshes the same post, so one opening stays one post.">
+          <span class="seq-tag">Workaround</span>
+          <ol class="seq-steps seq-steps--before">
+            <li>The post feels stale</li>
+            <li>Duplicate the post</li>
+            <li>Leave the original open</li>
+            <li class="is-warm">One opening, two active posts</li>
+          </ol>
+          <span class="seq-tag seq-tag--after">Refresh</span>
+          <ol class="seq-steps seq-steps--after">
+            <li>The post feels stale<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
+            <li>Make a real update<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
+            <li>Refresh the same post<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
+            <li>One opening, one post</li>
+          </ol>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="update" aria-label="Decision 2">
+      <div class="stage"><div class="frame c-mirror">
+        <div class="copy">
+          <p class="label">Decision 2 of 4</p>
+          <h2>Require a real update.</h2>
+          <p class="lede">Refresh stays off until something meaningful changes. Employers get visibility, and job seekers get a more current post.</p>
+        </div>
+        <div class="demo tile--paper" style="--ar-l: 1.133; --ar-p: 1.14" data-stage="in-update" data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="on-the-post" aria-label="Decision 3">
+      <div class="stage"><div class="frame c-wide">
+        <div class="copy">
+          <p class="label">Decision 3 of 4 · the shipped screen</p>
+          <h2>Put the action on the post.</h2>
+        </div>
+        <p class="lede">The eligibility message sits under the job it is about and adds a refresh date to that post. This is a capture of the real interface.</p>
+        <img class="shot" src="/newsite/assets/img/folio/project--job-refresh/responsive/screen-refresh.png-1600.webp" width="1600" height="640" alt="Indeed employer jobs list with a banner under one job: This job is eligible for a refresh, and a Refresh this job button.">
+      </div></div>
+    </section>
+
+    <section class="slide" id="trial" aria-label="Decision 4">
+      <div class="stage"><div class="frame c-side">
+        <div class="copy">
+          <p class="label">Decision 4 of 4</p>
+          <h2>Trial it, then fold it in.</h2>
+          <p class="lede">Refresh was free to a segment of free posts for six months before it became a Sponsored Jobs feature.</p>
+        </div>
+        <div class="demo tile--tint-sand" style="--ar-l: 2.333; --ar-p: 1.14" data-stage="in-trial" data-ss-wide data-wide data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="outcome" aria-label="Outcome">
+      <div class="stage"><div class="frame c-wide">
+        <div class="copy">
+          <p class="label">Outcome</p>
+          <h2>Shipped as a trial, then a Sponsored Jobs feature.</h2>
+        </div>
+        <p class="lede">The design held to one post per opening: Refresh needs a real update, and it renews the original.</p>
+        <ul class="cards results" style="--n: 3">
+          <li>
+            <svg class="dg" viewBox="0 0 300 90" aria-hidden="true">
+              <g class="pop" style="--k:0ms"><rect class="m-in" x="2" y="22" width="46" height="18" rx="5"/><text class="m-muted" x="25" y="70" text-anchor="middle">1</text></g>
+              <g class="pop" style="--k:90ms"><rect class="m-in" x="52" y="22" width="46" height="18" rx="5"/><text class="m-muted" x="75" y="70" text-anchor="middle">2</text></g>
+              <g class="pop" style="--k:180ms"><rect class="m-in" x="102" y="22" width="46" height="18" rx="5"/><text class="m-muted" x="125" y="70" text-anchor="middle">3</text></g>
+              <g class="pop" style="--k:270ms"><rect class="m-in" x="152" y="22" width="46" height="18" rx="5"/><text class="m-muted" x="175" y="70" text-anchor="middle">4</text></g>
+              <g class="pop" style="--k:360ms"><rect class="m-in" x="202" y="22" width="46" height="18" rx="5"/><text class="m-muted" x="225" y="70" text-anchor="middle">5</text></g>
+              <g class="pop" style="--k:450ms"><rect class="m-in" x="252" y="22" width="46" height="18" rx="5"/><text class="m-muted" x="275" y="70" text-anchor="middle">6</text></g>
+            </svg>
+            <strong>6 months</strong>
+            <span>free trial on a segment of free posts, then a Sponsored Jobs feature</span>
+          </li>
+          <li>
+            <svg class="dg" viewBox="0 0 300 90" aria-hidden="true">
+              <g class="pop" style="--k:0ms"><rect class="m-in-tint" x="2" y="26" width="56" height="30" rx="6"/><text class="m-in-text" x="30" y="46" text-anchor="middle">Pay</text></g>
+              <g class="pop" style="--k:120ms"><rect class="m-in-tint" x="66" y="26" width="106" height="30" rx="6"/><text class="m-in-text" x="119" y="46" text-anchor="middle">Description</text></g>
+              <g class="pop" style="--k:240ms"><rect class="m-in-tint" x="180" y="26" width="118" height="30" rx="6"/><text class="m-in-text" x="239" y="46" text-anchor="middle">Company info</text></g>
+            </svg>
+            <strong>3 kinds of update</strong>
+            <span>can renew a post: pay, description, company info</span>
+          </li>
+          <li>
+            <svg class="dg" viewBox="0 0 300 90" aria-hidden="true">
+              <g class="pop" style="--k:300ms"><rect class="m-dash" x="60" y="4" width="220" height="50" rx="8"/></g>
+              <path class="m-x draw" style="--k:600ms" pathLength="1" d="M248 14l13 13m0-13-13 13"/>
+              <g class="pop" style="--k:0ms"><rect class="m-box" x="2" y="22" width="220" height="64" rx="8"/><rect class="m-strongbar" x="16" y="36" width="110" height="8" rx="4"/><rect class="m-grey" x="16" y="51" width="78" height="7" rx="3.5"/><rect class="m-fresh" x="16" y="65" width="70" height="12" rx="4"/></g>
+            </svg>
+            <strong>1 post per opening</strong>
+            <span>because Refresh keeps the original</span>
+          </li>
+        </ul>
+      </div></div>
+    </section>
+
+    <section class="slide slide--dark" id="end" aria-label="The result">
+      <div class="stage"><div class="frame c-close">
+        <div class="copy">
+          <p class="label">The result</p>
+          <p class="statement">Less effort for employers. One active post per opening.</p>
+          <p class="lede">Employers said Refresh saved time and effort compared with duplicating and reposting. That feedback was qualitative.</p>
+        </div>
+        <p class="links">
+          <a href="/work/indeed-job-refresh.html">Read the full case</a>
+          <a href="/work/slides/curbside-pickup.html">Next case · The Home Depot</a>
+          <a href="mailto:hello@aaronbenjamin.design">hello@aaronbenjamin.design</a>
+        </p>
+      </div></div>
+    </section>
+  </main>
+
+
+  <div class="deck-progress" aria-hidden="true"></div>
+  <div class="deck-nav">
+    <button type="button" data-go="-1" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+    <button type="button" data-go="1" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <script type="module" src="/assets/stage/mount-BMAw8OIC.js"></script>
+  <script src="/slides.js?v=1795910684" defer></script>
+</body>
+</html>

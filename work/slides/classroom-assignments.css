@@ -1,0 +1,141 @@
+/* Classroom assignment management deck: pieces only this deck uses. The shared system is /slides.css. */
+
+/* Storyboard cropped to its panels (x 20–1516, y 255–910 of 1536×1024): the baked-in "USER: / SCENARIO:"
+   header and the white margins go, so it can run nearly full width. It bleeds into the bottom padding. */
+.board { box-sizing: border-box; aspect-ratio: 1496 / 655; height: calc(100% + var(--pad) - 2 * var(--u)); width: auto; max-width: 100%; align-self: start; overflow: hidden; border-radius: 0; }
+.board img { display: block; width: 102.67%; height: auto; margin: -17.05% 0 0 -1.34%; }
+.c-wide:has(.board) { row-gap: calc(4 * var(--u)); }
+
+/* The assignment model: one card of fields (shared chips in blue, the result slot in amber) rendering into the
+   three products, each filling the result its own way. */
+.model { --d: 140ms; margin: 0; align-self: center; display: grid; grid-template-columns: calc(20 * var(--u)) calc(4 * var(--u)) minmax(0, 1fr); align-items: center; gap: calc(1.4 * var(--u)); }
+.chip { display: inline-flex; align-items: baseline; gap: .35em; padding: calc(.45 * var(--u)) calc(.9 * var(--u)); border-radius: calc(.6 * var(--u)); font-size: var(--t-small); line-height: 1.2; white-space: nowrap; }
+.chip b { font-weight: 600; }
+.chip--shared { background: #e6f1fb; color: #1b5aa6; }
+.chip--result { background: #fdf3e1; color: #8a4f00; box-shadow: inset 0 0 0 1.5px #e6c27a; }
+.chip--slot { box-shadow: inset 0 0 0 1.5px #d9a441; background: repeating-linear-gradient(-45deg, #fdf3e1 0 6px, #fbe9c6 6px 12px); }
+.model-card { display: grid; gap: calc(1.4 * var(--u)); padding: calc(2 * var(--u)); border-radius: calc(1.4 * var(--u)); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.stage .model-name { font-size: var(--t-lede); font-weight: 600; letter-spacing: -0.01em; }
+.model-fields { display: grid; gap: calc(.8 * var(--u)); justify-items: start; }
+.model-fields .chip { font-size: var(--t-body); }
+.stage .model-key { display: grid; gap: calc(.4 * var(--u)); font-size: var(--t-small); color: var(--muted); }
+.key::before { content: ""; display: inline-block; width: calc(1 * var(--u)); height: calc(1 * var(--u)); margin-right: .5em; border-radius: 2px; vertical-align: -.05em; }
+.key--shared::before { background: #e6f1fb; box-shadow: inset 0 0 0 1px #1b5aa6; }
+.key--result::before { background: #fdf3e1; box-shadow: inset 0 0 0 1px #d9a441; }
+.model-arrow { width: 100%; height: auto; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Products side by side, each card: icon top-left beside its title, then the shared chips, then its own result. */
+.model-products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(1.6 * var(--u)); align-items: stretch; }
+.stage .model-products li { display: grid; grid-template-columns: calc(4.2 * var(--u)) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: calc(1.4 * var(--u)); row-gap: calc(1.6 * var(--u)); align-items: start; min-height: calc(24 * var(--u)); box-sizing: border-box; padding: calc(2 * var(--u)); border-radius: calc(1.4 * var(--u)); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 6px 18px rgba(0, 0, 0, .08); font-size: var(--t-lede); }
+.mp-tile { grid-row: 1; align-self: start; display: grid; place-items: center; width: calc(4.2 * var(--u)); height: calc(4.2 * var(--u)); border-radius: calc(.9 * var(--u)); background: #ececec; color: #8a8a8a; }
+.mp-tile.is-blue { background: #e6f1fb; color: #1b6bc4; }
+.mp-tile svg { width: 58%; height: 58%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.mp-title { min-width: 0; line-height: 1.25; align-self: center; }
+.mp-title b { font-weight: 600; }
+.mp-fields { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; gap: calc(.7 * var(--u)); }
+.mp-fields .chip { font-size: var(--t-body); }
+.mp-result { grid-column: 1 / -1; grid-row: 3; justify-self: start; align-self: end; font-size: var(--t-lede); }
+.model-card { padding: calc(2.4 * var(--u)); }
+.model-fields .chip { font-size: var(--t-lede); }
+/* A wider measure for this slide's headline, so it sets in two lines. */
+#model .copy { grid-column: 1 / 8; }
+#model .lede { grid-column: 8 / -1; }
+#model h2 { max-width: 22ch; }
+
+/* Exits: Assignments, with the reports teachers left for drawn out one by one. */
+.exits-fig { --d: 200ms; margin: 0; align-self: center; }
+.exits { width: 100%; height: auto; }
+.exits .n-title { font-size: 15px; }
+.exits .n-sub { font-size: 12px; font-weight: 500; }
+.exits .n-note { font-size: 13px; }
+
+/* Ten teachers: five current users (filled), five new to the suite (outlined). */
+.ten { display: flex; flex-wrap: wrap; align-items: center; gap: calc(1 * var(--u)) calc(1.6 * var(--u)); }
+.ten-dots { display: flex; gap: calc(.6 * var(--u)); }
+.ten-dots i { width: calc(1.5 * var(--u)); height: calc(1.5 * var(--u)); border-radius: 50%; background: var(--ink); }
+.ten-dots i.is-new { background: none; box-shadow: inset 0 0 0 2px var(--ink); }
+.ten-key { font-size: var(--t-small); color: var(--muted); }
+.ten-key b { color: var(--ink); }
+.c-stack:has(.ten) { row-gap: calc(3 * var(--u)); }
+
+/* Scope: what shipped first, and what waited. */
+.scope { display: grid; grid-template-columns: 1fr 1fr; gap: calc(2 * var(--u)); align-self: center; }
+.scope-col { box-sizing: border-box; min-height: calc(20 * var(--u)); display: grid; align-content: start; gap: calc(1.6 * var(--u)); padding: calc(2.4 * var(--u)); border-radius: calc(1.6 * var(--u)); }
+.scope-col--now { box-shadow: inset 0 0 0 2px var(--accent); }
+.scope-col--later { box-shadow: inset 0 0 0 2px var(--rule); background: repeating-linear-gradient(-45deg, transparent 0 8px, rgba(0, 0, 0, .025) 8px 16px); }
+.scope-col ul { display: grid; gap: calc(1 * var(--u)); }
+.stage .scope-col li { position: relative; padding-left: calc(2.6 * var(--u)); font-size: var(--t-lede); font-weight: 600; line-height: 1.25; color: var(--ink); }
+.scope-col--now li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); }
+.stage .scope-col--later li { color: var(--ink-2); font-weight: 500; }
+.scope-col--later li::before { content: "→"; position: absolute; left: 0; color: var(--muted); }
+
+/* Time bar, to scale: 4 weeks, 2 weeks, ship, 60 days (8.57 weeks). Segments reveal left to right. */
+.timebar { position: relative; display: flex; gap: 3px; margin: 0; padding-top: calc(3 * var(--u)); }
+.tb-seg { flex: var(--w) 1 0; min-width: 0; box-sizing: border-box; padding: calc(1.2 * var(--u)) calc(1.3 * var(--u)); border-radius: calc(.8 * var(--u)); font-size: var(--t-small); line-height: 1.3; color: var(--ink-2); }
+.tb-seg b { display: block; font-size: var(--t-lede); font-weight: 600; color: var(--ink); }
+.tb-seg--research { background: #e4e4e7; }
+.tb-seg--dev { background: #d4d4d8; }
+.tb-seg--after { background: #eef1fd; }
+.tb-seg--after b { color: var(--accent); }
+.tb-ship { position: absolute; top: 0; left: calc(100% * 6 / 14.57); translate: -50% 0; font-size: var(--t-small); font-weight: 600; white-space: nowrap; color: var(--ink); }
+.tb-ship::after { content: ""; position: absolute; left: 50%; top: 100%; height: calc(1.6 * var(--u)); border-left: 2px solid var(--ink); }
+
+/* Motion for this deck's pieces. */
+.stage :is(.model-card, .model-products li) {
+  transition: opacity 500ms var(--ease) var(--d, 0ms), transform 600ms var(--ease) var(--d, 0ms);
+  .deck-ready .slide:not(.is-in) & { opacity: 0; transform: translateY(var(--rise, 10px)); }
+}
+.stage .model-card { --d: 140ms; --rise: 16px; }
+.stage .model-products li { --rise: 8px; }
+.model-products li:nth-child(1) { --d: 900ms; } .model-products li:nth-child(2) { --d: 1050ms; } .model-products li:nth-child(3) { --d: 1200ms; }
+.model-products .chip--result { transition: transform 400ms cubic-bezier(.34, 1.56, .64, 1) calc(var(--d) + 300ms), box-shadow 300ms ease calc(var(--d) + 300ms); }
+.deck-ready .slide:not(.is-in) .model-products .chip--result { transform: scale(.85); }
+.model-arrow path { stroke-dasharray: 1; transition: stroke-dashoffset 500ms var(--ease) 650ms; }
+.deck-ready .slide:not(.is-in) .model-arrow path { stroke-dashoffset: 1; }
+.stage :is(.ten, .scope-col, .stats) {
+  transition: opacity 500ms var(--ease) var(--d, 0ms), transform 600ms var(--ease) var(--d, 0ms);
+  .deck-ready .slide:not(.is-in) & { opacity: 0; transform: translateY(var(--rise, 10px)); }
+}
+.stage .ten { --d: 120ms; --rise: 0px; }
+.stage .scope-col--now { --d: 160ms; }
+.stage .scope-col--later { --d: 520ms; }
+.stage .stats { --d: 1500ms; --rise: 8px; }
+.tb-seg, .tb-ship { clip-path: inset(0 0 0 0); transition: clip-path 600ms var(--ease) var(--d), opacity 300ms ease var(--d); }
+.tb-seg--research { --d: 200ms; } .tb-seg--dev { --d: 600ms; } .tb-ship { --d: 900ms; } .tb-seg--after { --d: 1050ms; }
+.deck-ready .slide:not(.is-in) .tb-seg { clip-path: inset(0 100% 0 0); }
+.deck-ready .slide:not(.is-in) .tb-ship { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .tb-seg, .tb-ship, .model-arrow path, .model-products .chip--result { transition-delay: 0ms !important; }
+  .deck-ready .slide .model-arrow path { stroke-dashoffset: 0 !important; }
+  .deck-ready .slide .model-products .chip--result { transform: none !important; }
+  .deck-ready .slide .tb-seg { clip-path: none !important; }
+}
+
+@media (orientation: portrait) and (max-width: 700px) {
+  .board { height: auto; width: 100%; }
+  .model { grid-template-columns: minmax(0, 1fr); gap: 3cqw; }
+  .model-card { padding: 4cqw; gap: 3cqw; }
+  .model-fields { display: flex; flex-wrap: wrap; gap: 2cqw; }
+  .model-fields .chip { font-size: var(--t-small); }
+  .model-key { display: flex !important; gap: 4cqw !important; }
+  .model-arrow { width: 9cqw; justify-self: center; rotate: 90deg; }
+  .model-products { grid-template-columns: minmax(0, 1fr); gap: 2.4cqw; }
+  .stage .model-products li { grid-template-columns: 8cqw minmax(0, 1fr) auto; grid-template-rows: auto auto; padding: 3cqw 3.4cqw; border-radius: 3cqw; column-gap: 3cqw; row-gap: 2cqw; }
+  .stage .model-products li { min-height: 0; font-size: var(--t-body); }
+  .mp-tile { width: 8cqw; height: 8cqw; }
+  .mp-fields { grid-column: 2 / -1; }
+  .mp-fields .chip, .model-fields .chip { font-size: var(--t-small); }
+  .mp-result { grid-column: 3; grid-row: 1; align-self: start; font-size: var(--t-small); }
+  #model .lede { display: none; }  /* the headline says it and the diagram shows it */
+  .mp-tile { width: 8cqw; height: 8cqw; border-radius: 2cqw; }
+  .scope { grid-template-columns: minmax(0, 1fr); }
+  .scope-col { min-height: 0; padding: 4cqw; }
+  .timebar { flex-direction: column; height: 58cqw; padding-top: 0; gap: 4px; }
+  .tb-seg { min-height: 11cqw; padding: 2cqw 3cqw; }
+  .tb-ship { position: static; translate: none; order: 0; padding: 1cqw 0; }
+  .tb-ship::after { display: none; }
+  .tb-seg--research { order: -3; } .tb-seg--dev { order: -2; } .tb-seg--after { order: 1; }
+  .stats { gap: 4cqw; }
+  .stage .stats .stat { font-size: var(--t-small); }
+  #options .note { display: none; }  /* supplementary; the phone frame keeps the cards readable instead */
+  .exits.only-p .n-title { font-size: 13px; }
+}

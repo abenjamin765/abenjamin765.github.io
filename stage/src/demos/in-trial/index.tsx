@@ -4,7 +4,8 @@ import '../in-hero/jr.css'
 
 // "Trial it, then fold it in": a playhead is dragged across six months of free
 // trial; the track fills behind it. At month 6 the label turns into Sponsored
-// Jobs. Dragging it back is the reset.
+// Jobs, and the line under the chips states the trial's limit (a segment of free
+// posts) until then. Dragging it back is the reset.
 
 type S = { ph: number }
 const G: Record<Layout, { cl: number; cw: number; ct: number; tl: number; tw: number }> = {
@@ -48,6 +49,7 @@ export default function InTrial() {
               <span style={{ color: '#8b8b8b' }}>→</span>
               <span className="jr-chip" style={layout === 'wide' ? undefined : { padding: '0 10px' }} data-on={done || undefined}>Sponsored Jobs</span>
             </div>
+            <div style={{ position: 'absolute', left: g.tl, top: 206, width: g.tw, fontSize: 14, lineHeight: 1.4, color: '#595959' }}><Roll>{done ? 'Now a Sponsored Jobs feature' : 'Free to a segment of free posts'}</Roll></div>
           </div>
         )
       }}

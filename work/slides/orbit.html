@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slideshow · Orbit, a dating app with 24-hour profiles · Aaron Benjamin</title>
+  <meta name="description" content="A slideshow version of how I designed and built Orbit on my own: a dating app where profiles last a day, everyone has a color-and-animal codename, and each person can have up to five people in their orbit.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://www.aaronbenjamin.design/work/orbit.html">
+  <link rel="icon" href="/assets/figma/aaron-hero.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/site.css?v=1795911636">
+  <script>document.documentElement.classList.add('deck-ready')</script>
+  <link rel="stylesheet" href="/slides.css?v=1795910684">
+  <link rel="stylesheet" href="/work/slides/orbit.css?v=1795921000">
+</head>
+<body>
+  <header class="deck-bar">
+    <a href="/">Aaron Benjamin</a>
+    <div class="deck-tools">
+      <span class="deck-count" aria-live="polite">1 / 11</span>
+      <button class="deck-fs" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen (F)" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span class="fs-enter">Full screen</span><span class="fs-exit">Exit full screen</span></button>
+      <a class="deck-exit" href="/work/orbit.html">Read the full case ✕</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="slide" id="start" aria-label="Title">
+      <div class="stage"><div class="frame c-title">
+        <div class="copy">
+          <p class="label">Orbit · Side project</p>
+          <h1>A dating app where your profile lasts one day.</h1>
+          <p class="lede">Everyone gets a random color-and-animal name instead of a username, profiles reset every day, and each person can have up to five people in their orbit. I designed and built it on my own.</p>
+          <p class="byline">Solo · press release and FAQ, voice guide, developer spec, then design and build, with AI coding agents working through the build phases I planned · June&nbsp;2025&nbsp;–&nbsp;March&nbsp;2026</p>
+        </div>
+        <div class="demo" style="--ar-l: .762; --ar-p: .762" data-stage="or-hero" data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="problem" aria-label="The problem">
+      <div class="stage"><div class="frame c-split">
+        <div class="copy">
+          <h2>Dating apps reward endless browsing.</h2>
+          <p class="lede">Before any code, I wrote an Amazon-style press release and FAQ. It named five problems with online dating.</p>
+        </div>
+        <figure class="prfaq" role="img" aria-label="The press release and FAQ named five problems: endless swiping and decision fatigue; stale profiles from people who stopped using the app; over-polished profiles; ghosting; and apps that collect more personal data than they need.">
+          <div class="prfaq-head"><span class="or-wordmark">orbit</span><span class="prfaq-kicker">Press release and FAQ</span></div>
+          <ol class="prfaq-list">
+            <li>Endless swiping and decision fatigue</li>
+            <li>Stale profiles from people who stopped using the app</li>
+            <li>Over-polished profiles</li>
+            <li>Ghosting</li>
+            <li>Apps that collect more personal data than they need</li>
+          </ol>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="rules" aria-label="The rules">
+      <div class="stage"><div class="frame c-wide">
+        <div class="copy">
+          <h2>Four constraints shape the whole product.</h2>
+        </div>
+        <p class="lede">Each problem got one rule in response. If every profile expires within a day, everyone you see was active today.</p>
+        <ol class="rules">
+          <li><span class="rule-tok" aria-hidden="true"><span class="tok-clock">11<i>:</i>13</span></span><strong>Profiles last a&nbsp;day.</strong><span>Everyone resets together at local midnight.</span></li>
+          <li><span class="rule-tok" aria-hidden="true"><span class="tok-slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span><strong>Five people at&nbsp;a&nbsp;time.</strong><span>Your orbit holds up to five people.</span></li>
+          <li><span class="rule-tok" aria-hidden="true"><span class="tok-name">coral fox</span></span><strong>No names.</strong><span>A color-and-animal codename is the only name anyone sees.</span></li>
+          <li><span class="rule-tok" aria-hidden="true"><span class="tok-msg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>hey! want to connect?</span></span><strong>No swiping.</strong><span>An invitation carries a message of up to 140 characters.</span></li>
+        </ol>
+      </div></div>
+    </section>
+
+    <section class="slide" id="day" aria-label="One day in Orbit">
+      <div class="stage"><div class="frame c-side">
+        <div class="copy">
+          <p class="label">One day in Orbit · 8:48 am to midnight</p>
+          <h2>Your profile lasts until midnight.</h2>
+          <p class="lede">With five in your orbit, no one new can find you until the reset. Only the person who ended a chat can resume it that day. When you’re done, nothing is kept.</p>
+          <p class="note">The press release promised no algorithms; the build does rank Discover, by a match score from sun-sign compatibility and distance.</p>
+        </div>
+        <div class="demo" style="--ar-l: 1.778; --ar-p: .777" data-stage="or-day" data-ss-wide data-wide data-ss-fill role="img" aria-label="One day in Orbit, with the clock and your orbit’s five slots on screen throughout. At 8:48 am red moose’s invitation arrives with a message, and it is accepted. At 3:19 pm the orbit fills to five and Discover dims: your orbit is full and you’re hidden from Discover. At 9:54 pm a chat with silver panda is ended. At midnight the profile is gone and the app asks for a new selfie: a new day, everyone starts fresh."></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="reset" aria-label="One midnight for everyone">
+      <div class="stage"><div class="frame c-mirror">
+        <div class="copy">
+          <p class="label">Behind the scenes</p>
+          <h2>Midnight is local.</h2>
+          <p class="lede">To handle time zones, each app pauses at midnight where you are, and the day’s data is cleared once.</p>
+        </div>
+        <figure class="dials" role="img" aria-label="The product changed how a day ends. Press release: each person gets a separate 24-hour timer starting at sign-up, so three people reach their day’s end at three different times. Build: three people can sign up at different times, but every profile expires together at local midnight.">
+          <div class="dial">
+            <svg class="dg" viewBox="0 -18 240 258" aria-hidden="true">
+              <g class="pop" style="--k:0ms"><circle class="d-track" cx="120" cy="120" r="96"/><circle class="d-track" cx="120" cy="120" r="74"/><circle class="d-track" cx="120" cy="120" r="52"/><path class="d-tick" d="M120 16v60"/><text class="d-mid m-muted" x="120" y="-4" text-anchor="middle">midnight</text></g>
+              <path class="d-arc d-arc--c draw" style="--k:150ms" pathLength="1" d="M36.86,72 A96 96 0 1 1 203.14,168 A96 96 0 1 1 36.86,72"/>
+              <path class="d-arc d-arc--v draw" style="--k:300ms" pathLength="1" d="M172.33,172.33 A74 74 0 1 1 67.67,67.67 A74 74 0 1 1 172.33,172.33"/>
+              <path class="d-arc d-arc--r draw" style="--k:450ms" pathLength="1" d="M94,165.03 A52 52 0 1 1 146,74.97 A52 52 0 1 1 94,165.03"/>
+              <g class="pop" style="--k:100ms"><circle class="d-dot d-dot--c" cx="36.86" cy="72" r="7"/><circle class="d-dot d-dot--v" cx="172.33" cy="172.33" r="7"/><circle class="d-dot d-dot--r" cx="94" cy="165.03" r="7"/></g>
+            </svg>
+            <p class="dial-cap"><b>Press release · three separate timers</b><span>Each person’s day starts at sign-up and ends 24 hours later.</span></p>
+          </div>
+          <div class="dial dial--build">
+            <svg class="dg" viewBox="0 -18 240 258" aria-hidden="true">
+              <g class="pop" style="--k:0ms"><circle class="d-track" cx="120" cy="120" r="96"/><circle class="d-track" cx="120" cy="120" r="74"/><circle class="d-track" cx="120" cy="120" r="52"/><text class="d-mid m-strong" x="120" y="-4" text-anchor="middle">midnight</text></g>
+              <path class="d-arc d-arc--c draw" style="--k:1250ms" pathLength="1" d="M36.86,72 A96 96 0 0 1 120,24"/>
+              <path class="d-arc d-arc--v draw" style="--k:1250ms" pathLength="1" d="M172.33,172.33 A74 74 0 1 1 120,46"/>
+              <path class="d-arc d-arc--r draw" style="--k:1250ms" pathLength="1" d="M94,165.03 A52 52 0 0 1 120,68"/>
+              <g class="pop" style="--k:1150ms"><circle class="d-dot d-dot--c" cx="36.86" cy="72" r="7"/><circle class="d-dot d-dot--v" cx="172.33" cy="172.33" r="7"/><circle class="d-dot d-dot--r" cx="94" cy="165.03" r="7"/></g>
+              <path class="d-reset draw" style="--k:1900ms" pathLength="1" d="M120 12v64"/>
+            </svg>
+            <p class="dial-cap"><b>Build · one shared reset</b><span>Everyone’s arc ends at local midnight, whatever time they joined.</span></p>
+          </div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide slide--dark" id="voice-line" aria-label="In the app’s own words">
+      <div class="stage"><div class="frame c-close">
+        <div class="copy">
+          <p class="label">In the app’s own words</p>
+          <p class="statement hang">“snap a picture of your face that would make your parents proud.”</p>
+          <p class="lede hang">“consulting the stars. they’re typing…”</p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="voice" aria-label="Voice">
+      <div class="stage"><div class="frame c-wide">
+        <div class="copy">
+          <h2>I wrote a voice guide before the first screen.</h2>
+        </div>
+        <p class="lede">Every line follows it, down to the loading states and the limits. Onboarding gets “one good line per screen.”</p>
+        <div class="voice">
+          <div class="guide">
+            <p class="guide-kicker">Voice guide</p>
+            <ul class="guide-traits"><li>“bold and weird”</li><li>“emotionally available (but not mushy)”</li><li>“minimalist and suggestive”</li></ul>
+            <p class="guide-kicker">Words to avoid</p>
+            <p class="guide-avoid"><s>swipe</s><s>match</s><s>profile</s><s>algorithm</s></p>
+          </div>
+          <ul class="lines" aria-label="Lines in the app">
+            <li><b>welcome</b>See who’s out there.</li>
+            <li><b>loading</b>aligning the planets…</li>
+            <li><b>sign-in</b>we won’t store your number beyond today.</li>
+            <li><b>orbit full</b>your orbit is full. nice work!</li>
+          </ul>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="screens" aria-label="Anatomy of a card">
+      <div class="stage"><div class="frame c-mirror">
+        <div class="copy">
+          <p class="label">Anatomy of a card</p>
+          <h2>A card, not a profile.</h2>
+          <p class="lede">Each person is one white card on the gradient. What it leaves out is as deliberate as what it shows.</p>
+          <p class="note">Recreated from the current Figma design, with its sample profile.</p>
+        </div>
+        <figure class="anat" role="img" aria-label="A Discover card for red moose, 32, 3 miles away, with one selfie and the line “loves to cook and do yoga.” One: a codename, not a name, for privacy and a natural opener. Two: a new photo taken in the app, with no uploads, no filters and no catfishing. Three: only age, distance and one line; to know more, you ask.">
+          <div class="anat-feed">
+            <div class="anat-card">
+              <div class="ac-head"><div><b>red moose</b><span>3 miles away</span></div><em>32</em></div>
+              <img class="ac-photo" src="/assets/img/orbit/red-moose.webp" width="640" height="640" alt="">
+              <p class="ac-bio">loves to cook and do yoga</p>
+              <div class="ac-act"><span class="ac-hide">hide</span><span class="ac-btn">invite to my orbit</span></div>
+              <i class="ac-pin" style="--x: 0%; --y: 7.5%; --n: 0">1</i>
+              <i class="ac-pin" style="--x: 0%; --y: 44%; --n: 1">2</i>
+              <i class="ac-pin" style="--x: 100%; --y: 7.5%; --n: 2">3</i>
+            </div>
+          </div>
+          <ol class="anat-notes">
+            <li style="--n: 0"><b>A codename, not a name.</b> Privacy, and a natural opener: “hi, I’m sally… what’s your name?”</li>
+            <li style="--n: 1"><b>A new photo, taken in the app.</b> No uploads, no filters, no catfishing.</li>
+            <li style="--n: 2"><b>Age, distance and one line.</b> That’s all. Want to know more? Ask.</li>
+          </ol>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="options" aria-label="Options considered">
+      <div class="stage"><div class="frame c-gallery">
+        <div class="copy">
+          <h2>Two places where I chose against the default.</h2>
+          <p class="lede">I worked through a decision checklist for each part of the app, with a recommended option for every item. Most items took the recommendation.</p>
+        </div>
+        <div class="gallery gallery--cards" style="--n: 2" role="list" aria-label="Two decisions, each with the recommended option dropped and the other chosen">
+          <figure class="pat" role="listitem"><div class="pat-card"><strong>Allow duplicate codenames</strong><span>The recommended option, and the simplest. Two people near each other could have had the same name.</span></div><b class="stamp">Dropped</b></figure>
+          <figure class="pat is-chosen" role="listitem"><div class="pat-card"><strong>Unique within 100&nbsp;miles</strong><span>A codename is regenerated until no one else nearby has it that day.</span></div><b class="stamp">Chosen</b></figure>
+          <figure class="pat" role="listitem"><div class="pat-card"><strong>Location optional</strong><span>The recommended option let people continue if they denied location.</span></div><b class="stamp">Dropped</b></figure>
+          <figure class="pat is-chosen" role="listitem"><div class="pat-card"><strong>Location required</strong><span>Discover is a feed of people nearby, ranked partly by distance, and it hides anyone without a location.</span></div><b class="stamp">Chosen</b></figure>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="beta" aria-label="The beta">
+      <div class="stage"><div class="frame c-stack">
+        <div class="copy">
+          <h2>It ran with fewer than 1,000 people in Atlanta, then ended.</h2>
+          <p class="lede">What it established: the product ran with real people in one city.</p>
+        </div>
+        <figure class="seq" style="--n: 5" aria-label="From the concept documents to design and build with AI coding agents, a public beta in Atlanta, the end of the beta, and a rewrite on Next.js and Supabase that hasn’t launched. June 2025 to March 2026.">
+          <ol class="seq-steps">
+            <li>Concept documents<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
+            <li>Design and build, with AI coding agents<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
+            <li>Public beta in Atlanta<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
+            <li class="is-warm">The beta ends<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
+            <li class="is-switch">Rewrite on Next.js and Supabase, not launched</li>
+          </ol>
+          <span class="seq-wait seq-wait--plain">June 2025 – March 2026, from the first concept documents to the latest rewrite</span>
+        </figure>
+        <p class="keeps"><span class="keeps-lab">The rewrite keeps</span><span>the five-person orbit</span><span>the codenames</span><span>invitations with a message</span><span>the reset at local midnight</span></p>
+      </div></div>
+    </section>
+
+    <section class="slide slide--dark" id="end" aria-label="What the beta showed">
+      <div class="stage"><div class="frame c-close">
+        <div class="copy">
+          <p class="label">What the next test needs to answer</p>
+          <p class="statement statement--long">One city showed Orbit could run. The next test is whether people who fill their orbit keep inviting once a spot opens, and whether they come back after the reset.</p>
+        </div>
+        <p class="links">
+          <a href="/work/orbit.html">Read the full case</a>
+          <a href="/work/slides/price-adjustments.html">Next case · The Home Depot</a>
+          <a href="mailto:hello@aaronbenjamin.design">hello@aaronbenjamin.design</a>
+        </p>
+      </div></div>
+    </section>
+  </main>
+
+
+  <div class="deck-progress" aria-hidden="true"></div>
+  <div class="deck-nav">
+    <button type="button" data-go="-1" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+    <button type="button" data-go="1" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <script type="module" src="/assets/stage/mount-BMAw8OIC.js"></script>
+  <script src="/slides.js?v=1795910684" defer></script>
+</body>
+</html>

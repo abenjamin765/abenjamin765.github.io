@@ -1,0 +1,56 @@
+/* Job Refresh at Indeed deck: pieces only this deck uses. The shared system is /slides.css.
+   Product colour here is Indeed's: blue #2557a7 (tint #eef1fb, the demos' banner) and the demos' red #b3261e for a
+   consequence. The shared flow's Home Depot orange is overridden below. */
+
+/* Diagram vocabulary additions (inline SVG, viewBox units). */
+.dg .m-in { fill: #2557a7; }
+.dg .m-in-tint { fill: #eef1fb; }
+.dg .m-in-text { fill: #1d4486; }
+.dg .m-strongbar { fill: var(--ink); }
+.dg .m-fresh { fill: #e3f4ea; }
+.dg .m-x { stroke: #b3261e; }
+
+/* A consequence step in Indeed's red, not the shared orange. */
+.stage .seq-steps .is-warm { border-color: #b3261e; background: #fcecea; color: #8c1d18; }
+.seq-steps .is-warm::before { color: #b3261e; }
+
+/* Workaround and outcome: a wider measure so the headline sets in two lines beside the lede; cards at their own height. */
+:is(#workaround, #outcome) .copy { grid-column: 1 / 9; }
+:is(#workaround, #outcome) .lede { grid-column: 9 / -1; }
+:is(#workaround, #outcome) h2 { max-width: 24ch; }
+#outcome .cards { align-self: center; }
+#options h2 { max-width: 24ch; }
+
+/* Context: the stat sits in the copy column beside the comparison. */
+#tests .stats { margin-top: calc(.4 * var(--u)); }
+
+/* Storyboard cropped to its panels and captions (full width, y 255–925 of 1521×1034): the hand-lettered
+   USER / SCENARIO header goes, the margins are even (about 32px all round), and its cream paper reads as a card. */
+.board { box-sizing: border-box; aspect-ratio: 1521 / 670; height: auto; width: 100%; max-width: none; justify-self: center; overflow: hidden; }
+.board img { display: block; width: 100%; height: auto; margin-top: -16.765%; }
+.c-wide:has(.board) { row-gap: calc(4 * var(--u)); }
+/* When the row is shorter than the crop, scale the whole board down rather than clip its captions. */
+@media not ((orientation: portrait) and (max-width: 700px)) { #workaround .board { width: auto; height: 100%; max-width: 100%; } }
+
+/* Workaround versus Refresh: the after chain in Indeed blue, the workaround's end in a quiet red. */
+#one-post .seq--compare { grid-template-columns: calc(11 * var(--u)) minmax(0, 1fr); align-self: center; }
+.seq-tag--after { color: #2557a7; }
+#one-post .stage .seq-steps--after li { border-color: #2557a7; background: #eef1fb; color: #1d4486; }
+#one-post .seq-steps--after li::before { color: #2557a7; }
+#one-post .seq-steps--after .seq-arrow { stroke: #2557a7; }
+#one-post .stage .seq-steps--before li.is-warm { border-color: #e7b4b0; background: #fdf4f3; color: #8c1d18; font-weight: 500; }
+#one-post .seq-steps--before li.is-warm::before { color: #b3261e; }
+@media not ((orientation: portrait) and (max-width: 700px)) { #one-post .stage .seq-steps li { font-size: var(--t-lede); } }
+
+/* The shipped screen: as large as the row allows. */
+#on-the-post .shot { border-radius: var(--radius); }
+
+#tests .stage .stats { --d: 400ms; }
+#tests .stage .stats {
+  transition: opacity 500ms var(--ease) var(--d), transform 600ms var(--ease) var(--d);
+  .deck-ready .slide:not(.is-in) & { opacity: 0; transform: translateY(8px); }
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  .board { height: auto; width: 100%; }
+  #one-post .seq--compare { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}

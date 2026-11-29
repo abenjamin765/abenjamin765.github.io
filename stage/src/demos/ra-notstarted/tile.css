@@ -5,7 +5,7 @@
 .rn-row { position: absolute; left: 0; right: 0; top: 0; background: #fff; transition: transform 0.5s var(--ease); will-change: transform; }
 .rn-sort { color: #666; transition: color 0.2s var(--ease); }
 .rn-sort[data-on] { color: #222; font-weight: 600; }
-.rn-ic { position: relative; display: grid; width: 16px; height: 16px; }
+.rn .rt-tr--head .rn-ic { position: relative; display: grid; flex: none; width: 16px; height: 16px; }  /* beats .rt-tr--head span { display: flex } */
 .rn-ic svg { grid-area: 1 / 1; transition: opacity 0.2s var(--ease); }
 .rn-ic .rn-b { opacity: 0; color: #222; }
 .rn-sort[data-on] .rn-a { opacity: 0; }

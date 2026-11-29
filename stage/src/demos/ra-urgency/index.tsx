@@ -19,7 +19,7 @@ const ROWS = [
   { g: 2, k: 'skill', pre: 'Skill Practice:', name: 'Decimals', due: 'Due 7/03' },
 ] as const
 const GROUPS = ['New Assignments (2)', 'Overdue (2)', 'Due soon (2)']
-const ROW = 46, HEAD = 32
+const ROW = 48, HEAD = 38  // grouped: 3 heads + 6 rows = 402px, inside the 440px stage
 const flatY = ROWS.map((_, i) => i * ROW)
 const groupY = ROWS.map((r, i) => {
   const before = ROWS.filter((o, j) => o.g < r.g || (o.g === r.g && j < i)).length
@@ -39,7 +39,7 @@ const Icon = ({ k }: { k: string }) => (k === 'read' ? <Book size={18} strokeWid
 
 export default function RaUrgency() {
   return (
-    <Stage<S> width={700} height={300} compact={{ below: 600, width: 342, height: 300 }} initial={{ on: false }} poster={{ on: true }} script={script} play="loop" className="rt ru">
+    <Stage<S> width={700} height={440} compact={{ below: 600, width: 342, height: 440 }} initial={{ on: false }} poster={{ on: true }} script={script} play="loop" className="rt ru">
       {(s) => (
         <div className="rt-page ru-page">
           <div className="ru-list">

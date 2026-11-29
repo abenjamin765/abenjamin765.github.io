@@ -101,7 +101,7 @@ export default function AssignmentHub() {
       poster={{ open: true, sorted: true, tint: false }}
       script={script}
       play="loop"
-      cursor={{ at: { wide: { x: 860, y: 70 }, compact: { x: 330, y: 70 } }, style: 'arrow' }}
+      cursor={{ at: { wide: { x: 860, y: 70 }, compact: { x: 330, y: 70 } } }}
       className="ah"
     >
       {(s, _r, layout) => {

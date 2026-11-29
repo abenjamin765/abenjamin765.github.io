@@ -38,7 +38,7 @@ export default function GlGate() {
     <Stage<S>
       width={700}
       height={300}
-      compact={{ below: 600, width: 342, height: 300 }}
+      compact={{ below: 600, width: 342, height: 362 }}
       initial={initial}
       poster={{ lab: 'ok', pub: true }}
       script={script}

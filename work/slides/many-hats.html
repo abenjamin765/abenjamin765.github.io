@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slideshow · Many Hats + The Design Dash · Aaron Benjamin</title>
+  <meta name="description" content="A slideshow version of how I designed an open-source multi-agent system where specialist AI roles prepare the work, a critic challenges it, and a person approves it.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://www.aaronbenjamin.design/work/many-hats.html">
+  <link rel="icon" href="/assets/figma/aaron-hero.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/site.css?v=1795911636">
+  <script>document.documentElement.classList.add('deck-ready')</script>
+  <link rel="stylesheet" href="/slides.css?v=1795910684">
+  <link rel="stylesheet" href="/work/slides/many-hats.css?v=1795910684">
+</head>
+<body>
+  <header class="deck-bar">
+    <a href="/">Aaron Benjamin</a>
+    <div class="deck-tools">
+      <span class="deck-count" aria-live="polite">1 / 13</span>
+      <button class="deck-fs" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen (F)" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span class="fs-enter">Full screen</span><span class="fs-exit">Exit full screen</span></button>
+      <a class="deck-exit" href="/work/many-hats.html">Read the full case ✕</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="slide" id="start" aria-label="Title">
+      <div class="stage"><div class="frame c-title">
+        <div class="copy">
+          <p class="label">Many Hats + The Design Dash · Side project</p>
+          <h1>AI agents prepare and challenge the work. A person approves it.</h1>
+          <p class="lede">Specialist roles, shared facts, a critic who challenges the work without being responsible for delivering it, and a clear line where the human approves.</p>
+          <p class="byline">Creator · role boundaries, approval model, skill architecture and planning method · open source, public v0.1</p>
+        </div>
+        <img class="spot-art" src="/assets/img/spots/many-hats.webp" width="1400" height="956" alt="Illustration: a designer at a desk holding a check-mark stamp beside a coat rack of different hats.">
+      </div></div>
+    </section>
+
+    <section class="slide" id="problem" aria-label="The problem">
+      <div class="stage"><div class="frame c-stack">
+        <div class="copy">
+          <h2>Every handoff came back to me.</h2>
+          <p class="lede">A polished result was hiding reasoning nobody had finished.</p>
+        </div>
+        <figure class="seq" style="--n: 4" aria-label="My workflow: draft a plan, polish it with a general-purpose agent, hand pieces to general-purpose sub-agents. The output looked finished, but I still had to bring the specialist review myself: the domain model, the flows, the language, the risks.">
+          <ol class="seq-steps">
+            <li>Draft a plan<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
+            <li>Polish it with a general‑purpose agent<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
+            <li>Hand pieces to general‑purpose sub‑agents<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
+            <li class="is-warm">The output looks finished</li>
+          </ol>
+          <div class="seq-wait seq-wait--plain still-mine"><b>Still mine to review</b><span>The domain model</span><span>The flows</span><span>The language</span><span>The risks</span></div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="practice" aria-label="In practice">
+      <div class="stage"><div class="frame c-wide">
+        <div class="copy">
+          <p class="label">Library Holds · my public demo · interactive reconstruction</p>
+          <h2>A smaller scope, with the reason on record.</h2>
+        </div>
+        <p class="lede">An agent’s MVP came back with three extras. An independent critic objected: patrons only need to know when a book is ready and when to pick it up. I approved the smaller scope, and the reason stayed on record.</p>
+        <div class="demo demo--hero" style="--ar-l: 2; --ar-p: .663" data-stage="mh-holds" data-ss-wide data-wide data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide slide--dark" id="danger" aria-label="The danger">
+      <div class="stage"><div class="frame c-close">
+        <div class="copy">
+          <p class="label">The risk</p>
+          <p class="statement statement--long">The danger wasn’t bad output. It was output that looked done when the decisions hadn’t been made.</p>
+          <p class="lede">So the questions were about trust and accountability. When should an agent act on its own, when should it only recommend, and how does a person see what they’re approving?</p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="options" aria-label="Options explored">
+      <div class="stage"><div class="frame c-gallery">
+        <div class="copy">
+          <h2>How much should one agent own?</h2>
+          <p class="lede">Three setups, from one generalist to a team that answers to a person.</p>
+        </div>
+        <div class="gallery gallery--cards" style="--n: 1" role="list" aria-label="Three options: two dropped, one chosen">
+          <figure class="pat" role="listitem"><div class="pat-card"><strong>One capable generalist</strong><span>The simplest setup, but no separation between proposing and evaluating. Agreement starts to pass for review.</span></div><b class="stamp">Dropped</b></figure>
+          <figure class="pat" role="listitem"><div class="pat-card"><strong>Fully autonomous specialist team</strong><span>Fast, but agreement between roles would quietly become approval. That isn’t acceptable for decisions with real consequences.</span></div><b class="stamp">Dropped</b></figure>
+          <figure class="pat is-chosen" role="listitem"><div class="pat-card"><strong>Specialists prepare, a critic challenges, a person approves</strong><span>Each role has a written contract. The critic’s objections are kept as an artifact you can cite. Approval and any action outside the system stay with the human.</span></div><b class="stamp">Chosen</b></figure>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="team" aria-label="The team">
+      <div class="stage"><div class="frame c-stack">
+        <div class="copy">
+          <h2>Thirteen hats, one accountable person.</h2>
+          <p class="lede">Each role has its own hat, written contract and approval limits.</p>
+        </div>
+        <ul class="hats" role="list" aria-label="The thirteen roles, plus you as the approver">
+          <li><img src="/assets/hats/liza.png" width="210" height="210" alt=""><b>Liza</b><span>Product Lead</span></li>
+          <li><img src="/assets/hats/luke.png" width="210" height="210" alt=""><b>Luke</b><span>Domain &amp; Systems</span></li>
+          <li><img src="/assets/hats/charlie.png" width="210" height="210" alt=""><b>Charlie</b><span>Product Designer</span></li>
+          <li><img src="/assets/hats/iris.png" width="210" height="210" alt=""><b>Iris</b><span>UI &amp; Design Systems</span></li>
+          <li><img src="/assets/hats/echo.png" width="210" height="210" alt=""><b>Echo</b><span>Content Designer</span></li>
+          <li><img src="/assets/hats/scout.png" width="210" height="210" alt=""><b>Scout</b><span>Research</span></li>
+          <li><img src="/assets/hats/finn.png" width="210" height="210" alt=""><b>Finn</b><span>Full‑Stack Engineer</span></li>
+          <li><img src="/assets/hats/relay.png" width="210" height="210" alt=""><b>Relay</b><span>Integrations</span></li>
+          <li><img src="/assets/hats/ledger.png" width="210" height="210" alt=""><b>Ledger</b><span>Data &amp; Analytics</span></li>
+          <li><img src="/assets/hats/cipher.png" width="210" height="210" alt=""><b>Cipher</b><span>Security &amp; Privacy</span></li>
+          <li><img src="/assets/hats/harbor.png" width="210" height="210" alt=""><b>Harbor</b><span>DevOps &amp; Reliability</span></li>
+          <li><img src="/assets/hats/sentry.png" width="210" height="210" alt=""><b>Sentry</b><span>Quality Reviewer</span></li>
+          <li class="is-critic"><img src="/assets/hats/allie.png" width="210" height="210" alt=""><b>Allie</b><span>Product Critic</span><i>Never owns delivery</i></li>
+          <li class="is-you"><span class="you-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><b>You</b><span>Approver</span></li>
+        </ul>
+      </div></div>
+    </section>
+
+    <section class="slide" id="layers" aria-label="Decision 1">
+      <div class="stage"><div class="frame c-wide">
+        <div class="copy">
+          <p class="label">Decision 1 of 4</p>
+          <h2>Separate the role from the project.</h2>
+        </div>
+        <p class="lede">Stable roles, reusable skills, shared knowledge and project deliverables live in separate layers, so one project’s fix can’t quietly rewrite everyone’s rules.</p>
+        <div class="demo tile--tint-blue" style="--ar-l: 2.333; --ar-p: 1.14" data-stage="mh-layers" data-ss-wide data-wide data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="critic" aria-label="Decision 2">
+      <div class="stage"><div class="frame c-mirror">
+        <div class="copy">
+          <p class="label">Decision 2 of 4</p>
+          <h2>A critic who doesn’t deliver.</h2>
+          <p class="lede">Allie challenges the plan without having to defend it, so proposing and evaluating stay separate. She’s the one who questioned the Library Holds extras.</p>
+        </div>
+        <div class="demo tile--dark" style="--ar-l: 1.133; --ar-p: 1.14" data-stage="mh-critic" data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="approval" aria-label="Decision 3">
+      <div class="stage"><div class="frame c-split">
+        <div class="copy">
+          <p class="label">Decision 3 of 4</p>
+          <h2>Agreement isn’t approval.</h2>
+          <p class="lede">Specialists recommend. You choose the tradeoffs and approve anything consequential, the way I approved the smaller Library Holds scope.</p>
+        </div>
+        <div class="demo tile--paper" style="--ar-l: 1.133; --ar-p: 1.14" data-stage="mh-approval" data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="objects" aria-label="Decision 4">
+      <div class="stage"><div class="frame c-side">
+        <div class="copy">
+          <p class="label">Decision 4 of 4</p>
+          <h2>Define the objects before the behavior.</h2>
+          <p class="lede">Every plan starts from a shared object model, so flows, interface states and requirements all point at the same rules. Review gates scale with risk.</p>
+        </div>
+        <div class="demo tile--tint-sand" style="--ar-l: 2.333; --ar-p: 1.14" data-stage="mh-objects" data-ss-wide data-wide data-ss-fill></div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="built" aria-label="What exists">
+      <div class="stage"><div class="frame c-split">
+        <div class="copy">
+          <p class="label">Outcome</p>
+          <h2>Public, replayable, and part of my daily practice.</h2>
+          <p class="lede">v0.1 is public and cloneable. I use it for design dashes, prototyping and feature work.</p>
+          <p class="note">On a real project, the method helped narrow an attention‑prediction tool’s promise to “predicted early viewing order”, before any of it was built.</p>
+        </div>
+        <figure class="build" role="img" aria-label="The first implementation mapped 53 Design Dash methods into 15 portable skills and 13 role contracts with explicit approval limits, with adapters so they work across different agent tools.">
+          <div class="build-box build-box--methods">
+            <p class="build-n"><b>53</b> Design Dash methods</p>
+            <div class="build-units" style="--cols: 18"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="build-fork" aria-hidden="true"><i></i></div>
+          <div class="build-pair">
+            <div class="build-box">
+              <p class="build-n"><b>15</b> portable skills</p>
+              <div class="build-units build-units--skills" style="--cols: 8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="build-box">
+              <p class="build-n"><b>13</b> role contracts</p>
+              <div class="build-hats"><img src="/assets/hats/liza.png" width="210" height="210" alt=""><img src="/assets/hats/luke.png" width="210" height="210" alt=""><img src="/assets/hats/charlie.png" width="210" height="210" alt=""><img src="/assets/hats/iris.png" width="210" height="210" alt=""><img src="/assets/hats/echo.png" width="210" height="210" alt=""><img src="/assets/hats/scout.png" width="210" height="210" alt=""><img src="/assets/hats/finn.png" width="210" height="210" alt=""><img src="/assets/hats/relay.png" width="210" height="210" alt=""><img src="/assets/hats/ledger.png" width="210" height="210" alt=""><img src="/assets/hats/cipher.png" width="210" height="210" alt=""><img src="/assets/hats/harbor.png" width="210" height="210" alt=""><img src="/assets/hats/sentry.png" width="210" height="210" alt=""><img src="/assets/hats/allie.png" width="210" height="210" alt=""></div>
+              <p class="build-sub">with explicit approval limits</p>
+            </div>
+          </div>
+          <div class="build-join" aria-hidden="true"><i></i></div>
+          <p class="build-adapt">Adapters, so they work across different agent tools</p>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="results" aria-label="Results">
+      <div class="stage"><div class="frame c-chart">
+        <div class="copy">
+          <p class="label">In my own projects</p>
+          <h2>I care more about the first number.</h2>
+          <p class="lede">Each of those issues changed a design decision. Finding them before my review meant I started it with those questions already raised, instead of running into them late.</p>
+        </div>
+        <div class="results">
+          <div class="stats">
+            <p class="stat"><b>2.7×</b>more substantive issues surfaced before my review, <span class="nb">3 → 8</span> per project<span class="dots" aria-hidden="true"><span class="dots-3"><i></i><i></i><i></i></span><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg><span class="dots-8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></p>
+            <p class="stat"><b>40%</b>less time from a fuzzy brief to a reviewable plan</p>
+          </div>
+          <p class="caveat">These are observations from my own practice, not a study. I recorded them during real project work, across more than ten projects over at least six months. A substantive issue is one that materially changed a design decision. The projects differed from each other, and I was both the designer and the person counting.</p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide slide--dark" id="end" aria-label="Where it stands">
+      <div class="stage"><div class="frame c-close">
+        <div class="copy">
+          <p class="label">Where it stands</p>
+          <p class="statement statement--long">It’s part of my daily practice. The open question is whether other designers can pick it up.</p>
+          <p class="lede">I use it on real projects, including Green Loom and this portfolio. I haven’t yet made it easy for someone else to start with.</p>
+        </div>
+        <p class="links">
+          <a href="/work/many-hats.html">Read the full case</a>
+          <a href="https://github.com/abenjamin765/many-hats">Many Hats on GitHub</a>
+          <a href="https://github.com/abenjamin765/design-dash">The Design Dash on GitHub</a>
+          <a href="/work/slides/orbit.html">Next case · Orbit</a>
+          <a href="mailto:hello@aaronbenjamin.design">hello@aaronbenjamin.design</a>
+        </p>
+      </div></div>
+    </section>
+  </main>
+
+
+  <div class="deck-progress" aria-hidden="true"></div>
+  <div class="deck-nav">
+    <button type="button" data-go="-1" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+    <button type="button" data-go="1" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <script type="module" src="/assets/stage/mount-BMAw8OIC.js"></script>
+  <script src="/slides.js?v=1795910684" defer></script>
+</body>
+</html>

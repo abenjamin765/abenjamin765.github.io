@@ -114,7 +114,7 @@ export function FlyBody({
     <>
       <div className="pm-fly__body">
         <div className="pm-fly__title" data-tile={tile || undefined}>
-          {!tile && 'Apply markdown'}
+          Apply markdown
           <span className="hd-x" data-target={closeTarget} data-cursor="pointer"><X size={20} strokeWidth={2} /></span>
         </div>
         <Field label="Reason for Markdown" value={reason} placeholder="Select a reason" trailing={<Chev />} box={reasonTarget ? { 'data-target': reasonTarget, 'data-cursor': 'pointer' } : undefined} />

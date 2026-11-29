@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slideshow · Shapes · From mess to shape · Aaron Benjamin</title>
+  <meta name="description" content="A slideshow version of Shapes: what it takes to design with AI rather than ask it to design for you. Instruments, what the experiments taught us, a semantic foundation, four specimens, and a proposed shared canvas for humans and agents.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://www.aaronbenjamin.design/work/shapes.html">
+  <link rel="icon" href="/assets/figma/aaron-hero.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/site.css?v=1795911636">
+  <script>document.documentElement.classList.add('deck-ready')</script>
+  <link rel="stylesheet" href="/slides.css?v=1795910684">
+  <link rel="stylesheet" href="/work/slides/shapes.css?v=1796000000">
+</head>
+<body>
+  <header class="deck-bar">
+    <a href="/">Aaron Benjamin</a>
+    <div class="deck-tools">
+      <span class="deck-count" aria-live="polite">1 / 14</span>
+      <button class="deck-fs" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen (F)" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span class="fs-enter">Full screen</span><span class="fs-exit">Exit full screen</span></button>
+      <a class="deck-exit" href="/work/shapes.html">Read the full case ✕</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="slide" id="start" aria-label="Title">
+      <div class="stage"><div class="frame c-cover">
+        <div class="copy">
+          <p class="label">Shapes · Design research and product direction</p>
+          <h1>From mess to shape.</h1>
+          <p class="lede">A shared creative environment for humans and agents. How do you design <em>with</em> AI, rather than ask it to design for you?</p>
+          <p class="byline">Founder and principal investigator · independent project, in development</p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="rooms" aria-label="Two rooms">
+      <div class="stage"><div class="frame c-hero">
+        <div class="copy">
+          <p class="label">The problem</p>
+          <h2>Designing with someone in another room.</h2>
+          <p class="lede">I direct a small team of coding agents; from here, “we” is them and me. One agent’s change to a real retail app passed every Shapes check. I still had to explain four spacing and alignment problems that no rule caught.</p>
+        </div>
+        <figure class="at">
+          <div class="demo tile--paper" style="--ar-l: 2.286; --ar-p: .688" data-stage="sh-rooms" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="mess" aria-label="Design is messy">
+      <div class="stage"><div class="frame c-band">
+        <div class="copy">
+          <p class="label">How design actually moves</p>
+          <h2>Sometimes we start with a button. Sometimes with a business rule.</h2>
+          <p class="lede">Our tools should follow how we think. I’m designing for people who already know how to design, and for the design engineers beside them, who want AI’s help without giving up creative control.</p>
+        </div>
+        <figure class="at">
+          <div class="demo demo--bare" style="--ar-l: 2; --ar-p: .852" data-stage="sh-mess" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="layers" aria-label="Layers and meaning">
+      <div class="stage"><div class="frame c-hero">
+        <div class="copy">
+          <p class="label">The missing materials</p>
+          <h2>A recipe isn’t rectangles and text.</h2>
+          <p class="lede">It has ingredients, quantities, steps and things a person can do with it. What if those were the materials we designed with? Layout and styling stay; meaning becomes first-class too.</p>
+        </div>
+        <figure class="at">
+          <div class="demo tile--paper" style="--ar-l: 2; --ar-p: .639" data-stage="sh-layers" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="instruments" aria-label="Instruments">
+      <div class="stage"><div class="frame c-inst">
+        <div class="copy">
+          <p class="label">Instruments</p>
+          <h2>First guess: agents needed better instruments.</h2>
+          <p class="lede">Functions an agent calls to measure or change one property of a design. Here, one colour now passes on all three surfaces, and the receipt names the one that decided it.</p>
+          <ul class="strip">
+            <li><b>Geometry</b><span>In the repository, with a playground on shapeslab.dev. Its <code>nest</code> is a utility, not an instrument.</span></li>
+            <li><b>Composition</b><span>In the repository, with a playground on shapeslab.dev.</span></li>
+            <li><b>Motion</b><span>A first slice: <code>shapes-motion</code>, CLI and MCP, no UI yet.</span></li>
+          </ul>
+        </div>
+        <figure class="rcpt" role="img" aria-label="A Color Lab fix, run on version 0.4.1. The call: shapes-color fix, foreground c2410c, on three backgrounds: f4f1ea, e7e3d9 and ffffff. Before, the orange measured 4.041 on e7e3d9, under the 4.5 that normal text needs at AA. The output: fix c2410c to b73900, normal text at AA, feasible. Surface 1, f4f1ea, 5.1732, slack 0.6732. Surface 2, e7e3d9, 4.5537, slack 0.0537, marked as the binding surface. Surface 3, ffffff, 5.8354, slack 1.3354. Roles digest 8a76aeb6b3d9.">
+          <div class="rcpt-term">
+            <p class="rcpt-call"><span class="prompt">$</span> shapes-color fix --fg c2410c --bg f4f1ea --bg e7e3d9 --bg ffffff</p>
+            <div class="rcpt-out">
+              <span class="l">fix <i class="s">#c2410c</i> -&gt; <i class="s">#b73900</i>  (normal-text at AA; feasible)</span>
+              <span class="l" style="--in: 1">#f4f1ea  surface-1  <i class="n">5.1732</i>  slack 0.6732</span>
+              <span class="l is-mark" style="--in: 1">#e7e3d9  surface-2  <i class="n">4.5537</i>  slack 0.0537  <i class="k">&lt;- binding surface</i></span>
+              <span class="l" style="--in: 1">#ffffff  surface-3  <i class="n">5.8354</i>  slack 1.3354</span>
+              <span class="l" style="--in: 1">roles digest 8a76aeb6b3d9</span>
+            </div>
+          </div>
+          <div class="sw3" aria-hidden="true">
+            <p style="--bg: #f4f1ea"><b>Aa</b><span><s>4.59</s> 5.17</span></p>
+            <p class="is-bind" style="--bg: #e7e3d9"><b>Aa</b><span><s>4.04</s> 4.55</span></p>
+            <p style="--bg: #ffffff"><b>Aa</b><span><s>5.18</s> 5.84</span></p>
+          </div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="evidence" aria-label="What the experiments taught us">
+      <div class="stage"><div class="frame c-wall">
+        <div class="copy">
+          <p class="label">What the experiments taught us</p>
+          <h2>Some instruments helped. One was never called.</h2>
+        </div>
+        <ul class="wall">
+          <li class="ev ev--yes"><b class="ev-tag">Supported</b><strong>Color</strong>
+            <p class="ev-num">4.041 → 4.5537 <span>on #e7e3d9</span></p>
+            <span>One colour passes on every surface, and the receipt names the binding one. In one session it changed an agent’s real decision: it split <code>--accent</code> from <code>--accent-text</code>.</span></li>
+          <li class="ev ev--no"><b class="ev-tag">Not supported</b><strong>Composition</strong>
+            <p class="ev-num">0 calls</p>
+            <span>The agent given Composition never called it. An agent that can solve a task with CSS it knows doesn’t stop to learn an instrument. One rater, one session per arm.</span></li>
+          <li class="ev ev--yes"><b class="ev-tag">Supported</b><strong>Layout matrix</strong>
+            <p class="ev-num">0 failures <span>in 18 conditions</span></p>
+            <span>A real browser found defects that Composition’s calculated check had marked satisfied. In Fennel at 320&nbsp;px, “New recipe” paints above the search field. A known-good region failed none of the 18 conditions.</span></li>
+          <li class="ev ev--motion"><b class="ev-tag">Narrow</b><strong>Motion: a still or frames?</strong>
+            <div class="ev-pics">
+              <img src="/assets/img/shapes/probe-still.webp" width="812" height="112" alt="The probe’s still image: two panels, both fully open, identical.">
+              <img src="/assets/img/shapes/probe-frames.webp" width="2005" height="168" alt="The probe’s frames: each panel captured at 0, 50, 100, 150 and 200 ms after opening. Row A fades in; row B is already open at 0 ms.">
+            </div>
+            <span>The two settled states differ in 0 of 18,142&nbsp;pixels, and all three models said a still couldn’t decide. Given five frames each, all three named the panel that didn’t animate. The control item was invalid as built, so this holds for this one pair only.</span></li>
+        </ul>
+      </div></div>
+    </section>
+
+    <section class="slide slide--dark" id="turn" aria-label="The turn">
+      <div class="stage"><div class="frame c-turn">
+        <div class="copy">
+          <p class="label">The turn</p>
+          <p class="statement">Having design tools isn’t the same as being a designer.</p>
+          <p class="lede">A precise answer to one question isn’t a design, and an instrument that goes uncalled does nothing. So we turned to how agents understand the software they’re designing.</p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="foundations" aria-label="Three foundations">
+      <div class="stage"><div class="frame c-hero">
+        <div class="copy">
+          <p class="label">Three foundations</p>
+          <h2>What exists, what matters here, how to show it.</h2>
+          <ul class="defs">
+            <li><b>Object library</b>The product’s own record of what exists and what each action does.</li>
+            <li><b>View model</b>For one screen, what matters and what the screen is for. It may narrow the library, never contradict it.</li>
+            <li><b>Shapes Kit</b>Patterns, behaviour contracts and craft rules, written as testable requirements. Not a component library.</li>
+          </ul>
+        </div>
+        <figure class="at">
+          <div class="demo tile--paper" style="--ar-l: 2; --ar-p: .577" data-stage="sh-foundations" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="recipe" aria-label="The living recipe">
+      <div class="stage"><div class="frame c-hero">
+        <div class="copy">
+          <p class="label">One object, many expressions</p>
+          <h2>Change the servings once. Every view follows.</h2>
+          <p class="lede">Fennel’s red lentil dal, from 4 to 6 servings: 250&nbsp;g of lentils becomes 380&nbsp;g, not 375, because Fennel rounds. Every view reads the same id, <code>recipe.yield</code>.</p>
+        </div>
+        <figure class="at">
+          <div class="demo tile--tint-sand" style="--ar-l: 2; --ar-p: .597" data-stage="sh-recipe" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="specimens" aria-label="Four specimens and the kit">
+      <div class="stage"><div class="frame c-gallery">
+        <div class="copy">
+          <p class="label">A design language</p>
+          <h2>Four products first. Then the kit.</h2>
+          <p class="lede">We built four different products, then extracted the kit from them. The specimen code didn’t shrink.</p>
+          <ul class="kitn">
+            <li><b>279</b> lines of kit CSS, against a 450 budget</li>
+            <li><b>405</b> lines of kit JS, no dependencies, against 600</li>
+            <li><b>257 / 292</b> specimen lines deleted / inserted</li>
+            <li><b>49 / 49</b> kit tests pass</li>
+            <li><b>51 of 51</b> Harbourlight bindings resolve</li>
+          </ul>
+        </div>
+        <figure class="kit">
+          <div class="kit-grid">
+            <img src="/assets/img/shapes/kit-harbourlight.webp" width="1440" height="900" alt="Harbourlight, a ferry operations workspace: a sidebar of views and routes, a list of sailings with loads and status, and a detail pane for a sailing delayed 20 minutes.">
+            <img src="/assets/img/shapes/kit-fennel.webp" width="1440" height="900" alt="Fennel, a recipe workspace: braised chicken with lemon and olives, with a servings stepper above the ingredients and numbered method steps.">
+            <img src="/assets/img/shapes/kit-cooperage.webp" width="1440" height="900" alt="The Cooperage, a venue booking flow at step 2 of 5: guest count, room layout, and a list of rooms with fit and price beside a booking summary.">
+            <img src="/assets/img/shapes/kit-backbeat.webp" width="1440" height="900" alt="Backbeat, a beat sketchpad: a step sequencer for kick, snare, clap, hat and bass above a song timeline of patterns.">
+          </div>
+          <figcaption class="note">“Chromium, WebKit, and Firefox all pass 100% of checks with 0 axe violations across all four specimens.” Captures of the specimens after extraction, 1440&nbsp;px.</figcaption>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="applied" aria-label="AP-1, the first applied test">
+      <div class="stage"><div class="frame c-quote">
+        <div class="copy">
+          <p class="label">In the wild · AP-1</p>
+          <blockquote class="ap">In the first applied test, a coding agent improved the staff order screen of a real production retail app, using Shapes’ object library, behaviour patterns and craft rules alongside the app’s own design system. It made the order’s state and next step clearer, hid actions the server would refuse, and rewrote each confirmation to name its actual effects on stock and money. An independent review confirmed every consequence sentence matched the server code, and the change was merged.</blockquote>
+        </div>
+        <div class="bounds">
+          <p class="label">Its bounds</p>
+          <ul class="facts">
+            <li>One test, with no controlled comparison.</li>
+            <li>Shapes changed four decisions.</li>
+            <li>The agent’s model covered 20% of the app’s existing model, though 100% of its lifecycle states, and found one action that model lacked.</li>
+            <li><code>context</code> added nothing with a single author.</li>
+            <li>I then found four craft problems that no Shapes rule caught. They were fixed before merging.</li>
+          </ul>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="canvas" aria-label="The proposed canvas">
+      <div class="stage"><div class="frame c-mirror c-mirror--wide">
+        <div class="copy">
+          <p class="label">Proposed direction</p>
+          <h2>A toolbox needs a workshop.</h2>
+          <ol class="moments">
+            <li><b>Make a mess</b><span>Notes, questions and a rough idea, with the agent’s question beside them.</span></li>
+            <li><b>Give meaning a form</b><span>Drag the Ingredients collection into a view, and it becomes a list.</span></li>
+            <li><b>Explore, then synthesize</b><span>Compare alternatives side by side. Earlier versions stay on the canvas.</span></li>
+          </ol>
+        </div>
+        <figure class="at">
+          <div class="demo tile--paper" style="--ar-l: 1.778; --ar-p: .577" data-stage="sh-canvas" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="status" aria-label="What’s built and what’s next">
+      <div class="stage"><div class="frame c-stack">
+        <div class="copy">
+          <p class="label">What’s built · what’s next</p>
+          <h2>Working foundations. A direction not yet built.</h2>
+        </div>
+        <div class="cols">
+          <div class="col col--built"><p class="label">Implemented</p><ul>
+            <li>Color Lab, on npm as <code>shapes-color-lab</code> 0.4.1</li>
+            <li>Geometry and Composition, in the repository</li>
+            <li>The real-browser layout matrix</li>
+            <li>Object library, first slice, with its queries and checks</li>
+            <li>View-model spec, bindings verified in all four specimens</li>
+            <li>Shapes Kit, extracted from four specimens</li>
+            <li>Atlas, as repository tooling and a site explorer</li>
+            <li>Motion, a first slice; its central hypothesis holds only weakly</li>
+          </ul></div>
+          <div class="col col--next"><p class="label">Planned</p><ul>
+            <li>Model refinements: status tracks, step sequences, four motion-schema gaps</li>
+            <li>More applied tests after AP-1</li>
+            <li>Recipe app and Orbit experiments, not started</li>
+          </ul></div>
+          <div class="col col--idea"><p class="label">Conceptual</p><ul>
+            <li>The shared human–agent canvas</li>
+            <li>A canvas vertical slice</li>
+            <li>Reusing Design Dash’s reference, fork and promote</li>
+          </ul></div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="end" aria-label="A place to think together">
+      <div class="stage"><div class="frame c-end">
+        <div class="copy">
+          <p class="label">A place to think together</p>
+          <p class="statement statement--long">What if designing with AI didn’t feel like giving instructions to someone in another room?</p>
+          <p class="links">
+            <a href="/work/shapes.html">Read the full case</a>
+            <a href="https://shapeslab.dev/">shapeslab.dev</a>
+            <a href="https://www.npmjs.com/package/shapes-color-lab">Color Lab on npm</a>
+            <a href="/work/slides/many-hats.html">Next case · Many Hats</a>
+          </p>
+        </div>
+        <figure class="at">
+          <div class="demo tile--paper" style="--ar-l: 2.286; --ar-p: .688" data-stage="sh-together" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
+      </div></div>
+    </section>
+
+  </main>
+
+
+  <div class="deck-progress" aria-hidden="true"></div>
+  <div class="deck-nav">
+    <button type="button" data-go="-1" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+    <button type="button" data-go="1" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <script type="module" src="/assets/stage/mount-BMAw8OIC.js"></script>
+  <script src="/slides.js?v=1795910684" defer></script>
+</body>
+</html>

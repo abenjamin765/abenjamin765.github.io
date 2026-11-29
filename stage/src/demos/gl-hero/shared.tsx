@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import './shared.css'
 
-export const ACCENT = '#29a383'
+export const ACCENT = '#0f6b45'
 
 /** Two or more values stacked in one slot; `at` picks the visible one, earlier ones leave upward. */
 export function Swap({ at, children, className }: { at: number; children: ReactNode[]; className?: string }) {

@@ -1,0 +1,11 @@
+.hla .ss-stage { background: transparent; --ease: cubic-bezier(0.23, 1, 0.32, 1); }
+.hla .ss-stage .hla-page { position: absolute; inset: 24px; color: var(--ink); }
+.hla .ss-stage .hla-page p { margin: 0; }
+.hla .ss-stage .hla-k { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); }
+.hla .ss-stage .hla-k--or { color: var(--or); }
+.hla .ss-stage .hla-old { margin-top: 8px !important; font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; color: var(--mut); }
+.hla .ss-stage .hla-burden { display: inline-block; margin-top: 6px !important; font-size: 16px; font-weight: 500; color: var(--ink); background: linear-gradient(currentColor, currentColor) 0 55% / 0% 2px no-repeat; transition: background-size .4s var(--ease), color .4s ease; }
+.hla .ss-stage .hla-burden[data-strike] { background-size: 100% 2px; color: var(--mut); }
+.hla .ss-stage .hla-new { position: absolute; left: 0; right: 0; bottom: 0; padding-top: 18px; border-top: 2px solid var(--or); opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .55s var(--ease); will-change: transform; }
+.hla .ss-stage .hla-new[data-on] { opacity: 1; transform: none; }
+.hla .ss-stage .hla-ask { margin-top: 8px !important; font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }

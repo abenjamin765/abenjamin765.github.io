@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slideshow · Green Loom · Everything behind the buy button · Aaron Benjamin</title>
+  <meta name="description" content="A slideshow version of Green Loom: how my co-founder and I designed and built retail software for regulated stores, from what a product is to one order traced from catalog to handoff.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://www.aaronbenjamin.design/work/green-loom.html">
+  <link rel="icon" href="/assets/figma/aaron-hero.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/site.css?v=1795911636">
+  <script>document.documentElement.classList.add('deck-ready')</script>
+  <link rel="stylesheet" href="/slides.css?v=1795910684">
+  <link rel="stylesheet" href="/work/slides/green-loom.css?v=1796200000">
+</head>
+<body>
+  <header class="deck-bar">
+    <a href="/">Aaron Benjamin</a>
+    <div class="deck-tools">
+      <span class="deck-count" aria-live="polite">1 / 13</span>
+      <button class="deck-fs" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen (F)" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span class="fs-enter">Full screen</span><span class="fs-exit">Exit full screen</span></button>
+      <a class="deck-exit" href="/work/green-loom.html">Read the full case ✕</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="slide" id="start" aria-label="Title">
+      <div class="stage"><div class="frame c-title">
+        <div class="copy">
+          <p class="label">Green Loom · Co-founder</p>
+          <h1>Everything behind the buy button.</h1>
+          <p class=”lede”>An operations platform for regulated retail: a catalog with a lab-record gate on publishing, orders dispatched through four lanes, and rules that derive from what the system holds — not typed as claims.</p>
+          <p class=”byline”>Designed and built with my co-founder as co-decision-maker · all my engineering, partly written with AI coding tools I directed · August 2026 to now</p>
+        </div>
+        <figure class="at">
+          <picture class="demo ui" style="--ar-l: 1.096; --x: 0; --y: 0; --w: .5; --h: .73; --ar-p: .711; --pw: 1; --ph: .65"><source media="(orientation: portrait) and (max-width: 700px)" srcset="/assets/img/green-loom/ui-dispatch-board-phone.webp" width="780" height="1688"><img src="/assets/img/green-loom/ui-dispatch-board.webp" width="2880" height="1800" loading="lazy" alt="The Green Loom order board: an order on hold with an exception and a Retry button, a guest pickup waiting for payment with 25 minutes left, and a pickup in the queue marked Late."></picture>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="rabbit-hole" aria-label="01 The rabbit hole">
+      <div class="stage"><div class="frame c-map">
+        <div class="copy">
+          <p class="label">01 · The rabbit hole</p>
+          <h2>How hard could it be to open a store?</h2>
+          <p class="lede">Find something people want to buy. Put it on a shelf. Open the doors. In a regulated industry, that simple idea turns into questions about products, people, software and the rules that connect them.</p>
+        </div>
+        <figure class="at">
+          <div class="demo tile--paper" style="--ar-l: 2; --ar-p: .639" data-stage="gl-map" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="product" aria-label="02 What exactly is a product?">
+      <div class="stage"><div class="frame c-side">
+        <div class="copy">
+          <p class="label">02 · What exactly is a product?</p>
+          <h2>One thing on the shelf. Several in the system.</h2>
+          <p class="lede">A product holds no price or stock. A listing is one package’s offer at one store. Stock is counted per store and location. A batch belongs to its lab result.</p>
+          <p class="lede lede--small">So we modelled the business before the screens: 91 objects in 12 domains, by my count today.</p>
+        </div>
+        <figure class="at">
+          <div class="demo tile--paper" style="--ar-l: 2; --ar-p: .577" data-stage="gl-anatomy" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="catalog" aria-label="02 The model, on screen">
+      <div class="stage"><div class="frame c-top">
+        <div class="copy">
+          <p class="label">02 · The model, on screen</p>
+          <h2>The lab gate, made visible.</h2>
+          <p class="lede">Each row is a listing. Paperwork shows whether its lab record is checked, expired or unchecked, and a price someone set by hand says so.</p>
+        </div>
+        <figure class="at">
+          <picture class="demo ui" style="--ar-l: 2.64; --x: .017; --y: .265; --w: .853; --h: .517; --ar-p: .717; --px: .595; --pw: .231; --ph: .516"><img src="/assets/img/green-loom/ui-products.webp" width="2880" height="1800" loading="lazy" alt="The Green Loom products table. Paperwork column: Lab record checked, Lab record expired, Lab record unchecked. One price is marked Price pinned by hand; two quantities are flagged Low stock; statuses are Published or Draft."></picture>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="listing" aria-label="02 Menu Item becomes Listing">
+      <div class="stage"><div class="frame c-top">
+        <div class="copy">
+          <p class="label">02 · The ambiguity we removed</p>
+          <h2>A menu item is really a listing.</h2>
+          <p class="lede">Three names competed. We chose Listing and kept Menu Item as a migration alias. Now one store’s price edit can’t change another store’s.</p>
+        </div>
+        <figure class="at">
+          <div class="demo tile--tint-sand" style="--ar-l: 2.4; --ar-p: .639" data-stage="gl-listing" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="rules" aria-label="03 What if the software knew the rules?">
+      <div class="stage"><div class="frame c-wide">
+        <div class="copy">
+          <p class="label">03 · What if the software knew the rules?</p>
+          <h2>One rule, four experiences.</h2>
+        </div>
+        <p class="lede">Rules live below the interface, and status is derived from what the system holds (lab record, hours, lot holds), never typed as a claim. Closing a store releases held stock, refuses checkout, blocks staff from accepting orders and stops anything leaving the store.</p>
+        <figure class="at">
+          <div class="demo tile--paper" style="--ar-l: 2; --ar-p: .577" data-stage="gl-closure" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="refusal" aria-label="03 A refusal, carried through">
+      <div class="stage"><div class="frame c-top">
+        <div class="copy">
+          <p class="label">03 · A refusal, carried through</p>
+          <h2>Staff see what the shopper was told.</h2>
+          <p class="lede">Checkout refused an address outside the delivery zone. The same words reach staff, and the cart is kept for the next try.</p>
+        </div>
+        <figure class="at">
+          <picture class="demo ui" style="--ar-l: 2.03; --x: .24; --y: .03; --w: .735; --h: .58; --ar-p: .71; --px: 0; --py: .077; --pw: 1; --ph: .65"><source media="(orientation: portrait) and (max-width: 700px)" srcset="/assets/img/green-loom/ui-unfinished-checkouts-phone.webp" width="780" height="1688"><img src="/assets/img/green-loom/ui-unfinished-checkouts.webp" width="2880" height="1800" loading="lazy" alt="Unfinished checkouts in Green Loom: Maya Rivera, last tried Friday, 3 tries. A banner reads: What checkout told them: That ZIP code is outside this Store’s delivery area. Below the cart: Their cart is kept. When they try again and the order goes in, it leaves this list on its own."></picture>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide slide--dark" id="modular" aria-label="04 Together, without being all-in-one">
+      <div class="stage"><div class="frame c-turn">
+        <div class="copy">
+          <p class="label">04 · Together, without being all-in-one</p>
+          <p class="statement">Today Green Loom is one product. Modular is a set of seams.</p>
+          <ul class="seams">
+            <li><b>One object model</b>a shared vocabulary for the whole product</li>
+            <li><b>One design system</b>envy, shared by staff and shopper screens</li>
+            <li><b>Capability-based permissions</b>Owner, Manager and Crew</li>
+            <li><b>Vendor-adapter seams</b>age checks, lab reports, zone import</li>
+          </ul>
+          <p class="lede">A family of nine modules is the direction, not built. There are no POS or inventory integrations yet.</p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="envy" aria-label="05 Same thing, different needs">
+      <div class="stage"><div class="frame c-side">
+        <div class="copy">
+          <p class="label">05 · Same thing, different needs</p>
+          <h2>Components that know what they show.</h2>
+          <p class="lede">In envy, a component is registered against an object: what it reads, in which context, and what it lets you do. A test checks every entry against the object library.</p>
+          <p class="lede lede--small"><a href="/work/shapes.html">Shapes</a> generalises this idea.</p>
+        </div>
+        <figure class="at">
+          <div class="demo tile--paper" style="--ar-l: 2.182; --ar-p: .577" data-stage="gl-chain" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="order" aria-label="06 All of that, just to place an order">
+      <div class="stage"><div class="frame c-top">
+        <div class="copy">
+          <p class="label">06 · The payoff</p>
+          <h2>All of that, just to place an order.</h2>
+          <p class="lede">One order: create the record, publish the listing, check eligibility, manage it on the board, hand it over.</p>
+        </div>
+        <figure class="at">
+          <div class="demo tile--tint-sand" style="--ar-l: 1.778; --ar-p: .559" data-stage="gl-order" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="board" aria-label="06 The real board">
+      <div class="stage"><div class="frame c-top">
+        <div class="copy">
+          <p class="label">06 · The real board</p>
+          <h2>Where every order ends up.</h2>
+          <p class="lede">On hold, in queue, packing, dispatched. What needs attention is flagged, a late order says so, and the card tells staff what to collect at handoff.</p>
+        </div>
+        <figure class="at">
+          <picture class="demo ui" style="--ar-l: 2.81; --x: 0; --y: .15; --w: 1; --h: .57; --ar-p: .70; --py: .25; --pw: 1; --ph: .66"><source media="(orientation: portrait) and (max-width: 700px)" srcset="/assets/img/green-loom/ui-dispatch-board-phone.webp" width="780" height="1688"><img src="/assets/img/green-loom/ui-dispatch-board.webp" width="2880" height="1800" loading="lazy" alt="The Green Loom order board, four lanes: On hold with 2 needing attention, an exception and an order waiting for payment; In queue, a pickup marked Late; Packing, Collect $45.36 at handoff; Dispatched, out for delivery."></picture>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="outcome" aria-label="Outcome">
+      <div class="stage"><div class="frame c-bounds">
+        <div class="copy">
+          <p class="label">Outcome</p>
+          <p class="statement statement--long">My co-founder runs her five stores on Green Loom, on its own deployment.</p>
+          <p class="lede">The build shown here is the demo, on sample data.</p>
+        </div>
+        <div class="bounds">
+          <div>
+            <p class="bounds-h">Built</p>
+            <ul class="facts">
+              <li>Storefront, cart, checkout and order tracking</li>
+              <li>Catalog with a lab-result gate on publishing</li>
+              <li>Orders and a four-lane dispatch board</li>
+              <li>Staff roles, closures and pauses</li>
+            </ul>
+          </div>
+          <div>
+            <p class="bounds-h">Not yet</p>
+            <ul class="facts">
+              <li>Real age verification and card payments</li>
+              <li>POS or inventory integrations</li>
+              <li>A rules engine, Law Hub or analytics</li>
+            </ul>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide slide--dark" id="end" aria-label="Reflection">
+      <div class="stage"><div class="frame c-close">
+        <div class="copy">
+          <p class="label">What I learned</p>
+          <p class="statement statement--long">All of that work, just to make an ordinary task feel ordinary.</p>
+          <p class="lede">The decisions that mattered most didn’t start with screens. They started with what things are and which rules apply to them. Next: test that model with more retailers than one.</p>
+        </div>
+        <p class="links">
+          <a href="/work/green-loom.html">Read the full case</a>
+          <a href="/work/slides/shapes.html">Next case · Shapes</a>
+          <a href="mailto:hello@aaronbenjamin.design">hello@aaronbenjamin.design</a>
+        </p>
+      </div></div>
+    </section>
+  </main>
+
+
+  <div class="deck-progress" aria-hidden="true"></div>
+  <div class="deck-nav">
+    <button type="button" data-go="-1" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+    <button type="button" data-go="1" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <script type="module" src="/assets/stage/mount-BMAw8OIC.js"></script>
+  <script src="/slides.js?v=1795910684" defer></script>
+</body>
+</html>

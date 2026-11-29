@@ -29,7 +29,7 @@ const cols = (adv: boolean): number[][] => [[5], adv ? [2] : [4, 2], adv ? [4, 1
 
 const GEO: Record<Layout, { cw: number; gap: number; ch: number; step: number; show: number[]; rest: { x: number; y: number }; tab: string }> = {
   wide: { cw: 196, gap: 16, ch: 92, step: 104, show: [0, 1, 2, 3], rest: { x: 770, y: 400 }, tab: '' },
-  compact: { cw: 146, gap: 10, ch: 78, step: 88, show: [1, 2], rest: { x: 300, y: 240 }, tab: '' },
+  compact: { cw: 146, gap: 10, ch: 88, step: 98, show: [1, 2], rest: { x: 300, y: 240 }, tab: '' },
 }
 
 async function script(a: Act<S>) {
@@ -66,7 +66,7 @@ async function script(a: Act<S>) {
 export default function HlHero() {
   return (
     <Stage<S> width={960} height={480} compact={{ below: 600, width: 358, height: 436 }} initial={initial} poster={poster} script={script} play="loop"
-      cursor={{ at: { wide: GEO.wide.rest, compact: GEO.compact.rest }, style: 'arrow' }} className="hl hh">
+      cursor={{ at: { wide: GEO.wide.rest, compact: GEO.compact.rest } }} className="hl hh">
       {(s, _r, layout) => {
         const g = GEO[layout]
         const c = cols(s.adv)

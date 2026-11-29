@@ -1,0 +1,225 @@
+/* Orbit deck: pieces only this deck uses. The shared system is /slides.css.
+   Orbit's own language (the cyan → violet → coral gradient, yellow to bring someone closer, red to push them away,
+   white cards, lowercase system type, a heavy serif wordmark) appears only in product context: the press release's
+   masthead, the rule tokens, the dials' orbits, the in-app lines and the specimen. The stage and type stay the portfolio's. */
+.stage {
+  --or-grad: linear-gradient(168deg, #22bbe9 0%, #ae7bec 50%, #f35263 100%);
+  --or-cyan: #22bbe9; --or-violet: #ae7bec; --or-coral: #f35263;
+  --or-yellow: #efb435; --or-red: #e8455a; --or-warm: #fbefea;
+  --or-sys: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.or-wordmark { font-family: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight: 900; letter-spacing: -0.035em; line-height: 1; color: #fff; }
+
+/* Ledes avoid a one-word last line. */
+.stage .lede { text-wrap: pretty; }
+
+/* Quotes hang, so the words line up with the label above. */
+.stage .statement.hang, .stage .lede.hang { text-indent: -.42em; }
+
+/* 2 · The press release and FAQ as a document: an Orbit masthead, then its five problems. */
+.prfaq { margin: 0; align-self: center; justify-self: center; width: min(100%, calc(44 * var(--u))); border-radius: calc(1.4 * var(--u)); overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(20, 24, 28, .08), 0 14px 36px rgba(20, 24, 28, .12); }
+.prfaq-head { display: flex; align-items: baseline; justify-content: space-between; gap: calc(2 * var(--u)); padding: calc(2.2 * var(--u)) calc(2.8 * var(--u)) calc(2 * var(--u)); background: var(--or-grad); }
+.prfaq-head .or-wordmark { font-size: calc(4.4 * var(--u)); }
+.prfaq-kicker { font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+.stage .prfaq-list { display: grid; padding: calc(1 * var(--u)) calc(2.8 * var(--u)) calc(1.6 * var(--u)); counter-reset: pr; }
+.stage .prfaq-list li { counter-increment: pr; display: grid; grid-template-columns: calc(3 * var(--u)) 1fr; align-items: baseline; padding: calc(1.15 * var(--u)) 0; font-size: var(--t-lede); line-height: 1.3; color: var(--ink); }
+.prfaq-list li + li { border-top: 1px solid var(--rule); }
+.prfaq-list li::before { content: counter(pr); font-size: var(--t-small); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* 3 · The four rules as a typographic row: each an Orbit token, the rule set large, one line under it. */
+#rules .frame { grid-template-rows: auto auto; align-content: center; row-gap: calc(7 * var(--u)); }
+.rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(2.4 * var(--u)); }
+.stage .rules li { display: grid; grid-template-rows: calc(4.4 * var(--u)) auto auto; align-content: start; gap: calc(1.2 * var(--u)); padding-top: calc(1.8 * var(--u)); border-top: 2px solid var(--ink); color: var(--ink-2); }
+.rules strong { font-size: calc(3.6 * var(--u)); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; color: var(--ink); }
+.rule-tok { display: flex; align-items: center; font-family: var(--or-sys); }
+.tok-clock { display: inline-flex; align-items: center; padding: calc(.5 * var(--u)) calc(1.1 * var(--u)); border-radius: 4px; box-shadow: inset 0 0 0 1px #dedede, 0 2px 6px rgba(0, 0, 0, .05); font-size: calc(2 * var(--u)); line-height: 1.1; color: #333; font-variant-numeric: tabular-nums; }
+.tok-clock i { font-style: normal; padding: 0 1px; animation: or-tick 1s steps(1, end) infinite; }
+@keyframes or-tick { 50% { opacity: .2; } }
+.tok-slots { display: flex; gap: calc(.7 * var(--u)); }
+.tok-slots i { width: calc(2.6 * var(--u)); height: calc(2.6 * var(--u)); border-radius: 50%; background: #f4f4f5; box-shadow: inset 0 0 6px rgba(0, 0, 0, .08), inset 0 0 2px rgba(0, 0, 0, .16); }
+.tok-slots i::after { content: ""; display: block; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(160deg, #9fe3f7 0%, #c9b4f6 55%, #f6b8d8 100%); }
+.tok-name { padding: calc(.6 * var(--u)) calc(1.4 * var(--u)); border-radius: 99px; background: var(--or-grad); color: #fff; font-size: calc(1.7 * var(--u)); font-weight: 600; line-height: 1.1; }
+.tok-msg { display: inline-flex; align-items: center; gap: calc(.7 * var(--u)); padding: calc(.7 * var(--u)) calc(1.2 * var(--u)); border-radius: calc(.8 * var(--u)); background: var(--or-warm); box-shadow: inset 0 1.5px 0 var(--or-yellow); font-size: calc(1.35 * var(--u)); line-height: 1.1; color: #333; white-space: nowrap; }
+.tok-msg svg { flex: none; width: calc(1.6 * var(--u)); height: calc(1.6 * var(--u)); fill: none; stroke: #555; stroke-width: 1.6; stroke-linejoin: round; }
+
+/* 4 · Two 24-hour dials, three people as concentric orbits in the feed's colours. Press release: each full day starts
+   at that person's sign-up. Build: every arc runs to the same midnight, drawn last as one line through all three. */
+.dials { --d: 160ms; margin: 0; align-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: calc(3 * var(--u)); }
+.dial { display: grid; align-content: start; gap: calc(1.2 * var(--u)); justify-items: center; }
+.dial .dg { width: min(100%, calc(25 * var(--u))); }
+.dial .dg text { font-size: 15px; }
+.d-track { fill: none; stroke: #ececf0; stroke-width: 2; }
+.d-tick { fill: none; stroke: #d4d4d8; stroke-width: 2; stroke-dasharray: 3 4; }
+.d-arc { fill: none; stroke-width: 8; stroke-linecap: round; }
+.d-arc--c { stroke: var(--or-cyan); } .d-arc--v { stroke: var(--or-violet); } .d-arc--r { stroke: var(--or-coral); }
+.d-dot { stroke: #fff; stroke-width: 3; }
+.d-dot--c { fill: var(--or-cyan); } .d-dot--v { fill: var(--or-violet); } .d-dot--r { fill: var(--or-coral); }
+.d-reset { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.stage .dial-cap { display: grid; gap: calc(.4 * var(--u)); text-align: center; font-size: var(--t-body); line-height: 1.35; color: var(--ink-2); }
+.dial-cap b { font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.dial-cap span { max-width: 22ch; }
+.dial--build .dial-cap b { color: var(--ink); }
+
+
+/* 10 · The voice guide beside the quieter lines it led to in the app (white cards on the feed gradient). */
+#voice .copy { grid-column: 1 / 8; }
+#voice .lede { grid-column: 8 / -1; }
+#voice h2 { max-width: 22ch; }
+.voice { display: grid; grid-template-columns: 5fr 7fr; gap: calc(2 * var(--u)); align-self: center; }
+.guide { display: grid; align-content: start; gap: calc(1.2 * var(--u)); padding: calc(2.4 * var(--u)) calc(2.6 * var(--u)); border-radius: calc(1.6 * var(--u)); box-shadow: inset 0 0 0 1px var(--rule); }
+.stage .guide-kicker { font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.guide-traits { display: grid; gap: calc(.5 * var(--u)); margin-bottom: calc(1.2 * var(--u)) !important; }
+.stage .guide-traits li { font-size: var(--t-lede); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; color: var(--ink); }
+.stage .guide-avoid { display: flex; flex-wrap: wrap; gap: calc(.8 * var(--u)); }
+.guide-avoid s { padding: calc(.35 * var(--u)) calc(1 * var(--u)); border-radius: calc(.6 * var(--u)); background: var(--paper-2); font-size: var(--t-body); color: var(--muted); text-decoration-color: var(--or-red); text-decoration-thickness: 2px; }
+.stage .lines { display: grid; grid-template-columns: 1fr 1fr; gap: calc(1.6 * var(--u)); padding: calc(2.4 * var(--u)); border-radius: calc(1.6 * var(--u)); background: var(--or-grad); }
+.stage .lines li { display: grid; align-content: start; gap: calc(.6 * var(--u)); padding: calc(1.4 * var(--u)) calc(1.6 * var(--u)) calc(1.6 * var(--u)); border-radius: calc(1 * var(--u)); background: #fff; box-shadow: 0 0 4px rgba(0, 0, 0, .08); font-family: var(--or-sys); font-size: var(--t-lede); line-height: 1.3; color: #333; }
+.lines b { font-family: var(--sans); font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+   buttons, the sent-message purple and the type. */
+
+/* 11 · A wider copy column, so the headline sets in three lines. */
+#screens .copy { grid-column: 8 / -1; }
+
+/* 12 · Options: two rows of a dropped recommendation and the choice; a wider copy column for the headline. */
+.c-gallery .gallery--cards { align-self: center; }
+#options .copy { grid-column: 1 / 6; }
+#options .gallery { grid-column: 6 / -1; row-gap: calc(4 * var(--u)); }
+
+/* 13 · The beta: a wider headline, and what the rewrite keeps as chips under the flow. */
+#beta h2 { max-width: 24ch; }
+#beta .copy { grid-column: 1 / 11; }
+.c-stack:has(.keeps) { row-gap: calc(3.4 * var(--u)); }
+.stage .keeps { display: flex; flex-wrap: wrap; align-items: center; gap: calc(.8 * var(--u)) calc(1 * var(--u)); margin-top: calc(-1 * var(--u)); }
+.keeps-lab { margin-right: calc(.6 * var(--u)); font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.keeps span:not(.keeps-lab) { padding: calc(.5 * var(--u)) calc(1.2 * var(--u)); border-radius: 99px; box-shadow: inset 0 0 0 1px var(--rule); font-size: var(--t-small); color: var(--ink-2); }
+
+/* Motion for this deck's pieces, in reading order. */
+  transition: opacity 500ms var(--ease) var(--d, 0ms), transform 600ms var(--ease) var(--d, 0ms);
+  .deck-ready .slide:not(.is-in) & { opacity: 0; transform: translateY(var(--rise, 8px)); }
+}
+.stage .prfaq { --d: 140ms; --rise: 16px; }
+.stage .prfaq-list li { --rise: 6px; --d: calc(520ms + var(--i, 0) * 120ms); }
+.prfaq-list li:nth-child(2), .lines li:nth-child(2) { --i: 1; } .prfaq-list li:nth-child(3), .lines li:nth-child(3) { --i: 2; }
+.prfaq-list li:nth-child(4), .lines li:nth-child(4) { --i: 3; } .prfaq-list li:nth-child(5) { --i: 4; }
+/* Rules land one by one at a reading beat; the five slots then fill in turn, the clock's colon ticks. */
+.stage .rules li { --d: calc(240ms + var(--i, 0) * 260ms); --rise: 12px; }
+.rules li:nth-child(2) { --i: 1; } .rules li:nth-child(3) { --i: 2; } .rules li:nth-child(4) { --i: 3; }
+.tok-slots i::after { transition: transform 360ms cubic-bezier(.34, 1.56, .64, 1) var(--f, 0ms), opacity 200ms ease var(--f, 0ms); }
+.deck-ready .slide:not(.is-in) .tok-slots i::after { transform: scale(.4); opacity: 0; }
+.tok-slots i:nth-child(1) { --f: 900ms; } .tok-slots i:nth-child(2) { --f: 1020ms; } .tok-slots i:nth-child(3) { --f: 1140ms; }
+.tok-slots i:nth-child(4) { --f: 1260ms; } .tok-slots i:nth-child(5) { --f: 1380ms; }
+.stage .dial-cap { --rise: 0px; } .stage .dial:first-child .dial-cap { --d: 700ms; } .stage .dial--build .dial-cap { --d: 1600ms; }
+.dial--build { --d: 160ms; }
+.stage .guide { --d: 160ms; --rise: 16px; }
+.stage .lines li { --d: calc(520ms + var(--i, 0) * 160ms); }
+.stage .keeps { --d: 1500ms; }
+@media (prefers-reduced-motion: reduce) {
+  .tok-clock i { animation: none; }
+  .tok-slots i::after { transition-delay: 0ms !important; }
+  .deck-ready .slide .tok-slots i::after { transform: none !important; opacity: 1 !important; }
+}
+
+/* ---------- Phone portrait: the 9:16 stage ---------- */
+@media (orientation: portrait) and (max-width: 700px) {
+  #start .demo { --hb: 82cqw; }
+  .prfaq { width: 100%; }
+  .prfaq-head { padding: 4cqw 4.4cqw 3.6cqw; }
+  .prfaq-head .or-wordmark { font-size: 9cqw; }
+  .prfaq-list { padding: 1cqw 4.4cqw 2.6cqw; }
+  .stage .prfaq-list li { grid-template-columns: 6cqw 1fr; padding: 2.2cqw 0; font-size: var(--t-body); }
+
+  .rules { grid-template-columns: minmax(0, 1fr); gap: 3.6cqw; }
+  .stage .rules li { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 3cqw; row-gap: 1cqw; padding-top: 3cqw; font-size: var(--t-small); }
+  .rule-tok { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+  .rules strong { grid-column: 1; grid-row: 1; font-size: 6cqw; }
+  .rules li > span:last-child { grid-column: 1; grid-row: 2; }
+  .tok-clock { font-size: 4.2cqw; padding: 1cqw 2.2cqw; }
+  .tok-slots { gap: 1.2cqw; } .tok-slots i { width: 4.6cqw; height: 4.6cqw; }
+  .tok-name { font-size: 3.6cqw; padding: 1.2cqw 2.8cqw; }
+  .tok-msg { font-size: 3cqw; padding: 1.4cqw 2.2cqw; gap: 1.4cqw; }
+  .tok-msg svg { width: 3.4cqw; height: 3.4cqw; }
+
+  .dials { gap: 4cqw; }
+  .dial .dg { width: 100%; }
+  .stage .dial-cap { font-size: var(--t-small); }
+
+  #rules .frame { row-gap: 7cqw; }
+
+  #voice .lede { display: none; }
+  .voice { grid-template-columns: minmax(0, 1fr); gap: 4cqw; }
+  .guide { padding: 4cqw; gap: 2cqw; }
+  .stage .guide-traits li { font-size: var(--t-body); }
+  .guide-traits { margin-bottom: 1cqw !important; }
+  .guide-avoid s { font-size: var(--t-small); }
+  .lines { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4cqw; padding: 3cqw; border-radius: 3cqw; }
+  .stage .lines li { padding: 2.4cqw 2.8cqw 2.8cqw; border-radius: 2cqw; font-size: var(--t-small); gap: 1cqw; }
+  .lines b { font-size: 2.6cqw; }
+
+  #screens .note { display: none; }
+
+  #options .lede { display: none; }  /* the headline carries it; the cards need the room */
+  #options .gallery { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 8cqw 3cqw; }  /* rows fit their cards (the shared phone gallery fixes them at 36cqw) */
+  .c-gallery .pat-card span { font-size: 3cqw; }
+  .c-gallery .pat-card strong { font-size: var(--t-body); }
+
+  #beta .seq { grid-template-columns: 0 minmax(0, 1fr); column-gap: 0; }  /* no app brackets here, so no bracket column */
+  #beta .keeps { display: none; }  /* supplementary; the flow already ends on the rewrite */
+}
+
+/* S-OR-12 · Options: card outlines and copy are there at once; only the two stamp pairs land, done by ~1.4s. */
+.deck-ready #options.slide:not(.is-in) .pat { opacity: 1; transform: none; }
+#options .pat { --d: 0ms; --from: 1; --rise: 0px; }
+#options .pat:nth-child(1), #options .pat:nth-child(2) { --t: 200ms; }
+#options .pat:nth-child(3), #options .pat:nth-child(4) { --t: 800ms; }
+#options .pat-card { --dim: 0ms; }
+#options .stamp { transition: opacity 120ms ease calc(var(--t) + 100ms), scale 260ms var(--ease) calc(var(--t) + 100ms); }
+.slide.is-in#options .gallery--cards .pat:not(.is-chosen) .pat-card { opacity: .82; }
+@media (prefers-reduced-motion: reduce) {
+  .deck-ready #options.slide .stamp { opacity: 1 !important; scale: 1 !important; transition: none !important; }
+  #options .pat-card { transition: none !important; }
+}
+
+/* 11 · Anatomy of a card: one Discover card on the feed gradient, three numbered pins, three notes. */
+.anat { margin: 0; align-self: center; display: grid; grid-template-columns: calc(25 * var(--u)) minmax(0, 1fr); align-items: center; gap: calc(3.4 * var(--u)); }
+.anat-feed { padding: calc(2.6 * var(--u)); border-radius: var(--radius); background: linear-gradient(168deg, #22bbe9 0%, #ae7bec 50%, #f35263 100%); }
+.anat-card { position: relative; border-radius: calc(1.2 * var(--u)); background: #fff; overflow: visible; font-family: var(--or-sys, system-ui); color: #333; box-shadow: 0 0 4px rgba(0,0,0,.08); }
+.ac-head { display: flex; justify-content: space-between; align-items: flex-start; padding: calc(1.4 * var(--u)) calc(1.8 * var(--u)) calc(1.2 * var(--u)); }
+.ac-head div { display: grid; gap: calc(.2 * var(--u)); }
+.stage .ac-head b { font-size: var(--t-body); font-weight: 600; line-height: 1.2; }
+.stage .ac-head span { font-size: var(--t-small); line-height: 1.2; color: #666; }
+.stage .ac-head em { font-style: normal; font-size: var(--t-body); line-height: 1.2; }
+.ac-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.stage .ac-bio { padding: calc(1.2 * var(--u)) calc(1.8 * var(--u)) 0; font-size: var(--t-small); font-style: italic; line-height: 1.3; color: #666; }
+.ac-act { display: flex; align-items: center; gap: calc(.6 * var(--u)); padding: calc(1.2 * var(--u)) calc(1.4 * var(--u)) calc(1.4 * var(--u)) calc(1 * var(--u)); }
+.stage .ac-hide { padding: 0 calc(.8 * var(--u)); font-size: var(--t-small); color: var(--or-red, #f35263); }
+.stage .ac-btn { flex: 1; display: grid; place-items: center; height: calc(3.6 * var(--u)); border-radius: calc(.8 * var(--u)); background: #333; color: #fff; font-size: var(--t-small); font-weight: 600; }
+/* Pins and note numbers share one look so the eye can pair them. */
+.ac-pin, .anat-notes li::before { display: grid; place-items: center; width: calc(2.6 * var(--u)); height: calc(2.6 * var(--u)); border-radius: 50%; background: var(--accent); color: #fff; font-size: var(--t-small); font-weight: 700; font-style: normal; line-height: 1; box-shadow: 0 0 0 calc(.35 * var(--u)) #fff; }
+.ac-pin { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; }
+.anat-notes { display: grid; gap: calc(2.4 * var(--u)); counter-reset: n; }
+.stage .anat-notes li { counter-increment: n; position: relative; padding-left: calc(4 * var(--u)); font-size: var(--t-body); line-height: 1.4; color: var(--ink-2); }
+.anat-notes li::before { content: counter(n); position: absolute; left: 0; top: 0; box-shadow: none; }
+.anat-notes b { display: block; margin-bottom: calc(.3 * var(--u)); font-size: var(--t-lede); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); }
+/* Motion: the card lands, then each pin pops with its note. */
+.stage .anat-card { --d: 160ms; --rise: 16px; }
+.stage .anat-notes li { --d: calc(700ms + var(--n) * 380ms); --rise: 8px; }
+.ac-pin { transition: opacity 300ms ease calc(600ms + var(--n) * 380ms), scale 450ms var(--ease) calc(600ms + var(--n) * 380ms); }
+.deck-ready .slide:not(.is-in) .ac-pin { opacity: 0; scale: .4; }
+@media (prefers-reduced-motion: reduce) {
+  .ac-pin { transition-delay: 0ms !important; }
+  .deck-ready .slide .ac-pin { opacity: 1 !important; scale: 1 !important; }
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  .anat { grid-template-columns: minmax(0, 1fr); gap: 5cqw; }
+  #screens .lede { display: none; }  /* the pins and notes carry it on the phone frame */
+  .anat-feed { justify-self: center; width: 64cqw; padding: 3.4cqw; border-radius: 4cqw; }
+  .ac-photo { aspect-ratio: 4 / 3; object-position: 50% 30%; }
+  .anat-card { border-radius: 2.4cqw; }
+  .ac-head { padding: 2.4cqw 4.4cqw 2cqw; } .stage .ac-bio { padding: 2cqw 4.4cqw 0; } .ac-act { padding: 2cqw 2.4cqw 2.4cqw 1.6cqw; }
+  .stage .ac-btn { height: 7cqw; border-radius: 1.6cqw; }
+  .ac-pin, .anat-notes li::before { width: 5.6cqw; height: 5.6cqw; }
+  .anat-notes { gap: 3.4cqw; }
+  .stage .anat-notes li { padding-left: 9cqw; font-size: var(--t-small); }
+  .anat-notes b { font-size: var(--t-body); }
+}

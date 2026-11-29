@@ -49,6 +49,10 @@
 
 /* ---- Tiles ---- */
 .azt-card { position: absolute; box-sizing: border-box; background: #fff; border-radius: 12px 12px 0 0; box-shadow: 0 0 0 1px rgba(20,24,28,.08), 0 14px 36px rgba(20,24,28,.12); padding: 20px 24px; overflow: hidden; }
+.azt-skel { display: grid; gap: 12px; margin-top: 22px; }
+.azt-skel i { height: 10px; border-radius: 5px; background: #eceef1; }
+.azt-skel i:nth-child(1) { width: 94%; } .azt-skel i:nth-child(2) { width: 88%; } .azt-skel i:nth-child(3) { width: 62%; } .azt-skel i:nth-child(4) { width: 80%; }
+.azt-card.ss-fade-b { --ss-fade: 110px; }
 .azt-lab { font-size: 13px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--az-mut); }
 .azt-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .azt-subj { font-size: 22px; font-weight: 650; letter-spacing: -.01em; line-height: 1.25; height: 56px; }

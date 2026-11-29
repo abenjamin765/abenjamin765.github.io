@@ -1,0 +1,18 @@
+/* Curbside pickup deck: pieces only this deck uses. The shared system is /slides.css. */
+
+/* The feedback gap: customer and store lanes, drawn once per frame shape. Nodes and arrows pop in story order
+   (each --k in the markup); the missing confirmation is drawn, then struck out. */
+.lanes-fig { --d: 200ms; margin: 0; justify-self: center; width: 100%; }
+.lanes { width: 100%; height: auto; }
+.lanes .n-title { font-size: 15px; }
+.lanes .n-sub { font-size: 12px; font-weight: 500; }
+.lanes .n-note { font-size: 13px; }
+.lanes .n-mid { font-size: 12.5px; font-weight: 600; }
+.c-stack:has(.lanes-fig) { row-gap: calc(3 * var(--u)); }
+
+@media (orientation: portrait) and (max-width: 700px) {
+  .lanes.only-p { width: auto; height: 118cqw; margin-inline: auto; }
+  .lanes.only-p .n-title { font-size: 18px; }
+  .lanes.only-p .n-sub { font-size: 13.5px; }
+  .lanes.only-p .m-lane { font-size: 13px; }
+}

@@ -1,6 +1,5 @@
 .sd {
-  .sd-sheet { position: absolute; left: 16px; right: 16px; top: 12px; height: 348px; border-radius: 16px; will-change: transform; transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s ease; }
-  .sd-sheet[data-leaving] { transform: translateY(24px); opacity: 0; }
+  .sd-sheet { position: absolute; left: 16px; right: 16px; top: 12px; height: 348px; border-radius: 16px; }
   .sd-head { position: absolute; left: 16px; right: 16px; top: 8px; height: 40px; }
   .sd-title { display: block; font-size: 13px; font-weight: 700; line-height: 20px; letter-spacing: 0; white-space: normal; }
   .sd-sub { font-size: 13px; line-height: 18px; color: #6b7280; transition: opacity 0.2s ease; }
@@ -24,9 +23,8 @@
   .sd-note, .sd-status { position: absolute; inset: 0; opacity: 0; transform: translateY(-6px); pointer-events: none; will-change: transform; transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.23, 1, 0.32, 1); }
   .sd-note[data-on], .sd-status[data-on] { opacity: 1; transform: none; pointer-events: auto; }
   .sd-status[data-on] { transition-delay: 0.1s; }
-  .sd-note { display: flex; flex-direction: column; gap: 0; align-items: flex-start; font-size: 13.5px; color: #374151; }
+  .sd-note { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font-size: 13.5px; color: #374151; }
   .sd-note > span { line-height: 20px; }
   .sd-status { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; font-weight: 600; line-height: 19px; color: #1f6f4a; }
   .sd-status svg { flex: none; margin-top: 1px; }
-  .sd-note .ss-button { margin-top: -4px; }
 }

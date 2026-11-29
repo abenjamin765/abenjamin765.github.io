@@ -1,0 +1,41 @@
+.gli .ss-stage { overflow: hidden; background: transparent; }
+.gli .ss-stage p { margin: 0; }
+.gli-names { position: absolute; left: 24px; top: 24px; bottom: 24px; width: 280px; padding: 20px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--gl-line); display: flex; flex-direction: column; gap: 10px; }
+.gli .ss-stage .gli-k { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gl-mute); margin-bottom: 4px; }
+.gli-name { display: grid; gap: 2px; padding: 12px 14px; border-radius: 10px; background: var(--gl-bg); transition: background-color .4s var(--ease), box-shadow .4s var(--ease), opacity .4s var(--ease); }
+.gli-name b { font-size: 18px; position: relative; width: fit-content; }
+.gli-name span { font-size: 13.5px; color: var(--gl-mute); }
+.gli-name b::after { content: ''; position: absolute; left: -2px; right: -2px; top: 55%; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+.gli-name[data-on][data-k='alias'] { opacity: .75; }
+.gli-name[data-on][data-k='no'] { opacity: .55; }
+.gli-name[data-on][data-k='no'] b::after { transform: scaleX(1); }
+.gli-name[data-on][data-k='yes'] { background: var(--gl-jade-bg); box-shadow: inset 0 0 0 1.5px var(--gl-jade); }
+.gli-name[data-k='yes'] span { color: var(--gl-jade-d); font-weight: 600; }
+
+.gli-model { position: absolute; left: 344px; right: 24px; top: 24px; bottom: 24px; }
+.gli-row { display: grid; gap: 12px; width: 220px; }
+.gli-box { display: grid; gap: 3px; padding: 12px 14px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px var(--gl-line); }
+.gli-box b { font-size: 16px; }
+.gli .ss-stage .gli-ob { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--gl-mute); }
+.gli-col { position: absolute; left: 300px; right: 0; top: 0; display: grid; gap: 12px; opacity: 0; transform: translateX(-10px); transition: opacity .4s var(--ease), transform .55s var(--ease); will-change: transform; }
+.gli-col[data-on] { opacity: 1; transform: none; }
+.gli-box--listing { box-shadow: inset 0 0 0 1.5px var(--gl-jade); }
+.gli-box--stock { position: absolute; left: 0; width: 300px; top: 190px; opacity: 0; transition: opacity .4s var(--ease); }
+.gli-box--stock[data-on] { opacity: 1; }
+.gli .ss-stage .gli-cons { position: absolute; left: 0; right: 0; bottom: 0; padding-top: 14px; border-top: 1px solid var(--gl-line); font-size: 17px; font-weight: 500; line-height: 1.4; opacity: 0; transition: opacity .4s var(--ease); }
+.gli .ss-stage .gli-cons[data-on] { opacity: 1; }
+.gli .ss-stage .gli-link { color: var(--gl-jade); }
+
+.gli .ss-stage[data-layout='compact'] {
+  .gli-names { left: 16px; right: 16px; width: auto; bottom: auto; padding: 14px; gap: 6px; }
+  .gli-name { padding: 8px 12px; } .gli-name b { font-size: 16px; }
+  .gli-model { left: 16px; right: 16px; top: 270px; bottom: 16px; }
+  .gli-row { display: none; }
+  .gli-col { position: static; gap: 8px; }
+  .gli-box--stock { position: static; width: auto; margin-top: 8px; }
+  .gli-cons { font-size: 14.5px; }
+}
+.gli-names { bottom: auto; }
+.gli .ss-stage[data-layout='wide'] .gli-names, .gli .ss-stage:not([data-layout='compact']) .gli-names { background: none; box-shadow: none; padding: 0; gap: 12px; }
+.gli .ss-stage:not([data-layout='compact']) .gli-name { background: #fff; box-shadow: inset 0 0 0 1px var(--gl-line); padding: 14px 16px; }
+.gli .ss-stage:not([data-layout='compact']) .gli-name[data-on][data-k='yes'] { background: var(--gl-jade-bg); box-shadow: inset 0 0 0 1.5px var(--gl-jade); }

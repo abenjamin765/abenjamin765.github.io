@@ -22,7 +22,7 @@ export default function InMessage() {
   return (
     <Stage<S> width={340} height={300} compact={{ below: 480, width: 342, height: 300 }} initial={{ done: false }} poster={{ done: true }} script={script} accent={ACCENT} cursor={{ at: { x: 250, y: 60 } }} className="jr jr-tile">
       {(s) => (
-        <div className="jr-t-row" style={{ left: 16, top: 24, width: 360, height: 340, padding: 0 }}>
+        <div className="jr-t-row" style={{ left: 16, top: 24, width: 308, height: 340, padding: 0 }}>
           <div style={{ padding: '16px 16px 14px' }}>
             <div className="jr-title">Customer Service Representative</div>
             <div className="jr-meta">Remote</div>

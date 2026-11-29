@@ -1,12 +1,23 @@
-/* Slideshow view of a case study: one idea per full-viewport slide.
-   Scroll-snap does the paging (wheel, trackpad, swipe, Space); slides.js adds arrow keys, the counter and the URL hash. */
+/* Slideshow system for case studies: a reading deck on a fixed stage, scaled to fit (letterboxed).
+   16:9 everywhere except portrait phones, which get their own 9:16 stage with compositions designed for it.
+   Each .slide is a full-viewport snap point; inside it the .stage scales as one (everything is in --u).
+   Scroll-snap does the paging (wheel, trackpad, swipe, Space); slides.js adds keys, the counter, the hash,
+   full screen, entry choreography and unit charts. A deck adds only its bespoke pieces in work/slides/<slug>.css.
+   Catalog of compositions and primitives: docs/slides/compositions.md */
 html { scroll-snap-type: y mandatory; }
 
+/* ---------- Chrome ---------- */
 .deck-bar { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; padding-inline: var(--gutter); font-size: 14px; white-space: nowrap; color: #8a8a93; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); transition: background-color 200ms ease; }
 .on-dark .deck-bar { background: color-mix(in srgb, var(--ink) 88%, transparent); }
 .deck-bar a { color: inherit; text-decoration: none; }
 .deck-bar a:hover { color: var(--accent); }
 .deck-tools { display: flex; align-items: center; gap: 20px; }
+.deck-fs { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.deck-fs:hover { color: var(--accent); }
+.deck-fs svg { flex: none; }
+:fullscreen .deck-fs .fs-enter, .deck-fs .fs-exit { display: none; }
+:fullscreen .deck-fs .fs-exit { display: inline; }
+@media (max-width: 520px) { .deck-fs span { display: none !important; } }
 .deck-count { font-variant-numeric: tabular-nums; }
 .deck-progress { position: fixed; inset: auto 0 0; z-index: 5; height: 3px; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform 300ms var(--ease); }
 .deck-nav { position: fixed; right: var(--gutter); bottom: 24px; z-index: 5; display: flex; gap: 8px; }
@@ -15,65 +26,348 @@ html { scroll-snap-type: y mandatory; }
 .deck-nav button:disabled { opacity: .35; cursor: default; transform: none; }
 @media (hover: hover) and (pointer: fine) { .deck-nav button:not(:disabled):hover { border-color: var(--ink); } }
 @media (hover: none) { .deck-nav { display: none; } } /* touch: swipe instead */
+@media (max-width: 420px) { .deck-bar > a:first-child { display: none; } .deck-tools { width: 100%; justify-content: space-between; } }
 
-.slide { min-height: 100svh; scroll-snap-align: start; display: grid; align-content: center; gap: 28px; max-width: var(--wide); margin-inline: auto; padding: 88px var(--gutter) 96px; }
-.slide h1 { font-size: clamp(44px, 6.4vw, 88px); max-width: 16ch; }
-.slide h2 { font-size: clamp(32px, 4.2vw, 56px); max-width: 20ch; }
-.slide p { margin: 0; }
-.slide .eyebrow { margin: 0; }
-.slide .lede { font-size: clamp(19px, 1.9vw, 24px); color: var(--ink-2); max-width: 44ch; }
-.slide .hint { font-size: 14px; color: var(--muted); }
-.slide--split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(32px, 5vw, 72px); }
-.slide--split h1 { font-size: clamp(40px, 4.8vw, 68px); }
-.slide-copy { display: grid; gap: 24px; align-content: center; }
-.slide-visual img { width: auto; max-height: 62svh; margin-inline: auto; }
-.slide .spot, .slide .flow, .slide .options, .slide .metrics, .slide .snapshot { margin: 0; }
-.slide .snapshot { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; padding-block: 32px; }
-.slide .snapshot dd { font-size: clamp(16px, 1.5vw, 19px); }
-.slide .flow li { font-size: 16px; padding: 8px 12px; }
+/* ---------- Slide, stage and frame ----------
+   The stage is a fixed 16:9 frame scaled to fit (letterboxed) between the top bar and the bottom edge.
+   Everything inside is measured in --u (1% of the stage width), so the whole composition scales as one.
+   The frame is the grid inside the stage: its padding and gaps are in --u too, which only resolves
+   against the stage from an element inside it. */
+:root { --chrome-top: 56px; --chrome-bottom: 56px; }
+.slide { height: 100svh; scroll-snap-align: start; display: grid; place-items: center; padding: var(--chrome-top) 12px var(--chrome-bottom); overflow: hidden; }
+.slide--dark { background: var(--ink); color: var(--paper); }
+.stage {
+  --u: 1cqw;
+  --t-display: calc(5.4 * var(--u)); --t-head: calc(3.9 * var(--u)); --t-statement: calc(4.4 * var(--u)); --t-lede: calc(1.9 * var(--u)); --t-body: calc(1.5 * var(--u)); --t-small: calc(1.2 * var(--u));
+  --pad: calc(6 * var(--u)); --gap: calc(2 * var(--u)); --radius: calc(1.8 * var(--u));
+  width: min(100%, calc((100svh - var(--chrome-top) - var(--chrome-bottom)) * 16 / 9)); aspect-ratio: 16 / 9; container-type: size;
+}
+.frame { box-sizing: border-box; width: 100%; height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); column-gap: var(--gap); align-items: center; padding: var(--pad); }
+.frame > * { grid-column: 1 / -1; min-width: 0; }
+.stage p, .stage ul, .stage ol, .stage dl, .stage dd, .stage figure { margin: 0; }
+.stage ul, .stage ol { list-style: none; padding: 0; }
 
-/* Full-bleed dark slide for the one line worth remembering. */
-.slide--dark { background: var(--ink); color: var(--paper); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
-.slide--dark .eyebrow { color: #a1a1aa; }
-.slide .quote { font: 500 clamp(32px, 4.4vw, 60px)/1.15 var(--sans); letter-spacing: -0.025em; max-width: 22ch; text-wrap: balance; }
+/* Type */
+.stage h1 { font-size: var(--t-display); line-height: 1.02; letter-spacing: -0.035em; max-width: 13ch; }
+.stage h2 { font-size: var(--t-head); line-height: 1.05; letter-spacing: -0.03em; max-width: 16ch; }
+.stage :is(p, li, dd) { font-size: var(--t-body); line-height: 1.45; }
+.stage .lede { font-size: var(--t-lede); line-height: 1.4; color: var(--ink-2); max-width: 36ch; text-wrap: pretty; }
+.stage .label { font-size: var(--t-small); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.stage .statement { font-size: var(--t-statement); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; max-width: 20ch; text-wrap: balance; }
+.slide--dark .label { color: #a1a1aa; }
+.slide--dark .lede { color: #c4c4cc; }
+.stage .statement--long { font-size: calc(var(--t-statement) * .78); max-width: 26ch; }
+.copy { display: grid; gap: var(--gap); align-content: center; }
 
-.points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
-.points li { border-top: 2px solid var(--ink); padding-top: 16px; font-size: 17px; color: var(--ink-2); }
-.points strong { display: block; margin-bottom: 6px; font-size: 20px; color: var(--ink); }
+/* Demos (data-stage) are sized to their own design aspect and scaled up to fill (data-ss-fill), so a tinted
+   card is exactly the demo canvas: no dead space, no crop except the bleed each demo was designed with.
+   The markup gives the aspect: --ar-l on the 16:9 stage, --ar-p on the 9:16 stage (their compact design).
+   --hb is the height budget a composition gives the demo; --max caps the width (e.g. to keep a compact design). */
+.demo { --ar: var(--ar-l, 1); --hb: calc(40 * var(--u)); justify-self: center; align-self: center; width: min(100%, calc(var(--hb) * var(--ar)), var(--max, 100%)); border-radius: var(--radius); overflow: hidden; }
+.demo--bare { overflow: visible; border-radius: 0; }  /* untinted demo whose card shadow may spill past the canvas */
+.spot-art { width: 100%; height: auto; }
+/* A product capture or redrawn mockup placed in a composition; never upscaled past its grid area. */
+.shot { display: block; justify-self: center; align-self: center; width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; border-radius: var(--radius); }
+/* Results as a short list with a rule-mark. */
+.facts { display: grid; gap: calc(1.2 * var(--u)); }
+.stage .facts li { position: relative; padding-left: calc(2.4 * var(--u)); color: var(--ink-2); }
+.facts li::before { content: ""; position: absolute; left: 0; top: .62em; width: calc(1.2 * var(--u)); height: 2px; background: var(--ink); }
+/* Stats: big numbers in a row, each with what it counts. */
+.stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: calc(3 * var(--u)); }
+.stage .stat { border-top: 2px solid var(--ink); padding-top: calc(1.2 * var(--u)); color: var(--ink-2); }
+.stat b { display: block; margin-bottom: calc(.6 * var(--u)); font-size: calc(4.4 * var(--u)); font-weight: 600; letter-spacing: -0.035em; line-height: 1; color: var(--ink); }
+/* A visual drawn twice, once per frame shape: .only-l shows on 16:9, .only-p on 9:16. */
+.stage .only-p { display: none; }
 
-/* A decision tile from the case, sized to the viewport. */
-.slide .tile { min-height: 0; height: min(66svh, 580px); justify-content: center; }
-.slide .tile-stage { margin-top: 0; padding-top: 0; } /* no copy above it here, so center instead of sitting on the bottom edge */
+/* ---------- Compositions ----------
+   12 columns on the 16:9 stage: one column = 5.5u, gap 2u, inner box 88u × 44u. */
+.c-title { grid-template-rows: minmax(0, 1fr); }
+.c-title .copy { grid-column: 1 / 8; }
+.c-title .demo { grid-column: 8 / -1; --hb: calc(44 * var(--u)); }
+.stage .byline { font-size: var(--t-small); line-height: 1.5; color: var(--muted); max-width: 44ch; padding-top: calc(1.2 * var(--u)); border-top: 1px solid var(--rule); }
 
-.deck-links { display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 18px; }
+/* Stack: headline over a full-width visual (flow, cards, before/after). */
+.c-stack { grid-template-rows: auto auto; align-content: center; row-gap: calc(4 * var(--u)); }
+.c-stack .copy { grid-column: 1 / 10; }
+.c-stack .seq:not(.seq--compare) .seq-steps li { font-size: var(--t-lede); }  /* a feature flow reads at lede size */
 
-/* Entry choreography, played once per slide when it first becomes current (slides.js adds .is-in).
-   Lead (headline) rises furthest; support (lede, visual) follows shorter; groups stagger with shrinking gaps; decoration only fades.
+/* Art: a statement over an illustration that fills the lower right. */
+.c-art { grid-template-rows: auto minmax(0, 1fr); row-gap: calc(2 * var(--u)); }
+.c-art :is(.statement, .copy) { grid-column: 1 / 10; align-self: start; }
+.c-art .copy h2 { max-width: 24ch; }
+/* Band: the illustration spans the full width along the bottom, bleeding into the bottom padding. */
+.frame.c-art--band .spot-art { grid-column: 1 / -1; justify-self: stretch; width: 100%; max-height: none; align-self: end; margin-bottom: calc(-1 * var(--pad)); }
+.c-art--band .lede { max-width: 62ch; }
+.c-art .spot-art { grid-column: 4 / -1; align-self: end; justify-self: end; width: auto; max-width: 100%; max-height: 100%; }
+
+/* Visual beside copy: mirror (visual left), split (copy 5 / visual 7), side (copy 4 / wide visual 8). */
+.c-mirror .copy { grid-column: 9 / -1; grid-row: 1; }
+.c-mirror > :not(.copy) { grid-column: 1 / 8; grid-row: 1; }
+.c-split .copy { grid-column: 1 / 6; }
+.c-split > :not(.copy) { grid-column: 6 / -1; }
+.c-side .copy { grid-column: 1 / 5; }
+.c-side > :not(.copy) { grid-column: 5 / -1; }
+.c-side .demo { --hb: calc(44 * var(--u)); }
+
+/* Wide: copy row (headline left, lede right) over a visual spanning the stage. */
+.c-wide { grid-template-rows: auto minmax(0, 1fr); row-gap: calc(3 * var(--u)); }
+.c-wide .copy { grid-column: 1 / 7; }
+.c-wide .lede { grid-column: 7 / -1; align-self: end; }
+.c-wide > :not(.copy, .lede) { grid-column: 1 / -1; }
+.c-wide .demo { --hb: calc(29 * var(--u)); }
+
+/* Gallery: copy 4 beside a gallery 8. Chart: copy 6 beside a chart pushed right. */
+.c-gallery .copy { grid-column: 1 / 5; }
+.c-gallery .gallery { grid-column: 5 / -1; }
+.c-chart .copy { grid-column: 1 / 7; }
+.c-chart > :not(.copy) { grid-column: 8 / -1; justify-self: end; }
+
+/* Close: a statement low on a dark slide, ways forward along the bottom. */
+.c-close { grid-template-rows: minmax(0, 1fr) auto; }
+.c-close .copy { grid-column: 1 / 11; align-self: end; }
+.stage .links { grid-row: 2; display: flex; flex-wrap: wrap; gap: calc(1 * var(--u)) calc(3 * var(--u)); padding-top: calc(4 * var(--u)); font-size: var(--t-lede); }
+
+/* ---------- Flow diagram: numbered steps joined by arrows, app brackets, a time bar ---------- */
+.seq { display: grid; grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr)); column-gap: calc(2.4 * var(--u)); row-gap: calc(1.4 * var(--u)); }
+.seq-steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr)); gap: calc(2.4 * var(--u)); counter-reset: step; }
+.stage .seq-steps li { counter-increment: step; position: relative; display: grid; align-content: start; gap: calc(.6 * var(--u)); min-height: calc(8 * var(--u)); padding: calc(1.2 * var(--u)) calc(1.3 * var(--u)); border: 1.5px solid var(--ink); border-radius: calc(1 * var(--u)); background: var(--paper); font-weight: 500; line-height: 1.25; }
+.seq-steps li::before { content: counter(step); font-size: var(--t-small); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.seq-steps .is-switch { border-style: dashed; color: var(--ink-2); }
+.seq-arrow { position: absolute; left: 100%; top: 50%; width: calc(2.4 * var(--u)); height: calc(2.4 * var(--u)); translate: 0 -50%; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.seq-app { grid-row: 2; padding-top: calc(.8 * var(--u)); border-top: 2px solid var(--ink); font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.seq-app--a { grid-column: 1 / 3; }
+.seq-app--b { grid-column: 4 / -1; }
+.seq-wait { grid-row: 3; grid-column: 1 / -1; margin-top: calc(1.2 * var(--u)); padding: calc(1 * var(--u)) calc(1.4 * var(--u)); border-radius: calc(1 * var(--u)); background: var(--paper-2); color: var(--ink-2); font-size: var(--t-body); }
+.seq-wait::before { content: "⏱  "; }
+.seq-wait--plain::before { content: none; }
+/* A consequence step: the end of a chain that lands on someone. */
+.stage .seq-steps .is-warm { border-color: #c2410c; background: #fdeee3; color: #9a3d0c; }
+.seq-steps .is-warm::before { color: #c2410c; }
+
+/* Before/after: same node size, so the shorter chain is the result. */
+.seq--compare { grid-template-columns: calc(8 * var(--u)) minmax(0, 1fr); row-gap: calc(2.4 * var(--u)); }
+.seq--compare .seq-steps { grid-column: 2; gap: calc(1.6 * var(--u)); }
+.stage .seq--compare .seq-steps li { padding-inline: calc(1 * var(--u)); }
+.seq--compare .seq-arrow, .seq-steps--before li:not(:last-child)::after { width: calc(1.6 * var(--u)); }
+.seq-tag { grid-column: 1; align-self: center; font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.seq-tag--after { color: #c2410c; }
+.stage .seq-steps--before li { min-height: calc(6 * var(--u)); border-color: var(--rule); color: var(--muted); font-weight: 400; }
+.seq-steps--before li:not(:last-child)::after { content: ""; position: absolute; left: 100%; top: 50%; width: calc(2.4 * var(--u)); border-top: 1.5px solid var(--rule); }
+.stage .seq-steps--after li { border-color: #c2410c; background: #fdeee3; color: #9a3d0c; font-weight: 600; }
+.seq-steps--after li::before { color: #c2410c; }
+.seq-steps--after .seq-arrow { stroke: #c2410c; }
+
+/* ---------- Cards: small multiples, each with a drawn diagram (.dg), a term and a line ---------- */
+.cards { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: calc(2 * var(--u)); }
+.stage .cards li { display: grid; grid-template-rows: auto auto 1fr; gap: calc(.6 * var(--u)); padding: calc(2 * var(--u)) calc(2 * var(--u)) calc(2.2 * var(--u)); border: 1px solid var(--rule); border-radius: calc(1.6 * var(--u)); color: var(--ink-2); }
+.cards strong { margin-top: calc(1.4 * var(--u)); font-size: calc(2.2 * var(--u)); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+
+/* Diagram vocabulary for inline SVG (viewBox units; text at 14). Add .draw to strokes (pathLength="1") and
+   .grow to bars; they animate in just after their card. --k offsets one element within its card. */
+.dg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--sans); }
+.dg text { font-size: 14px; font-weight: 600; }
+.dg .m-muted { fill: var(--muted); font-weight: 500; }
+.dg .m-strong { fill: var(--ink); }
+.dg .m-warm { fill: #9a3412; }
+.dg .m-grey { fill: #e4e4e7; }
+.dg .m-tint, .dg .m-tintbox { fill: #fdeee3; }
+.dg .m-fill, .dg .m-dot { fill: #c2410c; }
+.dg .m-dot { stroke: var(--paper); stroke-width: 3; }
+.dg .m-frame, .dg .m-box { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.dg .m-dash { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.dg .m-ink { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.dg .m-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.dg .m-line--warm { stroke: #c2410c; }
+.dg .m-head { fill: var(--ink); }
+.dg .m-head--warm { fill: #c2410c; }
+.dg .m-warmline { stroke: #c2410c; }
+.dg .m-dashline { stroke-dasharray: 6 5; }
+.dg .m-x { fill: none; stroke: #c2410c; stroke-width: 3.5; stroke-linecap: round; }
+.dg .m-lane { font-size: 12px; font-weight: 600; letter-spacing: .1em; fill: var(--muted); }
+
+/* ---------- Gallery: items appear one by one and each gets a stamp (Dropped / Chosen) ---------- */
+.gallery { align-self: stretch; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: calc(2.4 * var(--u)) calc(2 * var(--u)); }
+.pat { position: relative; min-height: 0; }
+.pat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 400ms ease var(--dim, 0ms); }
+.stamp { position: absolute; left: 50%; top: 50%; translate: -50% -50%; rotate: -8deg; padding: calc(.5 * var(--u)) calc(1.4 * var(--u)); border: calc(.3 * var(--u)) solid currentColor; border-radius: calc(.6 * var(--u)); background: rgba(255, 255, 255, .9); color: var(--ink-2); font-size: calc(2.2 * var(--u)); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; line-height: 1.2; }
+.pat.is-chosen .stamp { color: var(--accent); }
+.slide.is-in .pat:not(.is-chosen) img { opacity: .4; }
+
+/* Verdicts beside the patterns */
+.verdicts { display: grid; gap: calc(1.4 * var(--u)); margin-top: calc(1 * var(--u)); }
+.stage .verdicts li { color: var(--muted); }
+.verdicts strong { color: var(--ink-2); font-weight: 600; }
+.stage .verdicts .is-chosen { color: var(--ink-2); }
+.verdicts .is-chosen strong { color: var(--accent); }
+
+/* Text cards in a row, stamped like the gallery (options with no image of their own). */
+.gallery--cards { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); grid-template-rows: auto; align-self: auto; }
+.pat-card { font-size: var(--t-body); line-height: 1.45; height: 100%; box-sizing: border-box; display: grid; align-content: start; gap: calc(.8 * var(--u)); padding: calc(2.4 * var(--u)) calc(2.2 * var(--u)) calc(2.6 * var(--u)); border: 1px solid var(--rule); border-radius: calc(1.6 * var(--u)); color: var(--ink-2); transition: opacity 400ms ease var(--dim, 0ms); }
+.pat-card strong { font-size: calc(2.2 * var(--u)); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); }
+.pat.is-chosen .pat-card { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+/* Stamps straddle the card's top edge, so they never cover its words. */
+.gallery--cards { padding-top: calc(1.4 * var(--u)); }
+.gallery--cards .stamp { left: auto; top: 0; right: calc(1.6 * var(--u)); translate: 0 -50%; font-size: calc(1.5 * var(--u)); }
+.pat-card { --dim: calc(var(--t) + 520ms); }
+.slide.is-in .gallery--cards .pat:not(.is-chosen) .pat-card { opacity: .55; }
+
+/* ---------- Timeline: dots on a rule; --mark colours a dot ---------- */
+.timeline { display: grid; gap: 0; margin-top: calc(1 * var(--u)); }
+.stage .timeline li { position: relative; padding: 0 0 calc(2.4 * var(--u)) calc(3 * var(--u)); color: var(--ink-2); }
+.timeline li::before { content: ""; position: absolute; left: 0; top: calc(.6 * var(--u)); width: calc(1.4 * var(--u)); height: calc(1.4 * var(--u)); border-radius: 50%; background: var(--mark, var(--ink)); }
+.timeline li:not(:last-child)::after { content: ""; position: absolute; left: calc(.6 * var(--u)); top: calc(2.4 * var(--u)); bottom: calc(.4 * var(--u)); border-left: 2px solid var(--rule); }
+.timeline b { display: block; font-size: calc(3.6 * var(--u)); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; color: var(--ink); }
+.stage .note { color: var(--muted); max-width: 40ch; }
+
+/* ---------- Unit chart: one dot per unit on a canvas (drawn by slides.js) ----------
+   Markup: <div class="units" style="--cols:46; --rows:50; --unit-hi:…; --unit-on:…" data-total="2300" data-highlight="50"><canvas></canvas></div>
+   The highlighted units are lit from the start; on arrival the rest light up in waves from the top. */
+.units { --cell: min(calc(37 * var(--u) / var(--cols)), calc(40 * var(--u) / var(--rows))); width: calc(var(--cell) * var(--cols)); height: calc(var(--cell) * var(--rows)); }
+.units canvas { display: block; width: 100%; height: 100%; }
+
+/* ---------- Entry choreography ----------
+   Plays each time a slide arrives (slides.js adds .is-in when it's well into view, removes it once it's fully gone).
+   Reading order: lead rises furthest; support follows shorter; groups stagger; labels only fade.
+   Sequences that are the explanation step at a slower beat: flows build node by node, diagrams draw,
+   gallery items are stamped in turn, unit charts spread.
    Hidden only under .deck-ready (set inline in <head>), so without JS everything is simply visible. */
-.slide :is(.eyebrow, h1, h2, .quote, .lede, .hint, .deck-links, .slide-visual, .spot, .tile, .stage-slot, .points > li, .metric, .option, .flow-row, .snapshot > div) {
+.stage :is(.label, h1, h2, .statement, .lede, .byline, .links, .demo, .spot-art, .shot, .facts li, .stat, .seq-steps li, .seq-app, .seq-tag, .cards li, .verdicts li, .pat, .timeline li, .note, .units) {
   transition: opacity 500ms var(--ease) var(--d, 0ms), transform 600ms var(--ease) var(--d, 0ms);
   .deck-ready .slide:not(.is-in) & { opacity: 0; transform: translateY(var(--rise, 10px)) scale(var(--from, 1)); }
-  @media (prefers-reduced-motion: reduce) { --rise: 0px !important; --from: 1 !important; --d: 0ms !important; }
-  @media print { opacity: 1 !important; transform: none !important; }
 }
-.slide :is(h1, h2, .quote) { --rise: 16px; }
-.slide .eyebrow { --rise: 0px; }
-.slide .lede { --d: 90ms; }
-.slide .hint { --rise: 0px; --d: 240ms; }
-.slide .deck-links { --d: 180ms; }
-.slide :is(.slide-visual, .spot, .tile, .stage-slot) { --rise: 20px; --from: .98; --d: 140ms; }
-.slide :is(.points > li, .metric, .option, .flow-row, .snapshot > div) { --rise: 8px; --d: 160ms; }
-.slide :is(.points > li, .metric, .option, .flow-row, .snapshot > div):nth-child(2) { --d: 220ms; }
-.slide :is(.points > li, .metric, .option, .flow-row, .snapshot > div):nth-child(3) { --d: 265ms; }
-.slide :is(.points > li, .metric, .option, .flow-row, .snapshot > div):nth-child(4) { --d: 300ms; }
+.stage .seq-wait {
+  clip-path: inset(0 0 0 0);  /* an explicit end state: inset() can't animate to none */
+  transition: clip-path 900ms var(--ease) var(--d, 0ms);
+  .deck-ready .slide:not(.is-in) & { clip-path: inset(0 100% 0 0); }
+}
+.dg .draw { stroke-dasharray: 1; transition: stroke-dashoffset 600ms var(--ease) calc(var(--d, 0ms) + 250ms + var(--k, 0ms)); }
+.dg .grow { transform-box: fill-box; transform-origin: left; transition: transform 500ms var(--ease) calc(var(--d, 0ms) + 250ms + var(--k, 0ms)); }
+.deck-ready .slide:not(.is-in) .dg .draw { stroke-dashoffset: 1; }
+.deck-ready .slide:not(.is-in) .dg .grow { transform: scaleX(0); }
+.dg .pop { transform-box: fill-box; transition: opacity 400ms ease calc(var(--d, 0ms) + var(--k, 0ms)), transform 500ms var(--ease) calc(var(--d, 0ms) + var(--k, 0ms)); }
+.deck-ready .slide:not(.is-in) .dg .pop { opacity: 0; transform: translateY(6px); }
+.pat { --d: var(--t); }
+.pat:nth-child(1) { --t: 250ms; } .pat:nth-child(2) { --t: 850ms; } .pat:nth-child(3) { --t: 1450ms; }
+.pat:nth-child(4) { --t: 2050ms; } .pat:nth-child(5) { --t: 2650ms; } .pat:nth-child(6) { --t: 3250ms; }
+.pat img { --dim: calc(var(--t) + 520ms); }
+.stamp { transition: opacity 120ms ease calc(var(--t) + 380ms), scale 260ms var(--ease) calc(var(--t) + 380ms); }
+.deck-ready .slide:not(.is-in) .stamp { opacity: 0; scale: 1.7; }
+.stage :is(h1, h2, .statement) { --rise: 16px; }
+.stage :is(.label, .seq-app, .seq-tag) { --rise: 0px; }
+.stage .lede { --d: 90ms; }
+.stage :is(.byline, .note) { --d: 220ms; }
+.stage .links { --d: 180ms; }
+.stage :is(.demo, .spot-art, .shot) { --rise: 24px; --from: .98; --d: 140ms; }
+.stage .pat { --rise: 16px; --from: .97; }
+.stage :is(.cards li, .verdicts li, .timeline li, .facts li, .stat) { --rise: 8px; --d: 160ms; }
+.stage :is(.cards li, .verdicts li, .facts li, .stat):nth-child(2) { --d: 215ms; }
+.stage :is(.cards li, .verdicts li, .facts li):nth-child(3) { --d: 260ms; }
+.stage :is(.cards li, .verdicts li):nth-child(4) { --d: 300ms; }
+.stage :is(.cards li, .verdicts li):nth-child(5) { --d: 335ms; }
+.stage .seq-steps li { --rise: 8px; --d: calc(160ms + var(--i, 0) * 110ms); }
+.seq-steps li:nth-child(2) { --i: 1; } .seq-steps li:nth-child(3) { --i: 2; } .seq-steps li:nth-child(4) { --i: 3; }
+.seq-steps li:nth-child(5) { --i: 4; } .seq-steps li:nth-child(6) { --i: 5; } .seq-steps li:nth-child(7) { --i: 6; }
+.stage .seq-app { --d: 900ms; }
+.stage .seq-wait { --d: 1000ms; }
+.stage .seq-steps--before li { --i: 0; --rise: 0px; }
+.stage .seq-steps--after li { --d: calc(500ms + var(--i, 0) * 140ms); }
+.stage .seq-tag--after { --d: 450ms; }
+.stage .timeline li:nth-child(2) { --d: 700ms; }
+.stage .timeline li:nth-child(3) { --d: 950ms; }
+.stage .units { --rise: 0px; --d: 200ms; }
+@media (prefers-reduced-motion: reduce) {
+  .stage * { --rise: 0px !important; --from: 1 !important; --d: 0ms !important; --t: 0ms !important; --k: 0ms !important; }
+  .stage .seq-wait { clip-path: none !important; }
+  .deck-ready .slide .dg .draw { stroke-dashoffset: 0 !important; }
+  .deck-ready .slide .dg :is(.grow, .pop) { transform: none !important; }
+  .deck-ready .slide .stamp { scale: 1 !important; }
+  .pat img, .pat-card { transition-delay: 0ms !important; }
+}
 
-@media (max-width: 420px) { .deck-bar > a:first-child { display: none; } .deck-tools { width: 100%; justify-content: space-between; } }
-@media (max-width: 860px) {
-  .slide--split, .points { grid-template-columns: 1fr; }
-  .slide .tile { height: auto; }
-  .slide-visual img { max-height: 44svh; }
+/* ---------- Phone landscape: same 16:9 stage, slimmer chrome ---------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --chrome-top: 40px; --chrome-bottom: 8px; }
+  .deck-bar { height: 40px; }
 }
+
+/* ---------- Phone portrait: a 9:16 stage with its own compositions ----------
+   Same content and order, laid out for a tall frame: copy on top, the visual given the remaining height,
+   flows turned vertical, before/after flows side by side as columns, cards as rows. */
+@media (orientation: portrait) and (max-width: 700px) {
+  :root { --chrome-top: 52px; --chrome-bottom: 16px; }
+  .stage {
+    --u: 2.2cqw;
+    --t-display: 10.2cqw; --t-head: 8cqw; --t-statement: 8.6cqw; --t-lede: 4.6cqw; --t-body: 4cqw; --t-small: 3.3cqw;
+    --pad: 7cqw; --gap: 4cqw; --radius: 4cqw;
+    aspect-ratio: 9 / 16; width: min(100%, calc((100svh - var(--chrome-top) - var(--chrome-bottom)) * 9 / 16));
+  }
+  .frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; align-content: center; align-items: start; row-gap: 6cqw; }
+  .frame > * { grid-column: 1 !important; grid-row: auto !important; }
+  .stage :is(h1, h2) { max-width: none; }
+  .copy { gap: 3.4cqw; }
+
+  /* Demos use their compact designs here (slides.js drops data-ss-wide); budgets are portrait heights. */
+  .demo { --ar: var(--ar-p, var(--ar-l, 1)); --hb: 92cqw; }
+  .c-title { align-content: space-between; }
+  .c-title .byline { display: none; }
+  .c-title .demo { --hb: 96cqw; }
+  .c-wide .demo { --hb: 98cqw; }
+  .c-art { align-content: center; }
+  .c-art .spot-art { justify-self: stretch; width: 100%; max-height: none; }
+  .frame.c-art--band .spot-art { margin-bottom: 0; }
+  .c-close { align-content: center; }
+  .stage .links { font-size: var(--t-body); gap: 2cqw 5cqw; padding-top: 6cqw; }
+
+  /* Flow: a vertical chain, app brackets running down the left. */
+  .seq:not(.seq--compare) { grid-template-columns: 7cqw minmax(0, 1fr); column-gap: 3cqw; row-gap: 4.6cqw; }
+  .seq:not(.seq--compare) .seq-steps { display: contents; }
+  .stage .seq:not(.seq--compare) .seq-steps li { grid-column: 2; min-height: 0; padding: 2.2cqw 3cqw; font-size: var(--t-body); grid-template-columns: 5cqw 1fr; align-items: baseline; border-radius: 2.4cqw; }
+  .seq:not(.seq--compare) .seq-arrow { left: 50%; top: 100%; width: 4.6cqw; height: 4.6cqw; translate: -50% 0; rotate: 90deg; }
+  .seq-app { grid-column: 1; writing-mode: vertical-rl; display: grid; place-items: center; padding: 0 1.6cqw 0 0; border-top: 0; border-right: 2px solid var(--ink); }
+  .seq-app--a { grid-row: 1 / 3; }
+  .seq-app--b { grid-row: 4 / 8; }
+  .seq-wait { grid-column: 1 / -1; grid-row: auto; margin-top: 0; padding: 2.4cqw 3cqw; border-radius: 2.4cqw; font-size: var(--t-small); }
+
+  /* Cards: rows, diagram left, words right. */
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 3cqw; }
+  .stage .cards li { grid-template-columns: 40% minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 4cqw; row-gap: 1cqw; padding: 3.4cqw; border-radius: 3cqw; font-size: var(--t-small); }
+  .cards li .dg { grid-row: 1 / -1; align-self: center; }
+  .cards strong { margin-top: 0; font-size: var(--t-lede); }
+
+  .c-gallery .verdicts { gap: 1.6cqw; }
+  .stage .verdicts li { font-size: var(--t-small); }
+  .gallery { grid-template-rows: 36cqw 36cqw; gap: 4cqw 3cqw; }
+  .gallery.gallery--cards { grid-template-rows: none; }  /* text cards size to their content */
+  .stamp { font-size: 3.6cqw; padding: .8cqw 2.2cqw; border-width: .7cqw; border-radius: 1.2cqw; }
+
+  /* Before/after: two columns, so the lengths compare at a glance. */
+  .seq--compare { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 6cqw; row-gap: 3cqw; }
+  .seq--compare .seq-tag { grid-row: 1; }
+  .seq--compare .seq-tag--after { grid-column: 2; }
+  .seq--compare .seq-steps { grid-template-columns: minmax(0, 1fr); }
+  .seq--compare .seq-steps--before { grid-column: 1; grid-row: 2; gap: 2.4cqw; }
+  .seq--compare .seq-steps--after { grid-column: 2; grid-row: 2; gap: 6cqw; align-self: start; }
+  .stage .seq-steps--before li { min-height: 0; padding: 1.4cqw 2.4cqw; font-size: var(--t-small); border-radius: 1.6cqw; grid-template-columns: 4cqw 1fr; align-items: baseline; }
+  .seq-steps--before li:not(:last-child)::after { left: 50%; top: 100%; width: 0; height: 2.4cqw; border-top: 0; border-left: 1.5px solid var(--rule); }
+  .stage .seq-steps--after li { min-height: 0; padding: 3cqw; font-size: var(--t-body); border-radius: 2.4cqw; }
+  .seq-steps--after .seq-arrow { left: 50%; top: 100%; width: 6cqw; height: 6cqw; translate: -50% 0; rotate: 90deg; }
+
+  .stage .timeline li { padding-bottom: 4cqw; }
+  .timeline b { font-size: 7cqw; }
+  .stage .note { font-size: var(--t-small); }
+  .stat b { font-size: 9cqw; }
+  .stage .only-l { display: none; }
+  .stage .only-p { display: block; }
+  .gallery--cards { grid-template-columns: minmax(0, 1fr); gap: 3cqw; }
+  .pat-card { padding: 5.4cqw 3.6cqw 3.6cqw; border-radius: 3cqw; font-size: var(--t-small); }  /* clears the stamp's lower half */
+  .pat-card strong { font-size: var(--t-lede); }
+  .gallery--cards { padding-top: 3cqw; gap: 5cqw; }
+  .gallery--cards .stamp { right: 3cqw; font-size: 3cqw; }
+  .units { --cell: min(calc(86cqw / var(--cols)), calc(70cqw / var(--rows))); justify-self: start !important; }
+}
+
 @media print {
   html { scroll-snap-type: none; }
   .deck-bar, .deck-nav, .deck-progress { display: none; }
+  .slide { break-after: page; }
 }
