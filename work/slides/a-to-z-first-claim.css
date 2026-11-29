@@ -3,24 +3,26 @@
 /* This illustration is taller than a band allows: sized by the space under the copy, aligned right, still bleeding into the bottom padding. */
 #evidence .frame.c-art--band .spot-art { justify-self: center; width: auto; max-width: 100%; height: calc(100% + var(--pad) - 1 * var(--u)); }
 
-/* The proposal: the document on top, a fork to legal and finance side by side, then the verdict and the one concern.
-   The fork's ends sit at 25% and 75%, the centres of two equal columns, so it lines up at any size. */
-.memo { --d: 140ms; margin: 0; align-self: center; justify-self: center; width: min(100%, calc(42 * var(--u))); display: grid; }
-.memo-doc { display: grid; gap: calc(1.2 * var(--u)); padding: calc(2.4 * var(--u)) calc(2.6 * var(--u)) calc(2.8 * var(--u)); border-radius: calc(1.2 * var(--u)); background: #fff; box-shadow: 0 0 0 1px rgba(20, 24, 28, .08), 0 14px 36px rgba(20, 24, 28, .12); }
-.stage .memo-kicker { font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.stage .memo-title { font-size: calc(2.4 * var(--u)); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
-.memo-list { display: grid; gap: calc(.8 * var(--u)); padding-top: calc(1.2 * var(--u)); border-top: 1px solid var(--rule); }
-.stage .memo-list li { position: relative; padding-left: calc(2.2 * var(--u)); color: var(--ink-2); }
+/* The proposal as an editorial spread: a memo page across the full stage. A letterhead, the cost argument
+   set large on the left, the ask on the right, the constraint as a band along the foot. */
+.c-memo .copy { grid-column: 1 / 8; }
+.c-memo .copy h2 { max-width: 22ch; }
+.c-memo .lede { grid-column: 8 / -1; }
+.memo { align-self: stretch; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: calc(1 * var(--u)); }
+.memo-doc { min-height: 0; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: calc(4 * var(--u)); padding: calc(2 * var(--u)) calc(3 * var(--u)) 0; border-radius: calc(1 * var(--u)); background: #fff; box-shadow: 0 0 0 1px rgba(20, 24, 28, .08), 0 14px 36px rgba(20, 24, 28, .12); overflow: hidden; }
+.stage .memo-head { grid-column: 1 / -1; display: flex; align-items: baseline; gap: calc(1.6 * var(--u)); padding-bottom: calc(1.2 * var(--u)); border-bottom: 2px solid var(--ink); }
+.memo-kicker, .stage .memo-h, .memo-to { font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.memo-title { font-size: var(--t-lede); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.memo-to { margin-left: auto; }
+.memo-cost, .memo-ask { display: grid; align-content: center; gap: calc(1 * var(--u)); padding-block: calc(1.4 * var(--u)); }
+.memo-ask { padding-left: calc(3 * var(--u)); border-left: 1px solid var(--rule); }
+.stage .memo-eq { font-size: calc(2.6 * var(--u)); font-weight: 600; line-height: 1.12; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+.memo-eq em { font-style: normal; font-weight: 500; color: var(--muted); }
+.memo-list { display: grid; gap: calc(.5 * var(--u)); }
+.stage .memo-list li { position: relative; padding-left: calc(2.2 * var(--u)); font-size: var(--t-body); line-height: 1.3; color: var(--ink-2); }
 .memo-list li::before { content: ""; position: absolute; left: 0; top: .62em; width: calc(1 * var(--u)); height: 2px; background: var(--ink); }
-/* A stem from the document, then a bar with legs to the two column centres (25% and 75%). */
-.memo-fork { position: relative; height: calc(4 * var(--u)); }
-.memo-fork::before { content: ""; position: absolute; left: 50%; top: 0; height: 50%; border-left: 2px solid var(--ink); translate: -1px 0; }
-.memo-fork i { position: absolute; left: 25%; right: 25%; top: 50%; bottom: 0; border: 2px solid var(--ink); border-bottom: 0; border-radius: 4px 4px 0 0; }
-.memo-revs { display: grid; grid-template-columns: 1fr 1fr; }
-.memo-rev { display: flex; align-items: center; justify-content: center; gap: calc(.8 * var(--u)); margin: 0 calc(1 * var(--u)); padding: calc(1 * var(--u)) calc(1.4 * var(--u)); border-radius: calc(.8 * var(--u)); box-shadow: inset 0 0 0 1.5px var(--ink); font-size: var(--t-lede); font-weight: 600; }
-.memo-rev::after { content: "✓"; color: var(--accent); }
-.stage .memo-verdict { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: calc(.8 * var(--u)) calc(1.2 * var(--u)); margin-top: calc(1.8 * var(--u)); font-weight: 600; color: var(--ink); }
-.memo-concern { padding: calc(.5 * var(--u)) calc(1 * var(--u)); border-radius: calc(.6 * var(--u)); background: #fdf3e1; color: #8a4f00; font-size: var(--t-small); font-weight: 600; }
+.stage .memo-risk { grid-column: 1 / -1; margin: 0 calc(-3 * var(--u)); padding: calc(1.2 * var(--u)) calc(3 * var(--u)); background: #fdf3e1; color: #8a4f00; }
+.memo-risk b { font-weight: 600; }
 
 /* The three tenets, numbered. */
 .tenets { display: grid; gap: calc(.8 * var(--u)); counter-reset: t; }
@@ -35,30 +37,27 @@
 .trends strong { margin-top: calc(.6 * var(--u)); font-size: calc(2.4 * var(--u)); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
 
 /* Motion for this deck's pieces. */
-.stage :is(.memo-doc, .memo-rev, .memo-verdict, .tenets li, .trends li) {
+.stage :is(.memo-cost, .memo-ask, .memo-risk, .tenets li, .trends li) {
   transition: opacity 500ms var(--ease) var(--d, 0ms), transform 600ms var(--ease) var(--d, 0ms);
   .deck-ready .slide:not(.is-in) & { opacity: 0; transform: translateY(var(--rise, 8px)); }
 }
-.stage .memo-doc { --d: 140ms; --rise: 16px; }
-.memo-fork { clip-path: inset(0 0 0 0); transition: clip-path 600ms var(--ease) 650ms; }
-.deck-ready .slide:not(.is-in) .memo-fork { clip-path: inset(0 0 100% 0); }
-.stage .memo-rev:nth-child(1) { --d: 1000ms; } .stage .memo-rev:nth-child(2) { --d: 1150ms; }
-.stage .memo-verdict { --d: 1450ms; }
+.stage .memo-cost { --d: 300ms; } .stage .memo-ask { --d: 650ms; } .stage .memo-risk { --d: 1000ms; }
 .stage .tenets li:nth-child(1) { --d: 200ms; } .stage .tenets li:nth-child(2) { --d: 260ms; } .stage .tenets li:nth-child(3) { --d: 310ms; }
 .stage .trends li:nth-child(1) { --d: 160ms; } .stage .trends li:nth-child(2) { --d: 260ms; } .stage .trends li:nth-child(3) { --d: 340ms; }
-@media (prefers-reduced-motion: reduce) {
-  .memo-fork { transition-delay: 0ms !important; }
-  .deck-ready .slide .memo-fork { clip-path: none !important; }
-}
 
 @media (orientation: portrait) and (max-width: 700px) {
   #evidence .frame.c-art--band .spot-art { height: auto; width: 100%; justify-self: stretch; }
-  .memo { width: 100%; }
-  .memo-doc { padding: 4cqw; }
-  .stage .memo-title { font-size: var(--t-lede); }
-  .memo-fork { height: 7cqw; }
-  .memo-rev { font-size: var(--t-body); padding: 2cqw 3cqw; margin: 0 2cqw; }
-  .stage .memo-verdict { margin-top: 3cqw; }
+  .memo { gap: 2cqw; grid-template-rows: none; min-height: auto; }
+  .memo-doc { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 4cqw 4.4cqw 0; border-radius: 2.4cqw; }
+  .stage .memo-head { flex-wrap: wrap; gap: 1cqw 3cqw; padding-bottom: 2.4cqw; }
+  .memo-title { font-size: var(--t-body); }
+  .memo-to { display: none; }  /* the lede already names legal and finance */
+  .memo-cost, .memo-ask { gap: 1.4cqw; padding-block: 2.6cqw; }
+  .memo-ask { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .stage .memo-eq { font-size: 5.4cqw; }
+  .stage .memo-list li { font-size: var(--t-body); padding-left: 4cqw; }
+  .memo-list li::before { width: 2cqw; }
+  .stage .memo-risk { margin: 0 -4.4cqw; padding: 2.4cqw 4.4cqw; font-size: var(--t-small); }
   .trends { grid-template-columns: minmax(0, 1fr); gap: 4cqw; }
   .stage .trends li { grid-template-columns: 9cqw 1fr; column-gap: 3cqw; padding-top: 3cqw; }
   .trend { grid-row: 1 / 3; width: 9cqw; height: 9cqw; }

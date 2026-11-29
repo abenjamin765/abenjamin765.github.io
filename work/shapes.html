@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shapes · A design system from objectives to code · Aaron Benjamin</title>
-  <meta name="description" content="Shapes is one design system from business and user objectives to delivered code: a research program on artificial design intelligence, instruments agents can call, and Shapes Kit, a native-inspired design language.">
+  <title>Shapes · From mess to shape · Aaron Benjamin</title>
+  <meta name="description" content="How do you design with AI rather than ask it to design for you? Shapes built instruments, tested them honestly, found a semantic foundation and a design language in four specimens, and proposes a shared canvas for humans and agents.">
   <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="Shapes · A design system from objectives to code · Aaron Benjamin">
-  <meta property="og:description" content="Shapes is one design system from business and user objectives to delivered code: a research program on artificial design intelligence, instruments agents can call, and Shapes Kit, a native-inspired design language.">
+  <meta property="og:title" content="Shapes · From mess to shape · Aaron Benjamin">
+  <meta property="og:description" content="How do you design with AI rather than ask it to design for you? Shapes built instruments, tested them honestly, found a semantic foundation and a design language in four specimens, and proposes a shared canvas for humans and agents.">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://www.aaronbenjamin.design/assets/og/shapes.png">
   <meta property="og:image:width" content="1200">
@@ -19,6 +19,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/site.css?v=1795911636">
+  <style>
+    /* This page only: a terminal receipt, a 2×2 of specimen captures, the probe frames. */
+    .receipt { overflow-x: auto; margin: 0; padding: 20px; border-radius: 12px; background: #15161a; color: #d4d4d8; font-size: 13px; line-height: 1.6; }
+    .receipt b { font-weight: 500; color: #a5b4fc; }
+    .kit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .kit-grid img { display: block; width: 100%; height: auto; }
+    .probe img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+    .probe img + img { margin-top: 12px; }
+    .probe img:first-child { width: min(100%, 420px); }
+    @media (max-width: 600px) { .kit-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -37,138 +48,254 @@
   <main id="main" tabindex="-1">
     <article>
       <header class="wrap case-hero">
-        <p class="eyebrow">Shapes · Design system and research</p>
-        <h1>One design system, from business and user objectives to delivered code.</h1>
-        <p class="deck">Shapes has three parts: a research program on artificial design intelligence, instruments an agent can call to measure and arrange a design, and Shapes Kit, a design language built through complete product specimens. I hand-coded its early versions. Today I direct it, and specialist agents build under my review.</p>
+        <p class="eyebrow">Shapes · Design research and product direction</p>
+        <h1>From mess to shape.</h1>
+        <p class="deck">A shared creative environment for humans and agents. Shapes asks how you design <em>with</em> AI, rather than ask it to design for you. We built instruments, tested them, kept the failures, and found that the missing piece was a shared understanding of the software itself.</p>
         <a class="deck-link" href="/work/slides/shapes.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>View as a slideshow<span aria-hidden="true">→</span></a>
         <span class="side-note">Independent project · in development</span>
       </header>
 
-      <div class="wrap hero-stage"><div data-stage="shapes-trace" class="stage-slot"></div></div>
-
       <div class="wrap">
         <dl class="snapshot">
-          <div><dt>Role</dt><dd>Founder and principal investigator. I hand-coded several earlier versions of Shapes before AI coding was usable. Today I set the research agenda, the design direction and the reviews, and specialist agents build under my review.</dd></div>
-          <div><dt>Team</dt><dd>Specialist agents: a research director, a technical director, engineers, a web designer, an experiment operator, a critic who audits the work, and a scribe who keeps the journal</dd></div>
-          <div><dt>Status</dt><dd>On npm: <code>shapes-color-lab</code> 0.3.0 (MIT). Repository only: Geometry, Composition, the Atlas. Specified: the Semantic View Model and Shapes Kit.</dd></div>
-          <div><dt>Built with</dt><dd>TypeScript for the instruments. Plain HTML, CSS and a small behaviour layer for Shapes Kit, with no framework.</dd></div>
+          <div><dt>Role</dt><dd>Founder and principal investigator. I set the research agenda, the design direction and the reviews.</dd></div>
+          <div><dt>Team</dt><dd>A small team of coding agents, working under my review</dd></div>
+          <div><dt>Status</dt><dd>Color Lab is on npm. The instruments, object library, view model and Shapes Kit work. The shared canvas is a proposal, not built.</dd></div>
+          <div><dt>Built with</dt><dd>TypeScript for the instruments. Plain HTML, CSS and small behaviour modules for Shapes Kit, with no framework.</dd></div>
         </dl>
 
-        <section class="chapter" aria-labelledby="origin">
-          <p class="label">Origin</p>
-          <div>
-            <h2 id="origin">I’ve been building pieces of this for years.</h2>
-            <p>Shapes started as smaller things I made on my own: more primitive design systems, object libraries and components that didn’t connect to each other. I hand-coded several of those earlier versions myself, before AI coding was usable. The idea underneath them was the same. A design system should describe the product, from what the business and its users need down to the code that ships, and not only the parts on screen.</p>
-            <p>The approach comes from Object-Oriented UX, which I used at Renaissance to push for shared product models across teams. On the <a href="/work/classroom-assignments.html">classroom assignment hub</a>, I facilitated an object-modeling workshop that defined shared assignment attributes and kept each product’s own outcomes.</p>
-            <p>The same principles already run in a shipped product. Envy, the design system behind <a href="/work/green-loom.html">Green Loom</a>, was built on them and includes an object library, and Green Loom is in production at a dispensary’s five stores. Green Loom is likely to move onto Shapes.</p>
-            <p>AI support pulled those pieces into one system. It also gave me research capabilities I didn’t have before: controlled experiments with a fixed budget, and a journal that keeps every result, including the ones that failed.</p>
-          </div>
-        </section>
-
-        <section class="chapter" aria-labelledby="research">
-          <p class="label">Research</p>
-          <div>
-            <h2 id="research">Can a model recognize, invent and realize good design?</h2>
-            <p>The research program treats three abilities as separate and testable, in order. Recognition: can a model tell exceptional design from adequate design, for reasons that hold up? Invention: can it come up with a solution instead of recombining familiar patterns? Realization: can it turn a design intention into working software that keeps it? Recognition goes first, because every model-based review or quality gate depends on it.</p>
-            <p>Each experiment has preregistered gates and a budget. The first recognition benchmark, REC-001, cost $2.76 of its $5.00 budget and closed with every model failing its stability gate, because their preferences changed with the position of the two designs. No model was given the designation.</p>
-            <p>The journal records what is established and what isn’t. The one established finding is narrow, from one model on seven authored pairs: “One model detected seeded layout overflow in 14/14 authored pairs, consistent under position swap (7/7), and forced no preference on identical controls.” Nothing else is established as a claim across model families. The documented failures are kept beside it. Under “realization loses design intent”, one observation reads: “after a native rewrite, only 4 of 36 field bindings survived; new labels became plain text.” When a corrected scorer showed that an earlier “context preservation” result was overstated, the original stayed in the journal, struck through, next to the correction.</p>
-          </div>
-        </section>
-
-        <section class="chapter" aria-labelledby="instruments">
-          <p class="label">Instruments</p>
-          <div>
-            <h2 id="instruments">Functions an agent calls, with a receipt for each call.</h2>
-            <p>Most design help an agent gets is text: a style guide or a list of rules. An agent can read “keep contrast accessible” and still ship grey on white. A Shapes instrument takes a stated input and returns a measured relationship, with a receipt that records the input, the result and the premises behind it.</p>
-            <ul>
-              <li><b>Color Lab</b>, on npm as <a href="https://www.npmjs.com/package/shapes-color-lab"><code>shapes-color-lab</code></a>. A library, a CLI (<code>shapes-color</code>) and an MCP server. <code>measure</code> returns contrast and colour difference for a pair. <code>roles</code> finds the smallest change that clears every named surface and says which surface was binding. <code>inspect</code> lists the colour pairs a stylesheet or a rendered page contains.</li>
-              <li><b>Geometry</b>, repository only, with a browser playground. <code>construct</code> generates nested or spaced alternatives with the cost of each in pixels. <code>explore</code> sweeps one variable and reports where the result changes.</li>
-              <li><b>Composition</b>, repository only, with a browser playground. It starts from content and declared relations (“this action must be visible without scrolling”), arranges a structure, and lists which relations each alternative breaks.</li>
-              <li><b>Semantic View Model</b>, a specification and a lab. It describes a product’s subjects, attributes, actions, relationships, collections and intentions once, so the same product can be shown more than one way.</li>
-              <li><b>Atlas</b>, repository only. A field guide to interface phenomena, which started with 39 entries. Each records its mechanism, counterexamples and evidence class, and many have a live experiment.</li>
-            </ul>
-            <figure class="figure">
-              <pre style="overflow-x:auto;background:var(--paper-2);border-radius:12px;padding:20px;font-size:13px;line-height:1.5;margin:0"><code>$ shapes-color run measure --json '{"foreground":"#8a5100","background":"#f7ecd9","usage":"normal-text","level":"AA"}'
-{
-  "operation": "measure",
-  "result": {
-    "samples": [{
-      "contrast": 5.511670227744405,
-      "deltaE2000": 46.89305087314082,
-      …
-    }],
-    "required": 4.5,
-    "result": "meets-supplied-pair-threshold",
-    "limits": [
-      "Checks the supplied rendered sRGB values and samples.",
-      "Document scope, font metrics, focus area, forced colors, and real user tasks require separate evaluation."
-    ]
-  },
-  "digest": "e75df3c8011404ac2817e9be3b21f0f945f5ff2ef9875ebcba8eb61e727a8005"
-}</code></pre>
-              <figcaption>A Color Lab receipt for the delayed-status text in Harbourlight’s first slice, run from the repository build. The <code>limits</code> field says what the number doesn’t cover. Trimmed; “…” marks removed fields.</figcaption>
-            </figure>
-            <p>Color Lab is a developer tool. Its users are developers and the agents they run, so I designed it the way you would design an API. The MCP server exposes only two tools, <code>color_catalog</code> and <code>color_run</code>, and an agent looks up the rest of the operations through the catalog. The Shapes studio uses the same pattern: its tool list carries 17 core tools (about 9.6 KB), and every other operation is fetched through <code>studio_catalog</code> and <code>studio_run</code>. Tiering cut the tool list an agent reads from 96 KB to 9.7 KB. The receipt is the output contract: the same input always returns the same result and the same SHA-256 digest. The <code>limits</code> field says what a result doesn’t cover. The role solver reports a <code>searchStatus</code> of <code>found</code>, <code>exhausted-within-beam</code> or <code>proven-infeasible</code>, and when the optional browser isn’t installed, <code>inspect</code> answers <code>BROWSER_UNAVAILABLE</code> with the install step instead of guessing.</p>
-            <p>The instruments have to earn their place against what an agent already knows. In one Geometry comparison, the Shapes arm cut a portfolio’s distinct corner radii from 29 to 5. In my review I found that the control agents hadn’t been given the published one-line CSS rule for nested radii, so the comparison mostly measured who knew the formula. The operation was reclassified as a utility, and every control arm now gets the published rule for its task.</p>
-          </div>
-        </section>
-
-        <section class="chapter decisions" aria-labelledby="svm">
-          <p class="label">Semantic View Model</p>
-          <div>
-            <h2 id="svm">Describe the product once, then show it many ways.</h2>
-            <figure class="spot"><img src="/assets/img/spots/shapes.webp" alt="Illustration: one switch card connected by lines to a product card, a list row and a cart, each lighting up at once." loading="lazy" width="1400" height="993"></figure>
-            <p>On every large product I’ve worked on, a rule changes (availability, eligibility, a permission) and nobody can say with confidence everything it affects. The component library explains how the card is built. The rule lives in a PRD, and the action conditions live in code.</p>
-            <p>Music makes the problem easy to see, and the SVM’s test bench uses it: one recording, explored as a library, a playlist and a queue. A composition can have many recordings, and a recording can appear on several albums and hundreds of playlists. Decide that a song is a recording, and a live version becomes a different song with its own play count. Decide that it’s a composition, and the cover and the original share a page. The interface follows from what the team decided the object is.</p>
-          </div>
-        </section>
-        <div class="bento" role="list">
-          <article class="tile tile--wide tile--dark" role="listitem"><div class="tile-copy"><h3>Model first, then style every representation</h3><p>Define a Song once: its identifier, attributes and actions. Its card, list row and table row all follow the definition, so they can’t drift apart.</p></div><div class="tile-stage" data-stage="sh-types"></div></article>
-          <article class="tile tile--narrow tile--paper" role="listitem"><div class="tile-copy"><h3>Boundaries around shared identity</h3><p>A recording and a playlist entry share a song, but not every rule. Remaster the recording, and the playlist keeps the version the listener added. Position belongs to the entry.</p></div><div class="tile-stage" data-stage="sh-boundaries"></div></article>
-          <article class="tile tile--narrow tile--tint-blue" role="listitem"><div class="tile-copy"><h3>Implementation, pattern, standard</h3><p>Nothing is promoted automatically. Shapes Kit extracts a pattern only after it has been built more than once.</p></div><div class="tile-stage" data-stage="sh-standards"></div></article>
-          <article class="tile tile--wide tile--tint-sand" role="listitem"><div class="tile-copy"><h3>Review is part of authoring</h3><p>A screenshot shows that a control exists, not what it does. Each interpretation is accepted, edited or rejected, and unverified claims stay open with an owner.</p></div><div class="tile-stage" data-stage="sh-review"></div></article>
+        <div class="reflection">
+          <p class="eyebrow">Act I · The problem</p>
+          <p>AI can produce interfaces. Designing with it still feels like working with someone in another room.</p>
         </div>
 
-        <section class="chapter" aria-labelledby="kit">
-          <p class="label">Shapes Kit</p>
+        <section class="chapter" aria-labelledby="rooms">
+          <p class="label">Two rooms</p>
           <div>
-            <h2 id="kit">A design language built through whole products.</h2>
-            <p>Shapes Kit is an original design language that should feel familiar to people who use native software every day. My direction was to inherit the lasting logic of native interfaces (contextual actions, adaptive density, direct manipulation, continuity between states) without copying Apple’s components or look. Apple’s Human Interface Guidelines are the first reference, and each convention is labelled as documented guidance, observed behaviour, inference or our own decision.</p>
-            <p>The kit is built through complete specimens instead of a component catalog, and patterns are extracted only where real reuse appears. The foundation is plain HTML and CSS with a small behaviour layer Shapes owns; the browser supplies the popover, the dialog and focus trapping. In the first slice, the whole behaviour layer for selection, keyboard, touch, menus and dialogs was 281 lines, 5.4 KB gzipped.</p>
+            <h2 id="rooms">Designing with someone in another room.</h2>
+            <p>I’ve spent much of my career designing software alongside other people. Now I direct a small team of coding agents, and in this story “we” means them and me.</p>
+            <p>Here’s what that’s like. In our first applied test, an agent improved a staff order screen in a real retail app. Its change passed every Shapes check. I still had to explain four problems: too little space above a customer link and above section headers, an oddly aligned receipt, and very wide gaps between label and value columns. No Shapes rule or pattern caught any of them, so I explained each one in words.</p>
+            <p>The screen got better. It didn’t feel like designing together.</p>
             <figure class="figure breakout">
-              <img src="/assets/img/shapes/harbourlight-sailings.webp" width="1440" height="900" loading="lazy" alt="Harbourlight’s sailings board at desktop width: a sidebar of views and routes, a list of 16 sailings with departure times, passenger and vehicle loads and status, and a detail pane for the selected 13:20 Port Harrow to Muckle Isle sailing, delayed 20 minutes.">
-              <figcaption>Harbourlight, the first Shapes Kit specimen: a ferry operator’s day at an invented port. Colour appears only for exceptions (boarding, delayed, cancelled). A capture of the specimen; the data is invented.</figcaption>
+              <div data-stage="sh-rooms" class="stage-slot"></div>
+              <figcaption>We exchange descriptions and deliverables instead of working on shared design materials. Diagram.</figcaption>
             </figure>
-            <p>Harbourlight covers 6 routes, 7 named vessels and 16 sailings, with selection, a context menu, inline note editing, empty and error states, and a stacked layout on narrow screens. An agent built it. In my review I approved it as the quality bar for the kit, not a template, and gave eight directions for it, among them: Enter opens the selected object, and confirmation depends on consequence and reversibility, not on whether an action is labelled destructive.</p>
-            <figure class="figure">
-              <img src="/assets/img/shapes/harbourlight-cancel-confirm.webp" width="1440" height="900" loading="lazy" alt="A confirmation dialog over the sailings board: “Cancel the 13:00 Port Harrow → Muckle Isle?” It says 66 passengers and 9 vehicles are booked and will be told straight away. “Keep sailing” has focus; “Cancel sailing” is the secondary button.">
-              <figcaption>Cancelling asks first only when people are booked, because it notifies them. With nothing booked, it just happens. A capture of the specimen.</figcaption>
-            </figure>
-            <p>In Chromium, Firefox and WebKit, axe-core reports 0 violations across 40 states, light and dark, at three widths, and 98 interaction checks pass in each engine. Color Lab checked 1,348 rendered colour pairs with no text below AA. I ran the VoiceOver script on the first Harbourlight slice and every check passed. Screen-reader runs on the full specimen, Windows screen readers and real touch hardware are still open.</p>
-            <p>A second specimen, Fennel, a cook’s recipe notebook, is built. A venue-booking flow and a beat sketchpad come next. I asked that none of them look like Harbourlight with different content: each should have the composition, density and interaction model its domain needs.</p>
           </div>
         </section>
 
-        <section class="chapter" aria-labelledby="earlier">
-          <p class="label">Earlier version</p>
+        <section class="chapter" aria-labelledby="mess">
+          <p class="label">Design is messy</p>
           <div>
-            <h2 id="earlier">Six sessions with the first version.</h2>
-            <p>Before the research program, I tested an earlier version of Shapes, a documentation workspace for product objects, against conventional documentation. In moderated one-on-one sessions with a retail sample, six designers and engineers explained the same product card and traced the same availability change with each approach. Change-impact questions took 2 minutes instead of 11, and they found 9 of 10 affected dependencies instead of 5. Six people is enough to say the idea was worth pursuing, not that it works.</p>
+            <h2 id="mess">Sometimes we start with a button. Sometimes with a business rule.</h2>
+            <p>We move between levels of abstraction all the time. We unpack a domain, try a composition, test an interaction and reconsider what we thought we understood. Sometimes we start with a vague feeling that something isn’t right. Our tools should follow how we think, not dictate it.</p>
+            <p>I’m designing for people who already know how to design, product and interaction designers first and the design engineers who work beside them, and who want AI’s help without giving up creative control.</p>
+            <figure class="figure breakout">
+              <div data-stage="sh-mess" class="stage-slot"></div>
+              <figcaption>Design is rarely a progression through cleanly separated phases. Illustration.</figcaption>
+            </figure>
           </div>
         </section>
 
-        <section class="chapter" aria-labelledby="claims">
-          <p class="label">What’s not claimed</p>
+        <section class="chapter" aria-labelledby="layers">
+          <p class="label">The missing materials</p>
           <div>
-            <h2 id="claims">I don’t claim Shapes makes an agent a better designer.</h2>
-            <p>That claim needs the same task, specimens and budget in every condition, and independent people judging the results, and that study hasn’t been run. The practical usefulness of the instruments is unvalidated. In the first comparison, the agent that had Composition available never called it; it solved the page with CSS it already knew. What I can say is narrower: some instruments compute things you can check, and the specimens pass the tests listed above.</p>
+            <h2 id="layers">A recipe isn’t a collection of rectangles and text.</h2>
+            <p>Visual design tools are organised around frames, layers, shapes and text. Those are useful for expressing an interface. But a recipe is a meaningful object, with ingredients, quantities, steps, relationships and things a person can do with it. What if those were the materials we designed with?</p>
+            <p>Shapes still needs a structure for containers, layout and styling. The point is that meaning becomes a first-class material too.</p>
+            <figure class="figure breakout">
+              <div data-stage="sh-layers" class="stage-slot"></div>
+              <figcaption>One interface, two ways of understanding its parts. Diagram.</figcaption>
+            </figure>
           </div>
         </section>
 
         <div class="reflection">
-          <p class="eyebrow">What I’m learning</p>
-          <p>Design intent is easiest to lose at the last step, when it becomes code. Harbourlight carries its model into the page, and a check confirms that all 46 bindings resolve there.</p>
+          <p class="eyebrow">Act II · The investigation</p>
+          <p>We built instruments, tested our assumptions, and kept what we learned, including where they didn’t help.</p>
         </div>
+
+        <section class="chapter" aria-labelledby="instruments">
+          <p class="label">Instruments</p>
+          <div>
+            <h2 id="instruments">First guess: agents needed better instruments.</h2>
+            <p>If an agent could measure, compare and change design properties directly, perhaps it would make better-informed decisions. So we built functions an agent can call, each returning a result it can check.</p>
+            <p><b>Color Lab</b> is the one that’s published, on npm as <a href="https://www.npmjs.com/package/shapes-color-lab"><code>shapes-color-lab</code></a>. Here it is with its documented example. A burnt orange, <code>#c2410c</code>, sits on three surfaces. Measured for normal text at AA, which needs 4.5, it passes on <code>#f4f1ea</code> (4.5907) and on white (5.1784), and fails on <code>#e7e3d9</code> (4.041). The <code>fix</code> command finds one colour for all three:</p>
+            <figure class="figure">
+              <pre class="receipt"><code>$ shapes-color fix --fg c2410c --bg f4f1ea --bg e7e3d9 --bg ffffff
+fix #c2410c -> #b73900  (normal-text at AA; feasible)
+  #f4f1ea  surface-1  5.1732  slack 0.6732
+  #e7e3d9  surface-2  4.5537  slack 0.0537  <b>&lt;- binding surface</b>
+  #ffffff  surface-3  5.8354  slack 1.3354
+  roles digest 8a76aeb6b3d9</code></pre>
+              <figcaption>Color Lab 0.4.1, output verbatim. The receipt names the surface that decided the answer.</figcaption>
+            </figure>
+            <p>That’s a measurable decision, not a judgement of aesthetic quality. The other instruments are less finished:</p>
+            <ul>
+              <li><b>Geometry</b> is in the repository, with a <a href="https://shapeslab.dev/playground/geometry/index.html">playground on shapeslab.dev</a>. On review, its <code>nest</code> operation turned out to be a utility, not an instrument: concentric radius is a published one-line CSS rule.</li>
+              <li><b>Composition</b> is in the repository, with a <a href="https://shapeslab.dev/playground/composition/index.html">playground on shapeslab.dev</a>.</li>
+              <li><b>Motion</b> is a first slice, <code>shapes-motion</code>, with a CLI and an MCP server and no UI yet. Motioncraft, my own independent prototype, stays a reference beside it.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="evidence">
+          <p class="label">What the experiments taught us</p>
+          <div>
+            <h2 id="evidence">Some instruments helped. One was never called.</h2>
+            <p>Each finding below is narrow, and the ones that went against us count as much as the ones that didn’t.</p>
+
+            <h3>Color: supported</h3>
+            <p>The fix above gives one colour that passes on every surface and names the binding one. In one real session, it changed an agent’s decision: using <code>roles</code> with contrast surfaces, the agent split <code>--accent</code> from <code>--accent-text</code>.</p>
+
+            <h3>Composition: not supported</h3>
+            <p>In a comparison on one page, the agent that had Composition available didn’t call it at all. I preferred that agent’s page at all three widths, but the journal is blunt about what that means: “This preference cannot be attributed to the Composition instrument, which was never used. … What the run does show is an adoption failure: an agent that can solve the task with known CSS does not stop to learn an instrument.” It was one rater and one session per arm. Having the instrument available showed no design advantage there.</p>
+
+            <h3>Layout matrix: supported</h3>
+            <p>So we tried rendering in a real browser instead of calculating. The layout matrix found defects that Composition’s calculated check had marked as satisfied. In Fennel at 320&nbsp;px, “New recipe” paints above the search field, and the navigation overflows at 200% text. In The Cooperage, 34 controls are under 44&nbsp;px. A known-good region showed 0 failures in all 18 conditions, and two runs differed by 0.0&nbsp;px. Its pre-registered test came out supported.</p>
+
+            <h3>Motion: a still or frames? Narrow</h3>
+            <p>Two panels open, one with a transition and one without. Settled, they differ in 0 of 18,142 pixels. We showed three models (gpt-5.5, claude-sonnet-5.5 and gemini-3.8-flash) the still, and all three correctly said it couldn’t be determined. Shown five frames per panel, at 0 to 200&nbsp;ms, all three correctly named the panel that didn’t animate.</p>
+            <figure class="figure probe">
+              <img src="/assets/img/shapes/probe-still.webp" width="812" height="112" loading="lazy" alt="The probe’s still image: two panels, both fully open and identical.">
+              <img src="/assets/img/shapes/probe-frames.webp" width="2005" height="168" loading="lazy" alt="The probe’s frames: each panel captured at 0, 50, 100, 150 and 200 ms after it was opened. Row A fades in; row B is already fully open at 0 ms.">
+              <figcaption>The probe’s own stimuli: the still, then the frames. Our own specimens.</figcaption>
+            </figure>
+            <p>The control item was invalid as built, and we found four errors in the setup along the way. On this tested pair, the kind of evidence decided whether the defect was detectable. It isn’t a general claim.</p>
+
+            <p class="pullquote">Having design tools isn’t the same as being a designer.</p>
+            <p>A precise answer to one question isn’t a design, and an instrument that goes uncalled does nothing. We began to focus on how agents understand the software they’re designing.</p>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="foundations">
+          <p class="label">Three foundations</p>
+          <div>
+            <h2 id="foundations">What exists, what matters here, and how to show it.</h2>
+            <p>Three questions led to three connected foundations:</p>
+            <ul>
+              <li><b>What exists? The object library.</b> “The product’s own record of what exists and what each action does — objects, relationships, consequences, lifecycle — kept in the product’s repo and maintained by the agents that build it.”</li>
+              <li><b>What matters here? The view model.</b> “For one screen: which of those objects and actions matter, and what the screen is for. A view may narrow the library but must not contradict it.”</li>
+              <li><b>How can we express it? Shapes Kit.</b> “Patterns, behaviour contracts and craft rules written as testable requirements, plus small framework-neutral CSS and behaviour modules. Not a component library.”</li>
+            </ul>
+            <figure class="figure breakout">
+              <div data-stage="sh-foundations" class="stage-slot"></div>
+              <figcaption>Domain knowledge, contextual meaning and representation: distinct, but connected. Diagram.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="recipe">
+          <p class="label">One object, many expressions</p>
+          <div>
+            <h2 id="recipe">Change the servings once. Every view follows.</h2>
+            <p>A recipe is the same object whether I’m deciding what to make, getting ingredients ready or standing at the stove. What changes is what I need to know and do. Instead of redesigning the object every time it appears, we keep its meaning and vary its expression.</p>
+            <p>The demonstration below uses a real recipe from Fennel, one of the specimens: “Red lentil dal with crisp shallots”, which serves 4. Every view reads the same ids from Fennel’s view model, such as <code>recipe.yield</code> and <code>ingredient.quantity</code>. Change 4 servings to 6, and 250&nbsp;g of red lentils becomes 380&nbsp;g, not 375, because Fennel rounds gram amounts of 200&nbsp;g or more to the nearest 10. One litre of water becomes 1.5.</p>
+            <figure class="figure breakout">
+              <div data-stage="sh-recipe" class="stage-slot"></div>
+              <figcaption>Meaning stays consistent; expression adapts to the task. A demonstration of the principle, using Fennel’s data and rounding. It isn’t the canvas.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="specimens">
+          <p class="label">Four specimens and the kit</p>
+          <div>
+            <h2 id="specimens">Four products first. Then the kit.</h2>
+            <p>To find out what a useful design language would be, we built four different products: Harbourlight, a ferry operations workspace; Fennel, a recipe notebook; The Cooperage, a venue booking flow; and Backbeat, a beat sketchpad. Only after they were built did we extract the kit from them.</p>
+            <figure class="figure breakout">
+              <div class="kit-grid">
+                <img src="/assets/img/shapes/kit-harbourlight.webp" width="1440" height="900" loading="lazy" alt="Harbourlight: a sidebar of views and routes, a list of sailings with loads and status, and a detail pane for a sailing delayed 20 minutes.">
+                <img src="/assets/img/shapes/kit-fennel.webp" width="1440" height="900" loading="lazy" alt="Fennel: braised chicken with lemon and olives, a servings stepper above the ingredients, and numbered method steps.">
+                <img src="/assets/img/shapes/kit-cooperage.webp" width="1440" height="900" loading="lazy" alt="The Cooperage at step 2 of 5: guest count, room layout, and rooms with fit and price beside a booking summary.">
+                <img src="/assets/img/shapes/kit-backbeat.webp" width="1440" height="900" loading="lazy" alt="Backbeat: a step sequencer for kick, snare, clap, hat and bass above a song timeline of patterns.">
+              </div>
+              <figcaption>Captures of the four specimens after the kit was extracted, light theme, 1440&nbsp;px.</figcaption>
+            </figure>
+            <p>The kit is 6 CSS files, 279 lines against a budget of 450, and 6 JavaScript modules, 405 lines against 600, with no dependencies. All 49 of its tests pass. Moving the specimens onto it deleted 257 lines and inserted 292, so the code didn’t shrink. The specimens weren’t built through the kit, and it doesn’t re-render anything when the model changes; an agent rebuilds.</p>
+            <p>The independent review reads: “Chromium, WebKit, and Firefox all pass 100% of checks with 0 axe violations across all four specimens (Harbourlight 98/98, Fennel 162/162, Venue 246/246, Backbeat 137/137).” And the view model holds in the page: all 51 of Harbourlight’s binding tokens resolve to it.</p>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="applied">
+          <p class="label">In the wild · AP-1</p>
+          <div>
+            <h2 id="applied">The first applied test.</h2>
+            <p class="pullquote">In the first applied test, a coding agent improved the staff order screen of a real production retail app, using Shapes’ object library, behaviour patterns and craft rules alongside the app’s own design system. It made the order’s state and next step clearer, hid actions the server would refuse, and rewrote each confirmation to name its actual effects on stock and money. An independent review confirmed every consequence sentence matched the server code, and the change was merged.</p>
+            <p>Its bounds:</p>
+            <ul>
+              <li>It was one test, with no controlled comparison.</li>
+              <li>Shapes changed four decisions.</li>
+              <li>The agent’s object model covered 20% of the app’s existing model overall, though 100% of its lifecycle states, and it found one action the existing model lacked.</li>
+              <li><code>context</code> added nothing with a single author.</li>
+              <li>I then found the four craft problems from the opening, which no Shapes rule caught. They were fixed before merging.</li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="reflection">
+          <p class="eyebrow">Act III · A proposed direction</p>
+          <p>We had instruments, a way to describe meaning, and a language to express it. What we didn’t have was somewhere to bring them together.</p>
+        </div>
+
+        <section class="chapter" aria-labelledby="canvas">
+          <p class="label">The canvas</p>
+          <div>
+            <h2 id="canvas">A toolbox needs a workshop.</h2>
+            <p>The direction I’m proposing is a shared design canvas where people and agents explore, understand and shape software together. None of it is built. There’s no canvas code yet; this is the design intent.</p>
+            <figure class="figure breakout">
+              <div data-stage="sh-canvas" class="stage-slot"></div>
+              <figcaption><b>Conceptual — not built.</b> An illustrative session on the proposed canvas.</figcaption>
+            </figure>
+            <p>Imagine opening a blank canvas with an idea for a recipe app:</p>
+            <ol>
+              <li><b>Make a mess.</b> A note, a few questions and an assumption land on the canvas. The agent adds a related question beside them, not a finished app.</li>
+              <li><b>Give meaning a form.</b> Expand Recipe to see its attributes and actions, drag the Ingredients collection into a view, and it becomes a working list.</li>
+              <li><b>Explore, then synthesize.</b> Compare alternatives side by side, take the hierarchy from one and the behaviour from another, and the earlier versions stay where they were.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="status">
+          <p class="label">What is established · what is next</p>
+          <div>
+            <h2 id="status">What is established, and what is next.</h2>
+            <h3>Implemented</h3>
+            <ul>
+              <li><b>Color Lab</b>, published on npm as <code>shapes-color-lab</code> 0.4.1.</li>
+              <li><b>Geometry and Composition</b>, in the repository only. Geometry’s <code>nest</code> is a utility.</li>
+              <li><b>The real-browser layout matrix</b>, which passed independent review and whose pre-registered test came out supported.</li>
+              <li><b>The object library</b>, first slice: <code>lint</code>, <code>context</code>, <code>path</code>, <code>uses</code> and the view check.</li>
+              <li><b>The view-model specification</b>, with binding verification in all four specimens.</li>
+              <li><b>Shapes Kit and four interactive specimens.</b> The kit was extracted from the specimens after they were built.</li>
+              <li><b>Atlas</b>, as repository tooling with retrieval through MCP and a CLI, plus a site explorer.</li>
+              <li><b>Motion</b>, Shapes’ own instrument, as a first slice. Its central hypothesis, that motion follows meaning, holds only weakly: the top pick changed in 18 of 50 meaning changes. It has no UI or site page yet.</li>
+            </ul>
+            <h3>Planned</h3>
+            <ul>
+              <li>Model refinements from applied work: independent status tracks, step sequences, and four gaps in the motion schema.</li>
+              <li>More applied tests. AP-1 is the only one so far.</li>
+              <li>A recipe app and Orbit product experiments, not started.</li>
+            </ul>
+            <h3>Conceptual</h3>
+            <ul>
+              <li>The shared human–agent canvas, and a vertical slice of it.</li>
+              <li>Reusing Design Dash’s reference, fork and promote design, which is an accepted decision there, written as documentation, with no code that promotes.</li>
+            </ul>
+            <p>Two results stay on the negative side. Agents rarely or never called Composition unprompted. And the first recognition benchmark failed its stability gate, so no model was given the designation.</p>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="together">
+          <p class="label">A place to think together</p>
+          <div>
+            <h2 id="together">What if designing with AI didn’t feel like giving instructions to someone in another room?</h2>
+            <p>What if we could sit side by side, spread our ideas across a table, pull things apart and put them back together, and find something neither of us would have reached alone? That’s what we’re building.</p>
+            <figure class="figure breakout">
+              <div data-stage="sh-together" class="stage-slot"></div>
+              <figcaption>From exchanging instructions to exploring shared design materials. Diagram.</figcaption>
+            </figure>
+            <p class="demo-caption"><b>Sources.</b> The public tools: <a href="https://shapeslab.dev/">shapeslab.dev</a>, with the Color Lab instrument and the Geometry and Composition playgrounds, and <a href="https://www.npmjs.com/package/shapes-color-lab">Color Lab on npm</a>.</p>
+          </div>
+        </section>
 
         <a class="next-case" href="/work/many-hats.html">
           <p class="eyebrow">Next case · Many Hats</p>
@@ -189,6 +316,6 @@
       <p class="fine"><span>© 2026 Aaron Benjamin</span><a href="/">Back to all work</a></p>
     </div>
   </footer>
-  <script type="module" src="/assets/stage/mount-DswdPXo4.js"></script>
+  <script type="module" src="/assets/stage/mount-Ce9Ry_n9.js"></script>
 </body>
 </html>

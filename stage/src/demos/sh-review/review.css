@@ -29,3 +29,16 @@
   & .ss-stage[data-layout='compact'] .rv-list { left: 12px; right: 12px; top: 16px; height: 340px; padding: 4px 12px 0; }
   & .ss-stage[data-layout='compact'] .rv-t { font-size: 13.5px; }
 }
+.rv {
+  .rv-item { transition: background-color 0.4s ease, opacity 0.4s ease; }
+  .rv-item[data-wait] { opacity: 0.45; }
+  .rv-item[data-now] { background: #f7f8fa; }
+  .rv-t { position: relative; min-width: 0; }
+  .rv-n { flex: none; }
+  .rv-item[data-rejected] .rv-t { color: #8b929c; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+}
+.rv {
+  .rv-shot { width: 336px; }
+  .rv-list { left: 316px; }
+  .rv-t { white-space: nowrap; font-size: 13.5px; }
+}

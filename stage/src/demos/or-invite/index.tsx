@@ -38,7 +38,7 @@ export default function OrInvite() {
           <Card
             p={P.redMoose}
             invite={s.invite}
-            photo={s.invite ? 41 : 87}
+            photo={s.invite ? 8 : 87}
             cta={<Swap>{s.added ? 'added to orbit' : s.invite ? 'add to orbit' : 'invite to my orbit'}</Swap>}
             style={{ position: 'absolute', left: 12, right: 12, top: 12 }}
           />

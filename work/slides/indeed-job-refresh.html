@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Slideshow · Job Refresh at Indeed · Aaron Benjamin</title>
-  <meta name="description" content="A slideshow version of how failed A/B tests on Indeed’s Sponsored Jobs funnel showed that employers sponsor for value, not friction, and how a duplicate-and-repost workaround became Job Refresh.">
+  <meta name="description" content="A slideshow version of how employers copying stale job posts, and leaving the originals open, became Job Refresh: renew the original post with a real update, so one opening stays one active post.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://www.aaronbenjamin.design/work/indeed-job-refresh.html">
   <link rel="icon" href="/assets/figma/aaron-hero.png" type="image/png">
@@ -14,13 +14,13 @@
   <link rel="stylesheet" href="/site.css?v=1795911636">
   <script>document.documentElement.classList.add('deck-ready')</script>
   <link rel="stylesheet" href="/slides.css?v=1795910684">
-  <link rel="stylesheet" href="/work/slides/indeed-job-refresh.css?v=1795910684">
+  <link rel="stylesheet" href="/work/slides/indeed-job-refresh.css?v=1795917000">
 </head>
 <body>
   <header class="deck-bar">
     <a href="/">Aaron Benjamin</a>
     <div class="deck-tools">
-      <span class="deck-count" aria-live="polite">1 / 14</span>
+      <span class="deck-count" aria-live="polite">1 / 11</span>
       <button class="deck-fs" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen (F)" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span class="fs-enter">Full screen</span><span class="fs-exit">Exit full screen</span></button>
       <a class="deck-exit" href="/work/indeed-job-refresh.html">Read the full case ✕</a>
     </div>
@@ -32,115 +32,19 @@
         <div class="copy">
           <p class="label">Indeed · Employer tools</p>
           <h1>Renew a job post without posting it twice.</h1>
-          <p class="lede">I led A/B tests on Indeed’s Sponsored Jobs funnel, and many of them failed. Adding friction to the free path didn’t make employers sponsor a job. Job Refresh offered something of value instead.</p>
+          <p class="lede">Employers kept copying stale job posts so they looked current, and leaving the originals open. I saw it while testing employer concepts on Indeed’s Monetization team, and turned it into Job Refresh.</p>
           <p class="byline">Senior UX Designer · led the Sponsored Jobs A/B tests; for Job Refresh, research, the cross-team proposal, information architecture, interaction design, messaging and prototypes · with a product owner and a lead engineer</p>
         </div>
         <div class="demo demo--bare" style="--ar-l: .762; --max: 620px" data-stage="in-hero" data-ss-fill></div>
       </div></div>
     </section>
 
-    <section class="slide" id="tests" aria-label="The tests">
-      <div class="stage"><div class="frame c-wide">
-        <div class="copy">
-          <p class="label">Before Job Refresh · the Monetization team</p>
-          <h2>We tested the Sponsored Jobs funnel, and many tests failed.</h2>
-        </div>
-        <p class="lede">I led A/B tests on the funnel that takes an employer from a free post to a sponsored one. The team tested four things.</p>
-        <ul class="cards tested" style="--n: 4">
-          <li>
-            <svg class="dg" viewBox="0 0 220 110" aria-hidden="true">
-              <g class="pop" style="--k:0ms"><rect class="m-box" x="2" y="14" width="56" height="82" rx="7"/><rect class="m-grey" x="11" y="26" width="38" height="7" rx="3.5"/><rect class="m-grey" x="11" y="40" width="28" height="7" rx="3.5"/><rect class="m-grey" x="11" y="54" width="34" height="7" rx="3.5"/></g>
-              <path class="m-ink draw" style="--k:120ms" pathLength="1" d="M66 55h12m-5-5 5 5-5 5"/>
-              <g class="pop" style="--k:200ms"><rect class="m-box" x="82" y="14" width="56" height="82" rx="7"/><rect class="m-grey" x="91" y="26" width="38" height="7" rx="3.5"/><rect class="m-grey" x="91" y="40" width="24" height="7" rx="3.5"/><rect class="m-in-tint" x="91" y="56" width="38" height="18" rx="4"/></g>
-              <path class="m-ink draw" style="--k:320ms" pathLength="1" d="M146 55h12m-5-5 5 5-5 5"/>
-              <g class="pop" style="--k:400ms"><rect class="m-box" x="162" y="14" width="56" height="82" rx="7"/><rect class="m-grey" x="171" y="26" width="38" height="7" rx="3.5"/><rect class="m-grey" x="171" y="40" width="30" height="7" rx="3.5"/><rect class="m-in" x="171" y="72" width="38" height="14" rx="4"/></g>
-            </svg>
-            <strong>The funnel UI</strong>
-            <span>Updates to the screens an employer goes through to sponsor a job.</span>
-          </li>
-          <li>
-            <svg class="dg" viewBox="0 0 220 110" aria-hidden="true">
-              <g class="pop" style="--k:0ms"><rect class="m-box" x="2" y="8" width="216" height="96" rx="8"/><rect class="m-in-tint" x="2.75" y="8.75" width="214.5" height="22" rx="7.5"/><path class="m-rule" d="M2 31h216M2 55h216M2 79h216M92 8v96M155 8v96"/><rect class="m-grey" x="14" y="40" width="58" height="6" rx="3"/><rect class="m-grey" x="14" y="64" width="48" height="6" rx="3"/><rect class="m-grey" x="14" y="88" width="54" height="6" rx="3"/><rect class="m-mid" x="103" y="16" width="40" height="6" rx="3"/><rect class="m-in" x="166" y="16" width="40" height="6" rx="3"/></g>
-              <path class="m-check draw" style="--k:250ms" pathLength="1" d="M117 43l4 4 8-8"/>
-              <path class="m-check draw" style="--k:350ms" pathLength="1" d="M180 43l4 4 8-8"/>
-              <path class="m-check draw" style="--k:450ms" pathLength="1" d="M180 67l4 4 8-8"/>
-              <path class="m-check draw" style="--k:550ms" pathLength="1" d="M180 91l4 4 8-8"/>
-            </svg>
-            <strong>The value proposition</strong>
-            <span>How we explained what sponsoring gets an employer.</span>
-          </li>
-          <li>
-            <svg class="dg" viewBox="0 0 220 110" aria-hidden="true">
-              <g class="pop" style="--k:0ms"><rect class="m-box" x="2" y="8" width="216" height="96" rx="8"/><rect class="m-grey" x="14" y="20" width="70" height="8" rx="4"/><path class="m-rule" d="M14 40h192M14 72h192"/><rect class="m-grey" x="14" y="52" width="88" height="7" rx="3.5"/><rect class="m-grey" x="14" y="84" width="72" height="7" rx="3.5"/></g>
-              <g class="pop" style="--k:300ms"><rect class="m-in" x="156" y="17" width="50" height="15" rx="7.5"/></g>
-              <g class="pop" style="--k:450ms"><rect class="m-in" x="156" y="49" width="50" height="15" rx="7.5"/></g>
-              <g class="pop" style="--k:600ms"><rect class="m-in" x="156" y="81" width="50" height="15" rx="7.5"/></g>
-            </svg>
-            <strong>Contextual entry points</strong>
-            <span>New places to sponsor a job from.</span>
-          </li>
-          <li>
-            <svg class="dg" viewBox="0 0 220 110" aria-hidden="true">
-              <g class="pop" style="--k:0ms"><rect class="m-grey" x="2" y="40" width="216" height="30" rx="8"/><rect class="m-in-tint" x="104" y="40" width="114" height="30" rx="8"/><rect class="m-in-tint" x="104" y="40" width="20" height="30"/><text class="m-muted" x="16" y="60">Free</text><text class="m-in-text" x="204" y="60" text-anchor="end">Sponsored</text></g>
-              <path class="m-in-line draw" style="--k:300ms" pathLength="1" d="M104 26v58"/>
-              <path class="m-ink draw" style="--k:500ms" pathLength="1" d="M86 98h36M92 93l-6 5 6 5M116 93l6 5-6 5"/>
-            </svg>
-            <strong>Freemium models</strong>
-            <span>Different lines between what a free post gets and what a sponsored one adds.</span>
-          </li>
-        </ul>
-      </div></div>
-    </section>
-
-    <section class="slide" id="pressure" aria-label="What didn’t work">
-      <div class="stage"><div class="frame c-mirror">
-        <div class="copy">
-          <p class="label">What the tests taught us</p>
-          <h2>We couldn’t annoy employers into sponsoring a job.</h2>
-          <p class="lede">The tests that made the free path worse didn’t work: more friction in the UI, delayed data, filters that were harder to find.</p>
-          <p class="note">A direction built on pressure: the notice says the job needs to be sponsored to show up in search. A concept; numbers are placeholder content.</p>
-        </div>
-        <div class="shot gate" role="img" aria-label="Indeed sponsor-step concept: a Sponsor job page with budget fields and a notice that says this job needs to be sponsored to show up in search results."><img src="/assets/img/indeed/sponsor-step-gate.webp" width="820" height="1170" alt=""><i class="gate-ring" aria-hidden="true"></i></div>
-      </div></div>
-    </section>
-
-    <section class="slide" id="value" aria-label="What worked">
-      <div class="stage"><div class="frame c-side">
-        <div class="copy">
-          <p class="label">The sponsor step</p>
-          <h2>What worked: showing the value.</h2>
-          <div class="stats"><p class="stat"><b>+15%</b>sponsored-job rate after the sponsor-step redesign, which put what sponsoring gets beside what a free post gets, next to the budget</p></div>
-          <p class="note">One direction for the sponsor step: a concept from my Q4 work at Indeed. Budgets and estimates are placeholder content.</p>
-        </div>
-        <img class="shot" src="/assets/img/indeed/sponsor-step-comparison.webp" width="1160" height="800" alt="Indeed sponsor-step concept: a table comparing a free job post with a Sponsored Job post, benefit by benefit, beside an ad budget panel with a recommended daily budget.">
-      </div></div>
-    </section>
-
-    <section class="slide" id="ranking" aria-label="A harder question">
-      <div class="stage"><div class="frame c-stack">
-        <div class="copy">
-          <p class="label">Looking for that value</p>
-          <h2>Ranking candidates raised a harder question.</h2>
-          <p class="lede">Our product manager was the first to point out the risk. I had been designing how to show a ranking without first asking whether to rank.</p>
-        </div>
-        <figure class="seq" style="--n: 4" aria-label="I proposed a feature inventory and a Kano-based look at employer expectations, then built three prototype directions with product and engineering, including applicant search and filtering. Ranking or recommending candidates could carry bias into who gets hired; the team paused to research it, and search and filtering stayed explorations.">
-          <ol class="seq-steps">
-            <li>Feature inventory<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
-            <li>A Kano-based look at employer expectations<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
-            <li>Three prototype directions with product and engineering<svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
-            <li class="is-warm">Applicant search and filtering</li>
-          </ol>
-          <span class="seq-wait seq-wait--plain">Ranking or recommending candidates could carry bias into who gets hired. The team paused to research it, and search and filtering stayed explorations.</span>
-        </figure>
-      </div></div>
-    </section>
-
     <section class="slide" id="workaround" aria-label="The workaround">
       <div class="stage"><div class="frame c-wide">
         <div class="copy">
-          <h2>The workaround revealed a different product need.</h2>
+          <h2>Employers copied stale posts. One opening, two active posts.</h2>
         </div>
-        <p class="lede">While testing applicant-management concepts with employers, I kept seeing the same thing. Nobody prompted it.</p>
+        <p class="lede">I kept seeing it while testing applicant-management concepts with employers. Nobody prompted it.</p>
         <div class="shot board" role="img" aria-label="Storyboard: an employer sees a stale post, duplicates it, and ends up with one opening and two active posts."><img src="/newsite/assets/img/folio/project--job-refresh/responsive/employer-duplication-storyboard-v2.png-1521.webp" width="1521" height="1034" alt=""></div>
       </div></div>
     </section>
@@ -152,6 +56,19 @@
           <p class="statement">The duplicates were a symptom. The employer wanted the job to look current.</p>
           <p class="lede">I took the finding to my product owner and lead engineer. A separate platform effort was already trying to reduce duplicates. My research explained why more kept appearing.</p>
         </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="tests" aria-label="Context: the funnel tests">
+      <div class="stage"><div class="frame c-split">
+        <div class="copy">
+          <p class="label">Why value was already the lens</p>
+          <h2>Friction didn’t sell sponsorship. Value did.</h2>
+          <p class="lede">My earlier A/B tests on the Sponsored Jobs funnel showed that making the free path worse failed. So when the duplicates showed up, I asked what value to offer, not what to block.</p>
+          <div class="stats"><p class="stat"><b>+15%</b>sponsored-job rate after the sponsor step showed what sponsoring adds to a free post</p></div>
+          <p class="note">Sponsor-step concept, Q4 at Indeed · placeholder numbers</p>
+        </div>
+        <img class="shot" src="/assets/img/indeed/sponsor-step-comparison.webp" width="1160" height="800" alt="Indeed sponsor-step concept: a table comparing a free job post with a Sponsored Job post, benefit by benefit, beside an ad budget panel with a recommended daily budget.">
       </div></div>
     </section>
 
@@ -232,9 +149,9 @@
       <div class="stage"><div class="frame c-wide">
         <div class="copy">
           <p class="label">Outcome</p>
-          <h2>Less effort for employers, with the limits stated.</h2>
+          <h2>Shipped as a trial, then a Sponsored Jobs feature.</h2>
         </div>
-        <p class="lede">Employers said Refresh saved time and effort compared with duplicating and reposting. The feedback was qualitative.</p>
+        <p class="lede">The design held to one post per opening: Refresh needs a real update, and it renews the original.</p>
         <ul class="cards results" style="--n: 3">
           <li>
             <svg class="dg" viewBox="0 0 300 90" aria-hidden="true">
@@ -270,12 +187,12 @@
       </div></div>
     </section>
 
-    <section class="slide slide--dark" id="end" aria-label="The lesson">
+    <section class="slide slide--dark" id="end" aria-label="The result">
       <div class="stage"><div class="frame c-close">
         <div class="copy">
-          <p class="label">The lesson</p>
-          <p class="statement">Employers sponsor for value, not friction.</p>
-          <p class="lede">Adding friction to the free path didn’t make employers sponsor a job. The same lesson shaped Job Refresh: renew a stale post with a real update, without posting it twice.</p>
+          <p class="label">The result</p>
+          <p class="statement">Less effort for employers. One active post per opening.</p>
+          <p class="lede">Employers said Refresh saved time and effort compared with duplicating and reposting. That feedback was qualitative.</p>
         </div>
         <p class="links">
           <a href="/work/indeed-job-refresh.html">Read the full case</a>
@@ -292,7 +209,7 @@
     <button type="button" data-go="-1" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
     <button type="button" data-go="1" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   </div>
-  <script type="module" src="/assets/stage/mount-DswdPXo4.js"></script>
+  <script type="module" src="/assets/stage/mount-Ce9Ry_n9.js"></script>
   <script src="/slides.js?v=1795910684" defer></script>
 </body>
 </html>

@@ -27,7 +27,7 @@ Deck: `/work/slides/green-loom.html` (+ `green-loom.css`). Source of truth: `/wo
 | 9 | Decision 4 | A board that answers “what next?” | `gl-board` (sand) | c-side |
 | 10 | AI with review | AI drafts the listing. A person decides what’s true. | Drawn review flow: three files → nine steps → draft fields marked “From the files” → a person edits or confirms → saved; the three safeguards (each step refuses, the label dictionary, the off switch) under it | c-wide |
 | 11 | Process | Three versions in four months. | Drawn timeline on one month axis (Aug–Nov): design dash, working prototype, rebuild; each task's spec → UI brief → build → independent review chain under the rebuild | c-stack |
-| 12 | Quality | The interface may only say what’s true. | Drawn: the four claims the audit caught (Quick publish, COA verified, Open, In stock) with what was actually true | c-mirror |
+| — | ~~Quality~~ | Cut (Nov 28): the audit fixed build mistakes (labels that overclaimed), not a design decision; the case page keeps it. | | |
 | 13 | Outcome | Running five stores, on simpler screens. | Bar chart, one axis: complexity score before and after for the dispatch board (118 → 47) and the product catalog (52 → 38) | c-split |
 | 14 | Close | I committed to the object model’s foundational decisions on one operator’s way of working… | What's next (one operator, demoed to others, public beta scheduled) as the lede; links | dark, c-close |
 

@@ -105,10 +105,16 @@
   .still-mine b { flex-basis: 100%; }
   .still-mine span { padding: .6cqw 2cqw; border-radius: 1.4cqw; }
   .c-gallery .lede { display: none; }  /* the stamped cards carry it; the phone frame keeps them readable */
-  .hats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4.4cqw 2cqw; }
-  .hats img, .you-mark { width: 13cqw; height: 13cqw; margin-bottom: 1.4cqw; }
-  .hats b { font-size: var(--t-small); }
-  .hats span, .hats i { font-size: 2.9cqw; }
+  /* The roster in bands: twelve specialists prepare, then the critic and you. Nothing below --t-small. */
+  .c-stack:has(.hats) .lede { display: none; }  /* the band labels carry it here */
+  .hats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2cqw 2cqw; }
+  .hats::before, .hats::after { grid-column: 1 / -1; font-size: var(--t-small); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .hats::before { content: "Prepare" / ""; }
+  .hats::after { content: "Challenge · Approve" / ""; grid-row: 6; margin-top: 1cqw; padding-top: 2cqw; border-top: 1px solid var(--rule); }
+  .hats .is-critic, .hats .is-you { grid-row: 7; }
+  .hats .is-you { grid-column: 3; }
+  .hats img, .you-mark { width: 9cqw; height: 9cqw; margin-bottom: .4cqw; }
+  .hats b, .hats span, .hats i { font-size: var(--t-small); }
   .hats .is-critic i { white-space: normal; padding: .4cqw 1.4cqw; border-radius: 1.2cqw; }
   .c-wide .demo--hero { --hb: 118cqw; }
   #practice .lede { display: none; }  /* the compact demo needs the height to stay legible; its critic card states the objection */

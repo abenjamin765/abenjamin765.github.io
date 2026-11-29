@@ -6,10 +6,6 @@
 .dg .m-in { fill: #2557a7; }
 .dg .m-in-tint { fill: #eef1fb; }
 .dg .m-in-text { fill: #1d4486; }
-.dg .m-in-line { fill: none; stroke: #2557a7; stroke-width: 2.5; stroke-linecap: round; }
-.dg .m-rule { fill: none; stroke: var(--rule); stroke-width: 1.5; }
-.dg .m-mid { fill: #a1a1aa; }
-.dg .m-check { fill: none; stroke: #0e7a3f; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .dg .m-strongbar { fill: var(--ink); }
 .dg .m-fresh { fill: #e3f4ea; }
 .dg .m-x { stroke: #b3261e; }
@@ -18,29 +14,23 @@
 .stage .seq-steps .is-warm { border-color: #b3261e; background: #fcecea; color: #8c1d18; }
 .seq-steps .is-warm::before { color: #b3261e; }
 
-/* Tests and outcome: a wider measure so the headline sets in two lines beside the lede; cards at their own height. */
-:is(#tests, #outcome) .copy { grid-column: 1 / 9; }
-:is(#tests, #outcome) .lede { grid-column: 9 / -1; }
-:is(#tests, #outcome) h2 { max-width: 24ch; }
-:is(#tests, #outcome) .cards { align-self: center; }
-#ranking h2, #options h2 { max-width: 24ch; }
+/* Workaround and outcome: a wider measure so the headline sets in two lines beside the lede; cards at their own height. */
+:is(#workaround, #outcome) .copy { grid-column: 1 / 9; }
+:is(#workaround, #outcome) .lede { grid-column: 9 / -1; }
+:is(#workaround, #outcome) h2 { max-width: 24ch; }
+#outcome .cards { align-self: center; }
+#options h2 { max-width: 24ch; }
 
-/* The pressure concept, cropped to its lower part (from y 360 of 1170: budget, spend, upsell, the notice, the
-   buttons); the notice is ringed after the screen lands. The ring's box is the notice's (x 74–746, y 1002–1076). */
-#pressure .copy { grid-column: 8 / -1; }
-#pressure .gate { grid-column: 1 / 7; }
-.gate { position: relative; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 820 / 810; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(20, 24, 28, .08), 0 14px 36px rgba(20, 24, 28, .1); }
-.gate img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-.gate-ring { position: absolute; left: 7.4%; right: 7.4%; top: 78.3%; bottom: 10.6%; border: calc(.3 * var(--u)) solid #b3261e; border-radius: calc(1.2 * var(--u)); }
-
-/* Value: the stat sits in the copy column beside the comparison. */
-#value .stats { margin-top: calc(.4 * var(--u)); }
+/* Context: the stat sits in the copy column beside the comparison. */
+#tests .stats { margin-top: calc(.4 * var(--u)); }
 
 /* Storyboard cropped to its panels and captions (full width, y 255–925 of 1521×1034): the hand-lettered
    USER / SCENARIO header goes, the margins are even (about 32px all round), and its cream paper reads as a card. */
-.board { box-sizing: border-box; aspect-ratio: 1521 / 670; height: 100%; width: auto; max-width: 100%; justify-self: center; overflow: hidden; }
+.board { box-sizing: border-box; aspect-ratio: 1521 / 670; height: auto; width: 100%; max-width: none; justify-self: center; overflow: hidden; }
 .board img { display: block; width: 100%; height: auto; margin-top: -16.765%; }
 .c-wide:has(.board) { row-gap: calc(4 * var(--u)); }
+/* When the row is shorter than the crop, scale the whole board down rather than clip its captions. */
+@media not ((orientation: portrait) and (max-width: 700px)) { #workaround .board { width: auto; height: 100%; max-width: 100%; } }
 
 /* Workaround versus Refresh: the after chain in Indeed blue, the workaround's end in a quiet red. */
 #one-post .seq--compare { grid-template-columns: calc(11 * var(--u)) minmax(0, 1fr); align-self: center; }
@@ -55,24 +45,12 @@
 /* The shipped screen: as large as the row allows. */
 #on-the-post .shot { border-radius: var(--radius); }
 
-/* Ring motion: after the screen has landed. */
-.gate-ring { transition: opacity 300ms ease 1000ms, scale 500ms cubic-bezier(.34, 1.56, .64, 1) 1000ms; }
-.deck-ready .slide:not(.is-in) .gate-ring { opacity: 0; scale: 1.06; }
-#value .stage .stats { --d: 400ms; }
-#value .stage .stats {
+#tests .stage .stats { --d: 400ms; }
+#tests .stage .stats {
   transition: opacity 500ms var(--ease) var(--d), transform 600ms var(--ease) var(--d);
   .deck-ready .slide:not(.is-in) & { opacity: 0; transform: translateY(8px); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .gate-ring { transition-delay: 0ms !important; }
-  .deck-ready .slide .gate-ring { scale: 1 !important; }
-}
-
 @media (orientation: portrait) and (max-width: 700px) {
   .board { height: auto; width: 100%; }
-  #tests .lede { display: none; }  /* the headline says it; the four cards are the content on a phone */
-  .stage .tested li { grid-template-columns: 34% minmax(0, 1fr); padding: 3cqw; }
-  #pressure .gate, #pressure .copy { grid-column: 1; }
-  .gate { max-height: none; }
   #one-post .seq--compare { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }

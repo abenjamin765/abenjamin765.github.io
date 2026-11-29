@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Slideshow · Green Loom · Aaron Benjamin</title>
-  <meta name="description" content="A slideshow version of how my co-founder and I designed and built Green Loom, a regulated retail platform now running her dispensary’s five stores.">
+  <title>Slideshow · Green Loom · Everything behind the buy button · Aaron Benjamin</title>
+  <meta name="description" content="A slideshow version of Green Loom: how my co-founder and I designed and built retail software for regulated stores, from what a product is to one order traced from catalog to handoff.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://www.aaronbenjamin.design/work/green-loom.html">
   <link rel="icon" href="/assets/figma/aaron-hero.png" type="image/png">
@@ -14,13 +14,13 @@
   <link rel="stylesheet" href="/site.css?v=1795911636">
   <script>document.documentElement.classList.add('deck-ready')</script>
   <link rel="stylesheet" href="/slides.css?v=1795910684">
-  <link rel="stylesheet" href="/work/slides/green-loom.css?v=1795910684">
+  <link rel="stylesheet" href="/work/slides/green-loom.css?v=1796200000">
 </head>
 <body>
   <header class="deck-bar">
     <a href="/">Aaron Benjamin</a>
     <div class="deck-tools">
-      <span class="deck-count" aria-live="polite">1 / 14</span>
+      <span class="deck-count" aria-live="polite">1 / 13</span>
       <button class="deck-fs" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen (F)" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span class="fs-enter">Full screen</span><span class="fs-exit">Exit full screen</span></button>
       <a class="deck-exit" href="/work/green-loom.html">Read the full case ✕</a>
     </div>
@@ -30,241 +30,187 @@
     <section class="slide" id="start" aria-label="Title">
       <div class="stage"><div class="frame c-title">
         <div class="copy">
-          <p class="label">Green Loom · Co-founder · In production</p>
-          <h1>One system to run a regulated hemp store.</h1>
-          <p class="lede">A store admin and storefront for regulated hemp retail, which I designed and built with my co-founder. It runs her Atlanta dispensary’s five stores: the storefronts, an in-store kiosk and daily operations.</p>
-          <p class="byline">Co-founder · product design end to end, built with an AI-assisted team of specialist agents · Aug 2026 to now, across three generations of the product</p>
+          <p class="label">Green Loom · Co-founder</p>
+          <h1>Everything behind the buy button.</h1>
+          <p class=”lede”>An operations platform for regulated retail: a catalog with a lab-record gate on publishing, orders dispatched through four lanes, and rules that derive from what the system holds — not typed as claims.</p>
+          <p class=”byline”>Designed and built with my co-founder as co-decision-maker · all my engineering, partly written with AI coding tools I directed · August 2026 to now</p>
         </div>
-        <div class="demo demo--bare" style="--ar-l: .581; --max: 440px" data-stage="gl-hero" data-ss-fill></div>
+        <figure class="at">
+          <picture class="demo ui" style="--ar-l: 1.096; --x: 0; --y: 0; --w: .5; --h: .73; --ar-p: .711; --pw: 1; --ph: .65"><source media="(orientation: portrait) and (max-width: 700px)" srcset="/assets/img/green-loom/ui-dispatch-board-phone.webp" width="780" height="1688"><img src="/assets/img/green-loom/ui-dispatch-board.webp" width="2880" height="1800" loading="lazy" alt="The Green Loom order board: an order on hold with an exception and a Retry button, a guest pickup waiting for payment with 25 minutes left, and a pickup in the queue marked Late."></picture>
+        </figure>
       </div></div>
     </section>
 
-    <section class="slide" id="problem" aria-label="The problem">
-      <div class="stage"><div class="frame c-wide">
+    <section class="slide" id="rabbit-hole" aria-label="01 The rabbit hole">
+      <div class="stage"><div class="frame c-map">
         <div class="copy">
-          <h2>The store ran on workarounds, and the rules were strict.</h2>
+          <p class="label">01 · The rabbit hole</p>
+          <h2>How hard could it be to open a store?</h2>
+          <p class="lede">Find something people want to buy. Put it on a shelf. Open the doors. In a regulated industry, that simple idea turns into questions about products, people, software and the rules that connect them.</p>
         </div>
-        <p class="lede">Listing one product meant retyping a lab report, writing copy, pricing every size and hoping the certificate hadn’t expired.</p>
-        <ul class="cards rules" style="--n: 4" aria-label="The rules: a current lab certificate for every batch, every buyer 21 or older, delivery limited to certain zones and hours. Her e-commerce plugin knew none of that, so staff kept the rules in their heads and in spreadsheets.">
-          <li>
-            <svg class="dg" viewBox="0 0 240 104" aria-hidden="true"><g class="pop"><rect class="m-box" x="54" y="8" width="76" height="90" rx="7"/><rect class="m-grey" x="67" y="22" width="40" height="6" rx="3"/><rect class="m-grey" x="67" y="35" width="50" height="6" rx="3"/><rect class="m-grey" x="67" y="48" width="30" height="6" rx="3"/><path class="m-ink" d="M70 84V74M82 84V64M94 84V70M106 84V60"/></g><g class="pop" style="--k: 200ms"><rect class="m-box" x="122" y="44" width="62" height="54" rx="7"/><path class="m-ink" d="M122 60h62M138 38v12M168 38v12"/><path class="m-ink draw" pathLength="1" style="--k: 420ms" d="M140 78l9 8 16-17"/></g></svg>
-            <strong>A current lab certificate</strong><span>for every batch</span>
-          </li>
-          <li>
-            <svg class="dg" viewBox="0 0 240 104" aria-hidden="true"><g class="pop"><rect class="m-box" x="26" y="22" width="120" height="74" rx="9"/><circle class="m-grey" cx="58" cy="50" r="13"/><path class="m-grey" d="M38 82c2-12 10-17 20-17s18 5 20 17z"/><rect class="m-grey" x="90" y="42" width="42" height="6" rx="3"/><rect class="m-grey" x="90" y="56" width="30" height="6" rx="3"/></g><g class="pop" style="--k: 200ms"><circle class="m-box" cx="188" cy="59" r="28"/><text class="m-strong n-big" x="188" y="66" text-anchor="middle">21+</text></g></svg>
-            <strong>21 or older</strong><span>for every buyer</span>
-          </li>
-          <li>
-            <svg class="dg" viewBox="0 0 240 104" aria-hidden="true"><g class="pop"><path class="m-dash" d="M30 30l52-20 50 18 4 52-56 18-48-16z"/><path class="m-head" d="M84 30a14 14 0 0 1 14 14c0 11-14 24-14 24S70 55 70 44a14 14 0 0 1 14-14z"/><circle cx="84" cy="44" r="5" fill="#fff"/></g><g class="pop" style="--k: 200ms"><circle class="m-box" cx="182" cy="56" r="32"/><path class="m-ink draw" pathLength="1" style="--k: 420ms" d="M182 36v20l13 9"/></g></svg>
-            <strong>Certain zones and hours</strong><span>for every delivery</span>
-          </li>
-          <li class="is-warm">
-            <svg class="dg" viewBox="0 0 240 104" aria-hidden="true"><g class="pop"><rect class="m-tintbox sheet" x="40" y="12" width="160" height="82" rx="6"/><path class="sheet-line" d="M40 32.5h160M40 53h160M40 73.5h160M80 12v82M120 12v82M160 12v82"/><rect class="m-fill" x="81.5" y="33.5" width="37" height="18.5" opacity=".28"/><rect class="m-fill" x="121.5" y="54.5" width="37" height="18.5" opacity=".28"/></g></svg>
-            <strong>In heads and spreadsheets</strong><span>Her e-commerce plugin knew none of the rules.</span>
-          </li>
-        </ul>
+        <figure class="at">
+          <div class="demo tile--paper" style="--ar-l: 2; --ar-p: .639" data-stage="gl-map" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
       </div></div>
     </section>
 
-    <section class="slide slide--dark" id="pause" aria-label="The design problem">
-      <div class="stage"><div class="frame c-close">
-        <div class="copy">
-          <p class="label">The design problem</p>
-          <p class="statement">The software made it easy to sell something you weren’t allowed to sell.</p>
-          <p class="lede">The product had to carry the rules, so staff could move fast without carrying the risk.</p>
-        </div>
-      </div></div>
-    </section>
-
-    <section class="slide" id="model" aria-label="Domain model">
-      <div class="stage"><div class="frame c-art c-art--band">
-        <div class="copy">
-          <h2>Model the domain first.</h2>
-          <p class="lede">In a design dash with my co-founder: 17 object guides and 33 recorded decisions, from “a menu item is really a Listing” to “stock lives apart from the listing.”</p>
-        </div>
-        <img class="spot-art" src="/newsite/img/work/illustrated/green-loom-hero-v2.webp" width="1983" height="793" alt="Illustration of a product connected to its lab certificate, price, package and shelf listing.">
-      </div></div>
-    </section>
-
-    <section class="slide" id="options" aria-label="Options explored">
-      <div class="stage"><div class="frame c-stack">
-        <div class="copy">
-          <h2>Three concepts for the operator workspace.</h2>
-          <p class="lede">With the model in place, we sketched three directions and checked each one against her store’s routines.</p>
-        </div>
-        <div class="gallery gallery--cards" role="list" aria-label="Three concepts: two dropped, one chosen">
-          <figure class="pat" role="listitem"><div class="pat-card"><strong>Journey launchpad</strong><span>A guided home that walks staff through tasks. Friendly on day one, but slow for the people who use it all day.</span></div><b class="stamp">Dropped</b></figure>
-          <figure class="pat" role="listitem"><div class="pat-card"><strong>Queue-first command center</strong><span>Everything as a to-do list. Great for orders, but it hid the catalog structure the rules depend on.</span></div><b class="stamp">Dropped</b></figure>
-          <figure class="pat is-chosen" role="listitem"><div class="pat-card"><strong>Object-first, dual‑speed</strong><span>Products, lab results, listings and orders are first-class records. New staff get a guided path to a first publication, and experienced staff go straight to the record.</span></div><b class="stamp">Chosen</b></figure>
-        </div>
-      </div></div>
-    </section>
-
-    <section class="slide" id="gate" aria-label="Decision 1">
-      <div class="stage"><div class="frame c-wide">
-        <div class="copy">
-          <p class="label">Decision 1 of 4</p>
-          <h2>Lab evidence gates publishing.</h2>
-        </div>
-        <p class="lede">A listing can’t go live without a current, full‑panel lab result, and the check runs on the server. Potency is derived from the lab values, never typed in.</p>
-        <div class="demo tile--tint-blue" style="--ar-l: 2.333; --ar-p: .945" data-stage="gl-gate" data-ss-wide data-wide data-ss-fill></div>
-      </div></div>
-    </section>
-
-    <section class="slide" id="pricebook" aria-label="Decision 2">
-      <div class="stage"><div class="frame c-mirror">
-        <div class="copy">
-          <p class="label">Decision 2 of 4</p>
-          <h2>Price one size.</h2>
-          <p class="lede">A price book per category fills every size from one typed price, with bulk discounts and rounding. A typed price is an explicit override.</p>
-        </div>
-        <div class="demo tile--paper" style="--ar-l: 1.133; --ar-p: 1.14" data-stage="gl-pricebook" data-ss-fill></div>
-      </div></div>
-    </section>
-
-    <section class="slide" id="axes" aria-label="Decision 3">
-      <div class="stage"><div class="frame c-split">
-        <div class="copy">
-          <p class="label">Decision 3 of 4</p>
-          <h2>Five axes, one card.</h2>
-          <p class="lede">Each is tracked on its own. The stage on the card is derived from all five, never stored.</p>
-        </div>
-        <div class="demo tile--dark" style="--ar-l: 1.133; --ar-p: 1.14" data-stage="gl-axes" data-ss-fill></div>
-      </div></div>
-    </section>
-
-    <section class="slide" id="board" aria-label="Decision 4">
+    <section class="slide" id="product" aria-label="02 What exactly is a product?">
       <div class="stage"><div class="frame c-side">
         <div class="copy">
-          <p class="label">Decision 4 of 4</p>
-          <h2>A board that answers “what next?”</h2>
-          <p class="lede">Four lanes. Each card says which order, how much work, when it’s due and the next action, with hold countdowns that can’t be missed.</p>
+          <p class="label">02 · What exactly is a product?</p>
+          <h2>One thing on the shelf. Several in the system.</h2>
+          <p class="lede">A product holds no price or stock. A listing is one package’s offer at one store. Stock is counted per store and location. A batch belongs to its lab result.</p>
+          <p class="lede lede--small">So we modelled the business before the screens: 91 objects in 12 domains, by my count today.</p>
         </div>
-        <div class="demo tile--tint-sand" style="--ar-l: 2.333; --ar-p: 1.14" data-stage="gl-board" data-ss-wide data-wide data-ss-fill></div>
+        <figure class="at">
+          <div class="demo tile--paper" style="--ar-l: 2; --ar-p: .577" data-stage="gl-anatomy" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
       </div></div>
     </section>
 
-    <section class="slide" id="ai" aria-label="AI with review">
+    <section class="slide" id="catalog" aria-label="02 The model, on screen">
+      <div class="stage"><div class="frame c-top">
+        <div class="copy">
+          <p class="label">02 · The model, on screen</p>
+          <h2>The lab gate, made visible.</h2>
+          <p class="lede">Each row is a listing. Paperwork shows whether its lab record is checked, expired or unchecked, and a price someone set by hand says so.</p>
+        </div>
+        <figure class="at">
+          <picture class="demo ui" style="--ar-l: 2.64; --x: .017; --y: .265; --w: .853; --h: .517; --ar-p: .717; --px: .595; --pw: .231; --ph: .516"><img src="/assets/img/green-loom/ui-products.webp" width="2880" height="1800" loading="lazy" alt="The Green Loom products table. Paperwork column: Lab record checked, Lab record expired, Lab record unchecked. One price is marked Price pinned by hand; two quantities are flagged Low stock; statuses are Published or Draft."></picture>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="listing" aria-label="02 Menu Item becomes Listing">
+      <div class="stage"><div class="frame c-top">
+        <div class="copy">
+          <p class="label">02 · The ambiguity we removed</p>
+          <h2>A menu item is really a listing.</h2>
+          <p class="lede">Three names competed. We chose Listing and kept Menu Item as a migration alias. Now one store’s price edit can’t change another store’s.</p>
+        </div>
+        <figure class="at">
+          <div class="demo tile--tint-sand" style="--ar-l: 2.4; --ar-p: .639" data-stage="gl-listing" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="rules" aria-label="03 What if the software knew the rules?">
       <div class="stage"><div class="frame c-wide">
         <div class="copy">
-          <h2>AI drafts the listing. A person decides what’s true.</h2>
+          <p class="label">03 · What if the software knew the rules?</p>
+          <h2>One rule, four experiences.</h2>
         </div>
-        <p class="lede">AI drafts catalog items, manages SEO content and prioritizes the dispatch board. Nothing it produces is committed until a person reviews it.</p>
-        <figure class="review" role="img" aria-label="Add with AI: a lab report, a receipt and a product photo go through nine visible steps into a draft listing whose fields are marked From the files. A person edits or confirms each field before anything is committed. Each step refuses until its input exists; unknown lab labels wait in a dictionary until someone maps them once; AI can be switched off and every step still works by hand.">
-          <div class="rv-zone rv-zone--ai">
-            <p class="rv-tag">AI drafts</p>
-            <div class="rv-node rv-files">
-              <p class="rv-title">Three files</p>
-              <ul class="rv-chips"><li>Lab report</li><li>Receipt</li><li>Product photo</li></ul>
-            </div>
-            <svg class="rv-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg>
-            <div class="rv-node rv-steps">
-              <p class="rv-title">Nine visible steps</p>
-              <ol class="rv-list"><li>Read the label</li><li>Read the lab report</li><li>Read the receipt</li><li>Research the strain</li><li>Profile</li><li>Short description</li><li>Long description</li><li>Tags</li><li>Photo text</li></ol>
-            </div>
-            <svg class="rv-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg>
-            <div class="rv-node rv-draft">
-              <p class="rv-title">A draft listing</p>
-              <div class="rv-field"><span class="rv-fl">Name</span><span class="rv-from">From the files</span><i></i></div>
-              <div class="rv-field"><span class="rv-fl">Strain</span><span class="rv-from">From the files</span><i></i></div>
-              <div class="rv-field"><span class="rv-fl">Description</span><span class="rv-from">From the files</span><i></i></div>
-            </div>
-          </div>
-          <svg class="rv-arrow rv-arrow--gate" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg>
-          <div class="rv-zone rv-zone--person">
-            <p class="rv-tag">A person decides</p>
-            <div class="rv-node rv-review">
-              <p class="rv-title">Edit or confirm</p>
-              <div class="rv-field is-done"><span class="rv-fl">Name</span><span class="rv-ok">Confirmed</span><i></i></div>
-              <div class="rv-field is-done"><span class="rv-fl">Strain</span><span class="rv-ok">Confirmed</span><i></i></div>
-              <div class="rv-field is-done is-edit"><span class="rv-fl">Description</span><span class="rv-ok">Edited</span><i></i></div>
-            </div>
-          </div>
-          <ul class="rv-notes">
-            <li><b>Each step refuses</b> until its input exists, and says what it needs.</li>
-            <li><b>Unknown lab labels wait</b> in a dictionary until someone maps them once.</li>
-            <li><b>AI can be switched off,</b> and every step still works by hand.</li>
-          </ul>
+        <p class="lede">Rules live below the interface, and status is derived from what the system holds (lab record, hours, lot holds), never typed as a claim. Closing a store releases held stock, refuses checkout, blocks staff from accepting orders and stops anything leaving the store.</p>
+        <figure class="at">
+          <div class="demo tile--paper" style="--ar-l: 2; --ar-p: .577" data-stage="gl-closure" data-ss-wide data-wide data-ss-fill></div>
         </figure>
       </div></div>
     </section>
 
-    <section class="slide" id="process" aria-label="Process">
-      <div class="stage"><div class="frame c-stack">
+    <section class="slide" id="refusal" aria-label="03 A refusal, carried through">
+      <div class="stage"><div class="frame c-top">
         <div class="copy">
-          <h2>Three versions in four months.</h2>
-          <p class="lede">With my co-founder as the first operator, and Many Hats agents for specs, review and QA.</p>
+          <p class="label">03 · A refusal, carried through</p>
+          <h2>Staff see what the shopper was told.</h2>
+          <p class="lede">Checkout refused an address outside the delivery zone. The same words reach staff, and the cart is kept for the next try.</p>
         </div>
-        <figure class="gltl" role="img" aria-label="Timeline, August to November 2026. August: the design dash. August to September: a working prototype, 139 commits. November: a clean rebuild, 326 commits over three weeks on a 40-task plan. Now: in production.">
-          <ol class="gltl-months" aria-hidden="true"><li>Aug</li><li>Sep</li><li>Oct</li><li>Nov</li></ol>
-          <div class="gen gen--1">
-            <span class="gen-bar"><b>1</b>Design dash</span>
-            <p class="gen-text">Domain model, three concepts, wireframes and a clickable prototype. Re‑tiered as high‑stakes when scope grew from catalog to full commerce.</p>
-          </div>
-          <div class="gen gen--2">
-            <span class="gen-bar"><b>2</b>Working prototype</span>
-            <p class="gen-text"><strong>139 commits</strong> to test the model against her store’s routines. It proved the model and exposed the UI kit’s limits.</p>
-          </div>
-          <div class="gen gen--3">
-            <span class="gen-bar"><b>3</b>Rebuild</span>
-            <p class="gen-text"><strong>326 commits over three weeks</strong> on a 40‑task plan, on a new design system I call envy.</p>
-            <ol class="gen-chain"><li class="gen-chain-k">Every task</li><li>Spec</li><li>UI brief</li><li>Build</li><li>Independent review</li></ol>
-          </div>
-          <span class="gltl-now" aria-hidden="true">Now · in production</span>
+        <figure class="at">
+          <picture class="demo ui" style="--ar-l: 2.03; --x: .24; --y: .03; --w: .735; --h: .58; --ar-p: .71; --px: 0; --py: .077; --pw: 1; --ph: .65"><source media="(orientation: portrait) and (max-width: 700px)" srcset="/assets/img/green-loom/ui-unfinished-checkouts-phone.webp" width="780" height="1688"><img src="/assets/img/green-loom/ui-unfinished-checkouts.webp" width="2880" height="1800" loading="lazy" alt="Unfinished checkouts in Green Loom: Maya Rivera, last tried Friday, 3 tries. A banner reads: What checkout told them: That ZIP code is outside this Store’s delivery area. Below the cart: Their cart is kept. When they try again and the order goes in, it leaves this list on its own."></picture>
         </figure>
       </div></div>
     </section>
 
-    <section class="slide" id="honesty" aria-label="Quality">
-      <div class="stage"><div class="frame c-mirror">
+    <section class="slide slide--dark" id="modular" aria-label="04 Together, without being all-in-one">
+      <div class="stage"><div class="frame c-turn">
         <div class="copy">
-          <p class="label">Quality · 481 findings in 10 themes</p>
-          <h2>The interface may only say what’s true.</h2>
-          <p class="lede">Before release I audited the whole product. The biggest theme was an interface that claimed things it couldn’t know.</p>
-        </div>
-        <figure class="claims" role="img" aria-label="Four claims the audit caught. Quick publish only made a draft. COA verified meant four numbers had been typed. An Open badge ignored store hours. A recalled batch still showed In stock. Each claim either became true or changed its wording.">
-          <ul class="claims-grid">
-            <li><span class="cl-k">On screen</span><span class="cl-ui"><span class="cl-btn">Quick publish</span></span><span class="cl-k">What was true</span><span class="cl-true">It only made a draft.</span></li>
-            <li><span class="cl-k">On screen</span><span class="cl-ui"><span class="cl-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>COA verified</span></span><span class="cl-k">What was true</span><span class="cl-true">Four numbers had been typed.</span></li>
-            <li><span class="cl-k">On screen</span><span class="cl-ui"><span class="cl-badge">Open</span></span><span class="cl-k">What was true</span><span class="cl-true">The badge ignored store hours.</span></li>
-            <li><span class="cl-k">On screen</span><span class="cl-ui"><span class="cl-badge">In stock</span></span><span class="cl-k">What was true</span><span class="cl-true">The batch had been recalled.</span></li>
+          <p class="label">04 · Together, without being all-in-one</p>
+          <p class="statement">Today Green Loom is one product. Modular is a set of seams.</p>
+          <ul class="seams">
+            <li><b>One object model</b>a shared vocabulary for the whole product</li>
+            <li><b>One design system</b>envy, shared by staff and shopper screens</li>
+            <li><b>Capability-based permissions</b>Owner, Manager and Crew</li>
+            <li><b>Vendor-adapter seams</b>age checks, lab reports, zone import</li>
           </ul>
-          <p class="claims-fix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Each claim either became true or changed its wording.</p>
+          <p class="lede">A family of nine modules is the direction, not built. There are no POS or inventory integrations yet.</p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="envy" aria-label="05 Same thing, different needs">
+      <div class="stage"><div class="frame c-side">
+        <div class="copy">
+          <p class="label">05 · Same thing, different needs</p>
+          <h2>Components that know what they show.</h2>
+          <p class="lede">In envy, a component is registered against an object: what it reads, in which context, and what it lets you do. A test checks every entry against the object library.</p>
+          <p class="lede lede--small"><a href="/work/shapes.html">Shapes</a> generalises this idea.</p>
+        </div>
+        <figure class="at">
+          <div class="demo tile--paper" style="--ar-l: 2.182; --ar-p: .577" data-stage="gl-chain" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="order" aria-label="06 All of that, just to place an order">
+      <div class="stage"><div class="frame c-top">
+        <div class="copy">
+          <p class="label">06 · The payoff</p>
+          <h2>All of that, just to place an order.</h2>
+          <p class="lede">One order: create the record, publish the listing, check eligibility, manage it on the board, hand it over.</p>
+        </div>
+        <figure class="at">
+          <div class="demo tile--tint-sand" style="--ar-l: 1.778; --ar-p: .559" data-stage="gl-order" data-ss-wide data-wide data-ss-fill></div>
+        </figure>
+      </div></div>
+    </section>
+
+    <section class="slide" id="board" aria-label="06 The real board">
+      <div class="stage"><div class="frame c-top">
+        <div class="copy">
+          <p class="label">06 · The real board</p>
+          <h2>Where every order ends up.</h2>
+          <p class="lede">On hold, in queue, packing, dispatched. What needs attention is flagged, a late order says so, and the card tells staff what to collect at handoff.</p>
+        </div>
+        <figure class="at">
+          <picture class="demo ui" style="--ar-l: 2.81; --x: 0; --y: .15; --w: 1; --h: .57; --ar-p: .70; --py: .25; --pw: 1; --ph: .66"><source media="(orientation: portrait) and (max-width: 700px)" srcset="/assets/img/green-loom/ui-dispatch-board-phone.webp" width="780" height="1688"><img src="/assets/img/green-loom/ui-dispatch-board.webp" width="2880" height="1800" loading="lazy" alt="The Green Loom order board, four lanes: On hold with 2 needing attention, an exception and an order waiting for payment; In queue, a pickup marked Late; Packing, Collect $45.36 at handoff; Dispatched, out for delivery."></picture>
         </figure>
       </div></div>
     </section>
 
     <section class="slide" id="outcome" aria-label="Outcome">
-      <div class="stage"><div class="frame c-split">
+      <div class="stage"><div class="frame c-bounds">
         <div class="copy">
           <p class="label">Outcome</p>
-          <h2>Running five stores, on simpler screens.</h2>
-          <p class="lede">A vision-model probe scored five core screens. The dispatch board scored worst, so it was redesigned first.</p>
+          <p class="statement statement--long">My co-founder runs her five stores on Green Loom, on its own deployment.</p>
+          <p class="lede">The build shown here is the demo, on sample data.</p>
         </div>
-        <figure class="score" role="img" aria-label="Interface-complexity score, before and after. Dispatch board: 118 before, 47 after, 60% lower. Product catalog: 52 before, 38 after, 27% lower.">
-          <p class="score-cap">Interface-complexity score</p>
-          <div class="score-plot">
-            <div class="score-group">
-              <p class="score-name">Dispatch board <b>60% lower</b></p>
-              <div class="score-bars"><div class="score-bar score-bar--before" style="--v: 118"><span>118 before</span></div><div class="score-bar score-bar--after" style="--v: 47"><span>47 after</span></div></div>
-            </div>
-            <div class="score-group">
-              <p class="score-name">Product catalog <b>27% lower</b></p>
-              <div class="score-bars"><div class="score-bar score-bar--before" style="--v: 52"><span>52 before</span></div><div class="score-bar score-bar--after" style="--v: 38"><span>38 after</span></div></div>
-            </div>
-            <p class="score-axis" aria-hidden="true"><span style="--at: 0">0</span><span style="--at: .25">30</span><span style="--at: .5">60</span><span style="--at: .75">90</span><span style="--at: 1">120</span></p>
+        <div class="bounds">
+          <div>
+            <p class="bounds-h">Built</p>
+            <ul class="facts">
+              <li>Storefront, cart, checkout and order tracking</li>
+              <li>Catalog with a lab-result gate on publishing</li>
+              <li>Orders and a four-lane dispatch board</li>
+              <li>Staff roles, closures and pauses</li>
+            </ul>
           </div>
-          <p class="note">The score measures how much a screen asks of the person using it; it doesn’t count usability problems. A change counted only if the drop beat the run-to-run noise.</p>
-        </figure>
+          <div>
+            <p class="bounds-h">Not yet</p>
+            <ul class="facts">
+              <li>Real age verification and card payments</li>
+              <li>POS or inventory integrations</li>
+              <li>A rules engine, Law Hub or analytics</li>
+            </ul>
+          </div>
+        </div>
       </div></div>
     </section>
 
-    <section class="slide slide--dark" id="end" aria-label="Looking ahead">
+    <section class="slide slide--dark" id="end" aria-label="Reflection">
       <div class="stage"><div class="frame c-close">
         <div class="copy">
-          <p class="label">Looking ahead</p>
-          <p class="statement statement--long">I committed to the object model’s foundational decisions on one operator’s way of working. The public beta is where other retailers will test them.</p>
-          <p class="lede">So far Green Loom runs one operator’s five stores. We’ve demoed it to other operators, and a public beta is scheduled.</p>
+          <p class="label">What I learned</p>
+          <p class="statement statement--long">All of that work, just to make an ordinary task feel ordinary.</p>
+          <p class="lede">The decisions that mattered most didn’t start with screens. They started with what things are and which rules apply to them. Next: test that model with more retailers than one.</p>
         </div>
         <p class="links">
           <a href="/work/green-loom.html">Read the full case</a>
@@ -281,7 +227,7 @@
     <button type="button" data-go="-1" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
     <button type="button" data-go="1" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   </div>
-  <script type="module" src="/assets/stage/mount-DswdPXo4.js"></script>
+  <script type="module" src="/assets/stage/mount-Ce9Ry_n9.js"></script>
   <script src="/slides.js?v=1795910684" defer></script>
 </body>
 </html>

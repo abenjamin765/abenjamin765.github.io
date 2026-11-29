@@ -50,9 +50,23 @@ fitDemos();
 ['wheel', 'touchstart'].forEach((t) => addEventListener(t, () => (target = null), { passive: true }));
 show(0);
 
-// Animated demos mount after the browser's own #hash jump and push slides down; land on the linked slide again once they settle.
-// ponytail: fixed 300ms wait; reserve stage heights in CSS if a slow demo still shifts the page after it.
-if (linked) addEventListener('load', () => setTimeout(() => linked.scrollIntoView(), 300));
+// Animated demos mount after the browser's own #hash jump and push slides down. Once fonts and load are done, re-land on the
+// linked slide each time main's height changes; stop after it has held still ~400ms (or 3s in all).
+if (linked) {
+  const main = document.querySelector('main');
+  const land = () => {
+    let quiet;
+    const stop = () => { ro.disconnect(); clearTimeout(quiet); clearTimeout(cap); };
+    const ro = new ResizeObserver(() => { linked.scrollIntoView(); clearTimeout(quiet); quiet = setTimeout(stop, 400); });
+    const cap = setTimeout(stop, 3000);
+    ['wheel', 'touchstart', 'keydown'].forEach((t) => addEventListener(t, stop, { once: true, passive: true }));
+    ro.observe(main);
+    linked.scrollIntoView();
+    quiet = setTimeout(stop, 400);
+  };
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => addEventListener('load', r, { once: true }));
+  Promise.all([document.fonts.ready, loaded]).then(land);
+}
 
 addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;

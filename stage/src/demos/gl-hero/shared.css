@@ -1,5 +1,5 @@
 /* Green Loom (Radix Themes): jade accent, sage grays, black admin bar, Inter. */
-.gl { --ease: cubic-bezier(0.23, 1, 0.32, 1); --gl-ink: #1c2420; --gl-mute: #68706b; --gl-line: #dde2df; --gl-bg: #f7f9f8; --gl-jade: #29a383; --gl-jade-d: #1f7f66; --gl-jade-bg: #e4f5ee; --gl-blue: #0b68cb; --gl-blue-bg: #e6f1fd; --gl-amber: #8a5200; --gl-amber-bg: #fdecc8; --gl-red: #c1272d; --gl-red-bg: #fde7e7; font-family: Inter, system-ui, sans-serif; color: var(--gl-ink); }
+.gl { --ease: cubic-bezier(0.23, 1, 0.32, 1); --gl-ink: #1c2420; --gl-mute: #68706b; --gl-line: #dde2df; --gl-bg: #f7f9f8; --gl-jade: #0f6b45; --gl-jade-d: #14613a; --gl-jade-bg: #e4f5ee; --gl-blue: #0b68cb; --gl-blue-bg: #e6f1fd; --gl-amber: #8a5200; --gl-amber-bg: #fdecc8; --gl-red: #c1272d; --gl-red-bg: #fde7e7; font-family: Inter, system-ui, sans-serif; color: var(--gl-ink); }
 .gl * { box-sizing: border-box; }
 .gl b { font-weight: 600; }
 .gl-panel { position: absolute; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px rgba(28,36,32,.08), 0 18px 44px rgba(28,36,32,.14); overflow: hidden; }

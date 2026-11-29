@@ -1,0 +1,12 @@
+.mt-plan__head { display: flex; align-items: center; justify-content: space-between; height: 28px; padding: 0 10px; color: var(--ss-text-strong); }
+.mt-plan__head b { font-size: 15px; }
+.mt-plan__head span, .mt-card__kicker { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ss-text); }
+.mt-card__kicker { display: block; margin-bottom: 6px; }
+
+/* Plan on top, the objection below it: nothing overlaps. */
+.mc .mc-plan { top: 18px; height: auto; padding: 12px; box-shadow: 0 8px 28px rgba(0, 0, 0, .35); }
+.mc .mc-said { position: absolute; left: 20px; right: 20px; top: 198px; opacity: 0; transform: translateY(10px); }
+.mc .mc-said[data-on] { opacity: 1; transform: none; }
+.mc .mc-card { left: 48px; right: 0; top: 0; box-shadow: 0 6px 22px rgba(0, 0, 0, .35); }
+.mc .mc-rec { margin-left: auto; padding: 2px 8px; border-radius: 6px; background: var(--ss-accent-soft); color: var(--ss-accent-text); font-size: 12px; font-weight: 600; white-space: nowrap; opacity: 0; transform: translateX(-4px); transition: opacity .4s ease, transform .5s cubic-bezier(.22, 1, .36, 1); }
+.mc .mc-rec[data-on] { opacity: 1; transform: none; }

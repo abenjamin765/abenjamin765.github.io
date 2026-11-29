@@ -32,3 +32,42 @@
   .scene-scrim { inset: 4cqw 0; }
   .scene-modal { width: 100%; }
 }
+
+/* Anchor: full-bleed close-up. The demo runs edge to edge under a one-line header. */
+.c-bleed { padding: 0; row-gap: calc(1 * var(--u)); align-items: end; }
+.c-bleed .copy { grid-column: 1 / 8; gap: calc(.4 * var(--u)); padding: calc(1.6 * var(--u)) 0 0 var(--pad); }
+.stage .c-bleed h2 { max-width: none; white-space: nowrap; }
+.c-bleed .lede { grid-column: 8 / -1; font-size: var(--t-body); padding: 0 var(--pad) 0 0; }
+.c-bleed .demo { --hb: calc(47.2 * var(--u)); width: 100%; align-self: end; border-radius: 0; }
+
+/* Language + reversible: two captioned beats, read left to right. */
+.c-pair { grid-template-columns: minmax(0, 5fr) auto minmax(0, 7fr); column-gap: calc(1.4 * var(--u)); align-items: center; }
+.c-pair > * { grid-column: auto; }
+.c-pair > #reversible { display: none; }
+.beat { display: grid; gap: calc(2 * var(--u)); align-content: center; }
+.beat .copy { gap: calc(.8 * var(--u)); }
+.stage .beat h2 { font-size: calc(2.7 * var(--u)); max-width: 20ch; }
+.stage .beat .lede { font-size: var(--t-body); max-width: 40ch; }
+.beat .demo { --hb: calc(34 * var(--u)); width: 100%; }
+.pair-arrow { width: calc(3 * var(--u)); height: auto; color: var(--muted); }
+
+@media (orientation: portrait) and (max-width: 700px) {
+  .c-bleed { padding: 0; row-gap: 3cqw; align-items: start; }
+  .c-bleed .copy { padding: 7cqw 7cqw 0; }
+  .c-bleed .lede { padding: 0 7cqw; }
+  .stage .c-bleed h2 { white-space: normal; }
+  .c-bleed .demo { --hb: 112cqw; width: min(100%, calc(var(--hb) * var(--ar))); margin-top: 2cqw; }
+  .c-pair { grid-template-columns: minmax(0, 1fr); row-gap: 3cqw; align-content: center; }
+  .c-pair .beat { gap: 3cqw; }
+  .stage .beat h2 { font-size: 5.6cqw; }
+  .stage .beat .lede { font-size: var(--t-small); }
+  .beat .demo { --hb: 40cqw; width: min(100%, calc(var(--hb) * var(--ar))); }
+  .pair-arrow { rotate: 90deg; width: 7cqw; justify-self: center; }
+}
+
+/* Insight: the statement centred over the cartoon, which spans the bottom and bleeds into the bottom padding. */
+#insight .statement { grid-column: 1 / -1; justify-self: center; text-align: center; max-width: 22ch; text-wrap: balance; }
+#insight .frame.c-art--band .spot-art { justify-self: center; width: auto; max-width: 100%; height: calc(100% + var(--pad) - 1 * var(--u)); }
+@media (orientation: portrait) and (max-width: 700px) {
+  #insight .frame.c-art--band .spot-art { height: auto; width: 100%; justify-self: stretch; }
+}

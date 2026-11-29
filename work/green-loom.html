@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Green Loom · A regulated retail platform, designed, built and in production · Aaron Benjamin</title>
-  <meta name="description" content="How my co-founder and I designed and built Green Loom, which runs her Atlanta dispensary’s five stores: online storefronts, an in-store kiosk, an AI-assisted catalog with human review, a lab-certificate publication gate and a four-lane dispatch board.">
+  <title>Green Loom · Everything behind the buy button · Aaron Benjamin</title>
+  <meta name="description" content="How my co-founder and I designed and built Green Loom, retail software for regulated stores: a model of what the business’s things are, rules that live below the interface, and one order traced from catalog to handoff.">
   <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="Green Loom · A regulated retail platform, designed, built and in production · Aaron Benjamin">
-  <meta property="og:description" content="How my co-founder and I designed and built Green Loom, which runs her Atlanta dispensary’s five stores: online storefronts, an in-store kiosk, an AI-assisted catalog with human review, a lab-certificate publication gate and a four-lane dispatch board.">
+  <meta property="og:title" content="Green Loom · Everything behind the buy button · Aaron Benjamin">
+  <meta property="og:description" content="How my co-founder and I designed and built Green Loom, retail software for regulated stores: a model of what the business’s things are, rules that live below the interface, and one order traced from catalog to handoff.">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://www.aaronbenjamin.design/assets/og/green-loom.png">
   <meta property="og:image:width" content="1200">
@@ -19,6 +19,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/site.css?v=1795911636">
+  <style>
+    /* A real product capture cropped to the region that matters. Inline: --ar and the region --x --y --w --h as fractions
+       of the image; on phones, --ar-p and --px --py --pw --ph (against the -phone file where there is one). */
+    .ui-crop { --cx: var(--x, 0); --cy: var(--y, 0); --cw: var(--w, 1); --ch: var(--h, 1); display: block; position: relative; overflow: hidden; aspect-ratio: var(--ar); border: 1px solid var(--rule); border-radius: 12px; }
+    .ui-crop img { position: absolute; max-width: none; height: auto; border-radius: 0; background: none; width: calc(100% / var(--cw)); left: calc(-100% * var(--cx) / var(--cw)); top: calc(-100% * var(--cy) / var(--ch)); }
+    .hero-stage figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
+    @media (max-width: 600px) {
+      .ui-crop { aspect-ratio: var(--ar-p); --cx: var(--px, var(--x, 0)); --cy: var(--py, var(--y, 0)); --cw: var(--pw, var(--w, 1)); --ch: var(--ph, var(--h, 1)); }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -37,125 +47,167 @@
   <main id="main" tabindex="-1">
     <article>
       <header class="wrap case-hero">
-        <p class="eyebrow">Green Loom · Co-founder · In production</p>
-        <h1>One system to run a regulated hemp store.</h1>
-        <p class="deck">Green Loom is a store admin and storefront for regulated hemp retail, which I designed and built with my co-founder. It runs her Atlanta dispensary’s five stores, online and local: the storefronts, an in-store kiosk and daily operations. AI drafts the catalog, lab evidence gates what can be sold, and every order is tracked across payment, stock and delivery.</p>
+        <p class="eyebrow">Green Loom · Co-founder · Design and build</p>
+        <h1>Everything behind the buy button.</h1>
+        <p class="deck">Green Loom is retail software for regulated stores: storefronts, catalog, orders and staff tools. I designed and built it with my co-founder. She runs her five stores on Green Loom, on its own deployment. This is the story of what we found behind an ordinary purchase, and what we decided to do about it.</p>
         <a class="deck-link" href="/work/slides/green-loom.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>View as a slideshow<span aria-hidden="true">→</span></a>
       </header>
 
-      <div class="wrap hero-stage"><div data-stage="gl-hero" class="stage-slot"></div></div>
+      <figure class="wrap hero-stage">
+        <picture class="ui-crop" style="--ar: 2.19; --w: 1; --h: .73; --ar-p: .711; --ph: .65"><source media="(max-width: 600px)" srcset="/assets/img/green-loom/ui-dispatch-board-phone.webp" width="780" height="1688"><img src="/assets/img/green-loom/ui-dispatch-board.webp" width="2880" height="1800" loading="eager" alt="The Green Loom order board, four lanes: On hold with 2 needing attention, an exception and an order waiting for payment; In queue, a pickup marked Late; Packing, Collect $45.36 at handoff; Dispatched, out for delivery."></picture>
+        <figcaption>The order board. Real Green Loom screen, rendered from the app’s sample data; store name changed.</figcaption>
+      </figure>
 
       <div class="wrap">
         <dl class="snapshot">
-          <div><dt>Role</dt><dd>Co-founder. I led product design end to end and built the product with an AI-assisted team of specialist agents. I now manage new feature development and the product’s future vision.</dd></div>
-          <div><dt>Team</dt><dd>My co-founder, who owns and runs the dispensary and is Green Loom’s first operator, plus <a href="/work/many-hats.html">Many Hats</a> agents for specs, review and QA</dd></div>
+          <div><dt>Role</dt><dd>Co-founder. I designed and built Green Loom, with my co-founder as co-decision-maker. The current version has 346 commits, all mine, most of them co-written with coding agents I directed.</dd></div>
+          <div><dt>Team</dt><dd>My co-founder, who owns and runs the dispensary and is Green Loom’s first operator, plus coding agents under my review (<a href="/work/many-hats.html">Many Hats</a>)</dd></div>
           <div><dt>Timeline</dt><dd>Aug 2026 to now, across three generations of the product</dd></div>
-          <div><dt>Status</dt><dd>In production across one dispensary’s five stores, online and local. Demoed to other operators. A public beta is scheduled.</dd></div>
+          <div><dt>Status</dt><dd>My co-founder runs her five stores on Green Loom, on its own deployment. What you see here is the demo build, with sample data.</dd></div>
+          <!-- TODO confirm: “Atlanta”, “demoed to other operators” and “public beta scheduled” were in Status; restore only once Aaron confirms. -->
         </dl>
 
-        <section class="chapter" aria-labelledby="problem">
-          <p class="label">The problem</p>
+        <section class="chapter" aria-labelledby="rabbit-hole">
+          <p class="label">01 · The rabbit hole</p>
           <div>
-            <h2 id="problem">The store ran on workarounds, and the rules were strict.</h2>
-            <figure class="spot"><img src="/newsite/img/work/illustrated/green-loom-hero-v2.webp" alt="Illustration of a product connected to its lab certificate, price, package and shelf listing." loading="lazy" width="1983" height="793"></figure>
-            <p>My co-founder owns and operates a dispensary in Atlanta. She sells products whose legality depends on paperwork. Every batch needs a current lab certificate, every buyer must be 21 or older, and delivery is limited to certain zones and hours. Her e-commerce plugin knew none of that, so staff kept the rules in their heads and in spreadsheets.</p>
-            <p>Listing one product meant retyping a lab report, writing copy, pricing every size and hoping the certificate hadn’t expired. Orders arrived in one place, payments in another, and deliveries were coordinated by text.</p>
-            <p class="pullquote">The software made it easy to sell something you weren’t allowed to sell.</p>
-            <p>The product had to carry the rules, so staff could move fast without carrying the risk.</p>
-          </div>
-        </section>
-
-        <section class="chapter" aria-labelledby="options">
-          <p class="label">Options explored</p>
-          <div>
-            <h2 id="options">Three concepts for the operator workspace.</h2>
-            <p>In a design dash with my co-founder, we modeled the domain first: 17 object guides and 33 recorded decisions, from “a menu item is really a Listing” to “stock lives apart from the listing.” Then we sketched three directions and checked each one against her store’s routines.</p>
-            <div class="options">
-              <div class="option"><span class="verdict">Dropped</span><div><strong>Journey launchpad</strong>A guided home that walks staff through tasks. Friendly on day one, but slow for the people who use it all day.</div></div>
-              <div class="option"><span class="verdict">Dropped</span><div><strong>Queue-first command center</strong>Everything as a to-do list. Great for orders, but it hid the catalog structure the rules depend on.</div></div>
-              <div class="option chosen"><span class="verdict">Chosen</span><div><strong>Object-first, dual-speed</strong>Products, lab results, listings and orders are first-class records. New staff get a guided path to a first publication, and experienced staff go straight to the record.</div></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="chapter decisions" aria-labelledby="decisions">
-          <p class="label">Key decisions</p>
-          <div>
-            <h2 id="decisions">Put the rules in the product, not in people’s heads.</h2>
-          </div>
-        </section>
-        <div class="bento" role="list">
-          <article class="tile tile--wide tile--tint-blue" role="listitem"><div class="tile-copy"><h3>Lab evidence gates publishing</h3><p>A listing can’t go live without a current, full-panel lab result, and the check runs on the server. Potency is derived from the lab values, never typed in.</p></div><div class="tile-stage" data-stage="gl-gate"></div></article>
-          <article class="tile tile--narrow tile--paper" role="listitem"><div class="tile-copy"><h3>Price one size</h3><p>A price book per category fills every size from one typed price, with bulk discounts and rounding. A typed price is an explicit override.</p></div><div class="tile-stage" data-stage="gl-pricebook"></div></article>
-          <article class="tile tile--narrow tile--dark" role="listitem"><div class="tile-copy"><h3>Five axes, one card</h3><p>Order, payment, stock, age check and fulfillment are tracked apart. The card’s stage is derived from them, never stored.</p></div><div class="tile-stage" data-stage="gl-axes"></div></article>
-          <article class="tile tile--wide tile--tint-sand" role="listitem"><div class="tile-copy"><h3>A board that answers “what next?”</h3><p>Dispatch is four lanes: On hold, In queue, Packing, Dispatched. Each card says which order, how much work, when it’s due and the next action, with hold countdowns that can’t be missed.</p></div><div class="tile-stage" data-stage="gl-board"></div></article>
-        </div>
-
-        <section class="chapter" aria-labelledby="ai">
-          <p class="label">AI with review</p>
-          <div>
-            <h2 id="ai">AI drafts the listing. A person decides what’s true.</h2>
-            <p>In production, AI does three jobs. It drafts catalog items from product certificates of analysis (CoAs), it manages SEO content, and it prioritizes the dispatch board. Nothing it produces is committed until a person reviews it.</p>
-            <p>The catalog is where review matters most. “Add with AI” turns a lab report, a receipt and a product photo into a draft listing through nine visible steps: read the label, read the lab report, read the receipt, research the strain, profile, short and long description, tags, photo text.</p>
-            <ul>
-              <li><strong>Each step refuses until its input exists</strong> and says what it needs, instead of guessing.</li>
-              <li><strong>AI-filled fields stay marked “From the files”</strong> until a person edits or confirms them.</li>
-              <li><strong>Unknown lab labels wait in a dictionary</strong> until someone maps them once, so the system learns the store’s labs without silently inventing values.</li>
-              <li><strong>AI can be switched off entirely,</strong> and every step still works by hand.</li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="chapter" aria-labelledby="process">
-          <p class="label">Process</p>
-          <div>
-            <h2 id="process">Three versions in four months.</h2>
-            <ol class="gens">
-              <li><b>Aug · Design dash.</b> Domain model, three concepts, wireframes and a clickable prototype. Scope grew from catalog to full commerce, so the dash was re-tiered as high-stakes.</li>
-              <li><b>Aug–Sep · Working prototype.</b> 139 commits on a first working version, to test the model against those routines. It proved the model and exposed the UI kit’s limits.</li>
-              <li><b>Nov · Rebuild.</b> A clean rebuild on a 40-task plan, 326 commits over three weeks. Every task went spec → UI brief → build → independent review, on a new design system I call envy.</li>
-            </ol>
-            <figure class="figure">
-              <video src="/assets/img/greenloom/product-tour.mp4?v=2" poster="/assets/img/greenloom/product-tour-poster.webp" autoplay muted loop playsinline preload="none" width="1920" height="1080" style="width:100%;height:auto;border-radius:12px"></video>
-              <figcaption>The product in 22 seconds: AI drafts with review, the lab-result gate, the price book, dispatch and the storefront. Demo store data.</figcaption>
+            <h2 id="rabbit-hole">How hard could it be to open a store?</h2>
+            <p>Find something people want to buy. Put it on a shelf. Open the doors.</p>
+            <p>In a regulated industry, that simple idea leads to a surprisingly complicated set of questions. Every product needs lab evidence before it can be listed. Every buyer has to be old enough, and someone has to check. Delivery depends on where the buyer lives and when they want it. The store might have to stop selling at short notice. And all of that has to hold on an ordinary Tuesday, not just on opening day.</p>
+            <figure class="figure breakout">
+              <div data-stage="gl-map" class="stage-slot"></div>
+              <figcaption>The expanding problem: opening a store, then running one. A synthesis, not a compliance checklist; not every obligation applies to every retailer.</figcaption>
             </figure>
+            <p>Opening a store and running one turned out to be different problems that share the same things: products, people, stock and rules. So we decided the storefront couldn’t be the whole product. It had to sit on the same records as the catalog, the order board and the staff tools, or every handoff between them would be a place for the rules to fall through.</p>
+            <p>That raised a more basic question. Before the systems could share anything, they had to agree on what they were describing.</p>
           </div>
         </section>
 
-        <section class="chapter" aria-labelledby="honesty">
-          <p class="label">Quality</p>
+        <section class="chapter" aria-labelledby="product">
+          <p class="label">02 · What exactly is a product?</p>
           <div>
-            <h2 id="honesty">The interface may only say what’s true.</h2>
-            <p>Before release I audited the whole product: 481 findings across 10 themes. The biggest theme was an interface that claimed things it couldn’t know. “Quick publish” only made a draft. “COA verified” meant four numbers had been typed. An “Open” badge ignored store hours. A recalled batch still showed “In stock.” Each claim either became true or changed its wording.</p>
-            <p>To decide what to fix next, I used a vision-model probe that gives each screen an interface-complexity score. It measures how much a screen asks of the person using it. It doesn’t count usability problems. I scored five core screens, ranked fixes by frequency × severity × miss probability, and set a noise floor, so a “fix” had to move the score and not just change pixels. The dispatch board scored worst, so it was redesigned first: the cards now list the first three products, explain the packing order, and say exactly what a payment problem is.</p>
+            <h2 id="product">What exactly is a product?</h2>
+            <p>On a shelf, a product looks like one thing. In the software it had to be several, because a shopper, a buyer, a packer and a lab each care about a different part of it:</p>
+            <ul>
+              <li><b>A product</b> is the shared identity: title, brand, category, description. It holds no price and no stock.</li>
+              <li><b>A variant</b> is a package you can actually buy, with its own weight and SKU.</li>
+              <li><b>A listing</b> is one variant’s offer at one store: its price, whether it’s published, how it can be fulfilled.</li>
+              <li><b>An inventory record</b> counts stock for one store, one variant and one location.</li>
+              <li><b>A batch</b> is a physical lot, and it belongs to the <b>lab result</b> that certifies it.</li>
+            </ul>
+            <figure class="figure breakout">
+              <div data-stage="gl-anatomy" class="stage-slot"></div>
+              <figcaption>Product anatomy. Each card’s definition comes from the object library.</figcaption>
+            </figure>
+            <figure class="figure breakout">
+              <picture class="ui-crop" style="--ar: 2.64; --x: .017; --y: .265; --w: .853; --h: .517; --ar-p: .717; --px: .595; --pw: .231; --ph: .516"><img src="/assets/img/green-loom/ui-products.webp" width="2880" height="1800" loading="lazy" alt="The Green Loom products table. Paperwork column: Lab record checked, Lab record expired, Lab record unchecked. One price is marked Price pinned by hand; two quantities are flagged Low stock; statuses are Published or Draft."></picture>
+              <figcaption>Catalog → Products, where the model shows: each row is a listing, the Paperwork column is the lab gate made visible, and a price set by hand says “Price pinned by hand”. Real Green Loom screen, rendered from the app’s sample data; store name changed.</figcaption>
+            </figure>
+            <p>Designing screens without settling this first would have spread the ambiguity everywhere. So we modelled the domain independently of any screen: one machine-readable file per object, with its attributes, actions and relationships, a schema, a generated graph and a small query tool. By my count today it holds 91 objects in 12 domains. More than half sit in the catalog domain; the rest of the business is drawn more thinly.</p>
+            <p>Thirty-three design decisions were recorded along the way. The one that changed the most was a name.</p>
+            <figure class="figure breakout">
+              <div data-stage="gl-listing" class="stage-slot"></div>
+              <figcaption>Menu Item → Listing: the competing names, the recorded decision, and what it changed.</figcaption>
+            </figure>
+            <p>Three names competed for “the thing a shopper adds to a cart”: Menu Item, the legacy term; Store Offering, rejected as too broad; and Listing. We chose Listing, kept Menu Item as a migration alias so old links still work, and recorded a second rule with it: stock lives apart from the listing. A test now fails if anyone renames the old slug.</p>
+            <p>The consequence is concrete. Because a listing belongs to exactly one store, editing a price changes that store’s listing and no other. The word “Listing” lives in the staff vocabulary and the data model; shoppers never see it.</p>
           </div>
         </section>
 
-        <section class="chapter" aria-labelledby="outcome">
-          <p class="label">Outcome</p>
+        <section class="chapter" aria-labelledby="rules">
+          <p class="label">03 · What if the software knew the rules?</p>
           <div>
-            <h2 id="outcome">Running five stores, on simpler screens.</h2>
-            <p>Green Loom is in production at my co-founder’s dispensary in Atlanta. She uses it to manage her online storefronts, the in-store kiosk and daily operations. I used the probe to cut complexity on the screens staff use most. A change counted only if the drop beat the run-to-run noise.</p>
-            <div class="metrics">
-              <div class="metric"><b>60%</b><span>lower complexity score on the dispatch board (118 → 47)</span></div>
-              <div class="metric"><b>27%</b><span>lower complexity score on the product catalog (52 → 38)</span></div>
-              <div class="metric"><b>481</b><span>experience-audit findings triaged across 10 themes</span></div>
-            </div>
-            <p>In Green Loom, listing a product means dropping in three files, reviewing nine AI-drafted steps and typing one price, instead of retyping a lab report and pricing every size by hand.</p>
+            <h2 id="rules">What if the software knew the rules?</h2>
+            <p>People in a regulated business need to act on the rules, but they shouldn’t have to reconstruct them every time they accept an order. A rule doesn’t only belong in a report. It changes what a shopper can buy, what a packer may send and what a manager must approve.</p>
+            <p>We decided rules would live below the interface. Each one is a constraint in the database and a check in a server command; screens display the result, and the server checks it again when someone acts. There is no separate rules engine. What makes this work is that every screen reads the same evaluation.</p>
+            <p>The clearest example is a closure. A store can close for operational or regulatory reasons, and the person closing it types the store’s name to confirm. In one transaction, closing releases held stock, marks open carts for a fresh quote, flags open orders and writes an audit event. Then the same rule shows up, in its own words, wherever it matters:</p>
+            <figure class="figure breakout">
+              <div data-stage="gl-closure" class="stage-slot"></div>
+              <figcaption>One rule, four experiences, in the product’s own copy. Store-configured closure; fictional store.</figcaption>
+            </figure>
+            <ul>
+              <li><b>The shopper</b> sees “Ordering is closed right now. You can still browse.”</li>
+              <li><b>At checkout:</b> “Ordering is closed right now, so we can’t place your order. Your cart is saved.”</li>
+              <li><b>Staff accepting an order:</b> “A regulatory closure is in effect. Orders can’t be accepted until the store reopens.”</li>
+              <li><b>Staff dispatching:</b> “A regulatory closure is in effect. Nothing can leave the store until it reopens.”</li>
+            </ul>
+            <p>Reopening after a regulatory closure takes two people with permission to do it. The same pattern holds a listing back from publishing until it has lab evidence and a price. The closure is a rule the store configures, not a statement of law, and Green Loom doesn’t promise legal compliance. Two gaps remain: a flag written on each fulfilment is never shown, and a scheduled closure has no timer yet.</p>
+
+            <p>A refusal at checkout travels the same way. When checkout turns an address away for being outside the delivery zone, staff see the exact words the shopper was shown, and the cart is kept for the next try.</p>
+            <figure class="figure breakout">
+              <picture class="ui-crop" style="--ar: 2.03; --x: .24; --y: .03; --w: .735; --h: .58; --ar-p: .71; --px: 0; --py: .077; --pw: 1; --ph: .65"><source media="(max-width: 600px)" srcset="/assets/img/green-loom/ui-unfinished-checkouts-phone.webp" width="780" height="1688"><img src="/assets/img/green-loom/ui-unfinished-checkouts.webp" width="2880" height="1800" loading="lazy" alt="Unfinished checkouts in Green Loom: Maya Rivera, last tried Friday, 3 tries. A banner reads: What checkout told them: That ZIP code is outside this Store’s delivery area. Below the cart: Their cart is kept. When they try again and the order goes in, it leaves this list on its own."></picture>
+              <figcaption>Orders → Unfinished checkouts. Real Green Loom screen, rendered from the app’s sample data; store name changed.</figcaption>
+            </figure>
+            <p>Status works the same way: it is derived from data the system holds, such as the lab record, the store’s hours and holds on a lot, and never typed in as a claim.</p>
           </div>
         </section>
 
-        <section class="chapter" aria-labelledby="next">
-          <p class="label">What’s next</p>
+        <section class="chapter" aria-labelledby="modular">
+          <p class="label">04 · Together, without being all-in-one</p>
           <div>
-            <h2 id="next">Other operators, and a public beta.</h2>
-            <p>So far Green Loom runs one operator’s five stores. We’ve demoed it to other operators, and a public beta is scheduled. I’m leading new feature development while my co-founder keeps running her dispensary on it.</p>
+            <h2 id="modular">Together, without being all-in-one.</h2>
+            <p>Retailers are pushed to choose between separate specialist tools and one platform that does everything. We wanted a third option: capabilities a store could adopt one at a time, all sharing the same understanding of the business.</p>
+            <p>Today Green Loom is one product in one codebase, and it has no POS or inventory integrations. What “modular” means right now is four seams we built on purpose:</p>
+            <ul>
+              <li><b>A shared object model,</b> so every part of the product names things the same way.</li>
+              <li><b>A shared design system,</b> envy, used by both the staff and the shopper screens.</li>
+              <li><b>Capability-based permissions:</b> Owner, Manager and Crew roles, and specific capabilities such as reopening after a closure.</li>
+              <li><b>Vendor-adapter seams</b> for age verification, reading lab reports and importing delivery zones. Each one runs on a test adapter or offline data today.</li>
+            </ul>
+            <p>The longer plan is a family of nine modules: Storefront, Studio, Rules, Connect, Flow, Dispatch, Staff, Audit and Insights. That is direction, not built. The storefront, the dispatch board and staff roles exist; the others are deferred or don’t exist yet.</p>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="envy">
+          <p class="label">05 · Same thing, different needs</p>
+          <div>
+            <h2 id="envy">Same thing, different needs.</h2>
+            <p>A shopper browsing a product and a packer counting it need different things from related records. A component library can make their screens look consistent, but looking consistent doesn’t keep the meaning straight.</p>
+            <p>So in envy, a component is registered against an object. Each entry says which object it represents, which related objects it reads through, its context, and which attributes and actions it uses. A test checks every entry against the object library’s graph and fails if one asks for something that doesn’t exist.</p>
+            <figure class="figure breakout">
+              <div data-stage="gl-chain" class="stage-slot"></div>
+              <figcaption>Object → registry → component: an inventory record’s on-hand quantity, from its definition to the stock row staff use.</figcaption>
+            </figure>
+            <p>The staff stock row reads an inventory record through its variant, product, location and batch, and its actions include adjusting the on-hand count and quarantining the batch. The shopper’s product tile is a different object, joined to it through the variant. They are related, not the same thing, and the registry keeps that visible.</p>
+            <p><a href="/work/shapes.html">Shapes</a> generalises this idea into a shared design environment.</p>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="order">
+          <p class="label">06 · All of that, just to place an order</p>
+          <div>
+            <h2 id="order">All of that, just to place an order.</h2>
+            <p>The point of the model, the rules and the registry is that an ordinary task should feel ordinary. Here is one order, start to finish:</p>
+            <figure class="figure breakout">
+              <div data-stage="gl-order" class="stage-slot"></div>
+              <figcaption>One order through five scenes. Sample data and a fictional store.</figcaption>
+            </figure>
+            <ol>
+              <li><b>Create the record.</b> Staff build the product from its files in nine visible steps. In this build those steps run on sample output, not a live model.</li>
+              <li><b>Publish the listing.</b> The listing goes live only with lab evidence and a price, and the shopper sees it in the storefront.</li>
+              <li><b>Check eligibility.</b> Checkout refuses a closed store, a paused method or an address outside the delivery zone, and says what to do instead. The age check runs on a test adapter here; real age verification isn’t connected yet.</li>
+              <li><b>Manage the order.</b> It lands on the four-lane dispatch board shown at the top of this page, where staff accept it, pack it and send it.</li>
+              <li><b>Hand it over.</b> “Check the buyer’s ID and age before handing this over, then confirm it.” Payment happens at handoff, and the order’s timeline keeps the history.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="chapter" aria-labelledby="built">
+          <p class="label">What is built, what is next</p>
+          <div>
+            <h2 id="built">What is built, what is next.</h2>
+            <p>The current version took about three weeks, from 5 to 28 November, after a design dash in August and a 139-commit prototype. In this build:</p>
+            <ul>
+              <li><b>Built:</b> the shopper storefront with cart, four-stage checkout and order tracking; the catalog with its lab-result gate; orders and the four-lane dispatch board; staff accounts and roles; closures and pauses; envy; and the object library.</li>
+              <li><b>Not connected yet:</b> real age verification, card payments, and any POS or inventory system. The AI steps and lab-report reader run on sample output.</li>
+              <li><b>Deferred:</b> a standalone rules engine, Law Hub, Studio, Connect, Insights and an audit page. The audit data is recorded, but there is no screen for it.</li>
+            </ul>
+            <p>So far there is one operator, and the model’s foundational decisions were made around her way of working. The next step is to test those decisions with other retailers.</p>
           </div>
         </section>
 
         <div class="reflection">
-          <p class="eyebrow">Looking ahead</p>
-          <p>I committed to the object model’s foundational decisions on one operator’s way of working. The public beta is where other retailers will test them.</p>
+          <p class="eyebrow">What I learned</p>
+          <p>All of that work, just to make an ordinary task feel ordinary. The decisions that mattered most didn’t start with screens. They started with what things are, and which rules apply to them.</p>
         </div>
 
         <a class="next-case" href="/work/shapes.html">
@@ -177,6 +229,6 @@
       <p class="fine"><span>© 2026 Aaron Benjamin</span><a href="/">Back to all work</a></p>
     </div>
   </footer>
-  <script type="module" src="/assets/stage/mount-DswdPXo4.js"></script>
+  <script type="module" src="/assets/stage/mount-Ce9Ry_n9.js"></script>
 </body>
 </html>

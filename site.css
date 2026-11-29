@@ -139,7 +139,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .case-hero .deck-link + .side-note { margin: 28px 0 0 10px; vertical-align: middle; }
 
 .hero-stage { margin-block: 8px clamp(48px, 7vw, 80px); }
-.stage-slot { min-height: 200px; }
+.stage-slot { min-height: 200px; max-width: 100%; min-width: 0; overflow-x: clip; }
 .stage-slot:empty { aspect-ratio: 2 / 1; background: var(--paper-2); border-radius: 14px; }
 
 .snapshot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; border-block: 1px solid var(--rule); padding-block: 28px; margin-bottom: clamp(48px, 7vw, 88px); }
@@ -279,3 +279,16 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .pair img { border-radius: 10px; box-shadow: 0 0 0 1px var(--rule); }
 @media (max-width: 860px) { .pair { grid-template-columns: 1fr; } }
+
+/* Homepage: pull the first case image into the first viewport on a laptop (headline and logo strip unchanged). */
+.intro + .logos + #work { padding-top: clamp(24px, 2.4vw, 36px); }
+.intro + .logos + #work .section-head { margin-bottom: clamp(20px, 1.8vw, 28px); }
+.intro + .logos + #work .section-head h2 { flex: none; }
+.intro + .logos + #work .section-head p { max-width: 80ch; }
+@media (min-width: 900px) {
+  .intro { padding-block: clamp(28px, 2.4vw, 36px) clamp(20px, 1.8vw, 28px); }
+  .intro h1 { max-width: 24ch; }
+  .intro-lede { max-width: 84ch; margin-top: 24px; }
+  .intro-meta { margin-top: 20px; }
+  .logos ul { padding-block: 16px; }
+}

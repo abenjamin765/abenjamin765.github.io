@@ -57,6 +57,7 @@
 .d-reset { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
 .stage .dial-cap { display: grid; gap: calc(.4 * var(--u)); text-align: center; font-size: var(--t-body); line-height: 1.35; color: var(--ink-2); }
 .dial-cap b { font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.dial-cap span { max-width: 22ch; }
 .dial--build .dial-cap b { color: var(--ink); }
 
 /* 7 · Both sides of a full orbit: the demo (your list) beside a drawn orbit (everyone else's feeds). */
@@ -94,29 +95,10 @@
 .stage .lines li { display: grid; align-content: start; gap: calc(.6 * var(--u)); padding: calc(1.4 * var(--u)) calc(1.6 * var(--u)) calc(1.6 * var(--u)); border-radius: calc(1 * var(--u)); background: #fff; box-shadow: 0 0 4px rgba(0, 0, 0, .08); font-family: var(--or-sys); font-size: var(--t-lede); line-height: 1.3; color: #333; }
 .lines b { font-family: var(--sans); font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
-/* 11 · A specimen of the visual language: the gradient with the wordmark, the two signals as real Orbit
    buttons, the sent-message purple and the type. */
-.spec { --d: 140ms; margin: 0; align-self: center; display: grid; gap: calc(2.4 * var(--u)); padding: calc(2.6 * var(--u)); border-radius: calc(1.6 * var(--u)); box-shadow: inset 0 0 0 1px var(--rule); }
-.spec-grad { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; height: calc(11 * var(--u)); padding: calc(1.2 * var(--u)) calc(1.6 * var(--u)); box-sizing: border-box; border-radius: calc(1 * var(--u)); background: var(--or-grad); }
-.spec-grad::before { content: "orbit"; position: absolute; left: 50%; top: 42%; translate: -50% -50%; font-family: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight: 900; letter-spacing: -0.035em; font-size: calc(5 * var(--u)); line-height: 1; color: #fff; }
-.spec-grad span { font-size: var(--t-small); font-weight: 600; color: #fff; }
-.spec-grad span:nth-child(2) { text-align: center; } .spec-grad span:nth-child(3) { text-align: right; }
-.spec-row { display: grid; grid-template-columns: 1fr 1fr; gap: calc(2.4 * var(--u)); }
-.spec-cell { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: calc(.8 * var(--u)) calc(1 * var(--u)); }
-.stage .spec-cap { flex-basis: 100%; display: grid; gap: calc(.2 * var(--u)); margin-top: calc(.4 * var(--u)); font-size: var(--t-small); line-height: 1.35; color: var(--ink-2); }
-.spec-cap b { font-size: var(--t-body); font-weight: 600; color: var(--ink); }
-.ob { display: inline-flex; align-items: center; justify-content: center; height: calc(4.2 * var(--u)); padding: 0 calc(2 * var(--u)); box-sizing: border-box; border-radius: calc(1 * var(--u)); font-family: var(--or-sys); font-size: calc(1.5 * var(--u)); font-weight: 600; white-space: nowrap; }
-.ob--yellow { background: var(--or-yellow); color: #3a2a06; }
-.ob--red { padding: 0 calc(.6 * var(--u)); color: var(--or-red); }
-.ob--line { background: #fff; box-shadow: inset 0 0 0 1px #e4e4e7; color: var(--or-red); }
-.ob--sm { height: calc(3.2 * var(--u)); padding: 0 calc(1.2 * var(--u)); border-radius: calc(.4 * var(--u)); font-size: calc(1.25 * var(--u)); }
-.ob--red.ob--sm { padding: 0 calc(.6 * var(--u)); }
-.ob-bubble { padding: calc(.9 * var(--u)) calc(1.8 * var(--u)); border-radius: calc(1 * var(--u)); background: linear-gradient(135deg, #c084fc 0%, #a855f7 100%); color: #fff; font-family: var(--or-sys); font-size: calc(1.5 * var(--u)); line-height: 1.3; }
-.spec-sys { font-family: var(--or-sys); font-size: calc(1.7 * var(--u)); font-weight: 600; color: #333; }
 
 /* 11 · A wider copy column, so the headline sets in three lines. */
 #screens .copy { grid-column: 8 / -1; }
-#screens .spec { grid-column: 1 / 8; }
 
 /* 12 · Options: two rows of a dropped recommendation and the choice; a wider copy column for the headline. */
 .c-gallery .gallery--cards { align-self: center; }
@@ -132,7 +114,6 @@
 .keeps span:not(.keeps-lab) { padding: calc(.5 * var(--u)) calc(1.2 * var(--u)); border-radius: 99px; box-shadow: inset 0 0 0 1px var(--rule); font-size: var(--t-small); color: var(--ink-2); }
 
 /* Motion for this deck's pieces, in reading order. */
-.stage :is(.prfaq, .prfaq-list li, .rules li, .dial-cap, .pair-side, .guide, .lines li, .spec > *, .keeps) {
   transition: opacity 500ms var(--ease) var(--d, 0ms), transform 600ms var(--ease) var(--d, 0ms);
   .deck-ready .slide:not(.is-in) & { opacity: 0; transform: translateY(var(--rise, 8px)); }
 }
@@ -152,7 +133,6 @@
 .stage .pair-side:first-child { --d: 160ms; --rise: 16px; } .stage .pair-side.orbitfig { --d: 420ms; --rise: 0px; }
 .stage .guide { --d: 160ms; --rise: 16px; }
 .stage .lines li { --d: calc(520ms + var(--i, 0) * 160ms); }
-.stage .spec > * { --rise: 10px; } .stage .spec > :nth-child(1) { --d: 160ms; } .stage .spec > :nth-child(2) { --d: 420ms; } .stage .spec > :nth-child(3) { --d: 620ms; }
 .stage .keeps { --d: 1500ms; }
 @media (prefers-reduced-motion: reduce) {
   .tok-clock i { animation: none; }
@@ -201,16 +181,6 @@
   .stage .lines li { padding: 2.4cqw 2.8cqw 2.8cqw; border-radius: 2cqw; font-size: var(--t-small); gap: 1cqw; }
   .lines b { font-size: 2.6cqw; }
 
-  .spec { padding: 4cqw; gap: 4cqw; }
-  .spec-grad { height: 22cqw; padding: 2.4cqw 3cqw; }
-  .spec-grad::before { font-size: 10cqw; }
-  .spec-row { gap: 4cqw; }
-  .ob { height: 8cqw; padding: 0 3.4cqw; font-size: 3.4cqw; border-radius: 2cqw; }
-  .ob--sm { height: 6.6cqw; padding: 0 2.4cqw; font-size: 2.9cqw; border-radius: 1cqw; }
-  .ob--red, .ob--red.ob--sm { padding: 0 1cqw; }
-  .ob-bubble { font-size: 3.4cqw; padding: 2cqw 3.6cqw; border-radius: 2cqw; }
-  .spec-sys { font-size: 3.6cqw; }
-  .spec-cap b { font-size: var(--t-small); }
   #screens .note { display: none; }
 
   #options .lede { display: none; }  /* the headline carries it; the cards need the room */
@@ -220,4 +190,61 @@
 
   #beta .seq { grid-template-columns: 0 minmax(0, 1fr); column-gap: 0; }  /* no app brackets here, so no bracket column */
   #beta .keeps { display: none; }  /* supplementary; the flow already ends on the rewrite */
+}
+
+/* S-OR-12 · Options: card outlines and copy are there at once; only the two stamp pairs land, done by ~1.4s. */
+.deck-ready #options.slide:not(.is-in) .pat { opacity: 1; transform: none; }
+#options .pat { --d: 0ms; --from: 1; --rise: 0px; }
+#options .pat:nth-child(1), #options .pat:nth-child(2) { --t: 200ms; }
+#options .pat:nth-child(3), #options .pat:nth-child(4) { --t: 800ms; }
+#options .pat-card { --dim: 0ms; }
+#options .stamp { transition: opacity 120ms ease calc(var(--t) + 100ms), scale 260ms var(--ease) calc(var(--t) + 100ms); }
+.slide.is-in#options .gallery--cards .pat:not(.is-chosen) .pat-card { opacity: .82; }
+@media (prefers-reduced-motion: reduce) {
+  .deck-ready #options.slide .stamp { opacity: 1 !important; scale: 1 !important; transition: none !important; }
+  #options .pat-card { transition: none !important; }
+}
+
+/* 11 · Anatomy of a card: one Discover card on the feed gradient, three numbered pins, three notes. */
+.anat { margin: 0; align-self: center; display: grid; grid-template-columns: calc(25 * var(--u)) minmax(0, 1fr); align-items: center; gap: calc(3.4 * var(--u)); }
+.anat-feed { padding: calc(2.6 * var(--u)); border-radius: var(--radius); background: linear-gradient(168deg, #22bbe9 0%, #ae7bec 50%, #f35263 100%); }
+.anat-card { position: relative; border-radius: calc(1.2 * var(--u)); background: #fff; overflow: visible; font-family: var(--or-sys, system-ui); color: #333; box-shadow: 0 0 4px rgba(0,0,0,.08); }
+.ac-head { display: flex; justify-content: space-between; align-items: flex-start; padding: calc(1.4 * var(--u)) calc(1.8 * var(--u)) calc(1.2 * var(--u)); }
+.ac-head div { display: grid; gap: calc(.2 * var(--u)); }
+.stage .ac-head b { font-size: var(--t-body); font-weight: 600; line-height: 1.2; }
+.stage .ac-head span { font-size: var(--t-small); line-height: 1.2; color: #666; }
+.stage .ac-head em { font-style: normal; font-size: var(--t-body); line-height: 1.2; }
+.ac-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.stage .ac-bio { padding: calc(1.2 * var(--u)) calc(1.8 * var(--u)) 0; font-size: var(--t-small); font-style: italic; line-height: 1.3; color: #666; }
+.ac-act { display: flex; align-items: center; gap: calc(.6 * var(--u)); padding: calc(1.2 * var(--u)) calc(1.4 * var(--u)) calc(1.4 * var(--u)) calc(1 * var(--u)); }
+.stage .ac-hide { padding: 0 calc(.8 * var(--u)); font-size: var(--t-small); color: var(--or-red, #f35263); }
+.stage .ac-btn { flex: 1; display: grid; place-items: center; height: calc(3.6 * var(--u)); border-radius: calc(.8 * var(--u)); background: #333; color: #fff; font-size: var(--t-small); font-weight: 600; }
+/* Pins and note numbers share one look so the eye can pair them. */
+.ac-pin, .anat-notes li::before { display: grid; place-items: center; width: calc(2.6 * var(--u)); height: calc(2.6 * var(--u)); border-radius: 50%; background: var(--accent); color: #fff; font-size: var(--t-small); font-weight: 700; font-style: normal; line-height: 1; box-shadow: 0 0 0 calc(.35 * var(--u)) #fff; }
+.ac-pin { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; }
+.anat-notes { display: grid; gap: calc(2.4 * var(--u)); counter-reset: n; }
+.stage .anat-notes li { counter-increment: n; position: relative; padding-left: calc(4 * var(--u)); font-size: var(--t-body); line-height: 1.4; color: var(--ink-2); }
+.anat-notes li::before { content: counter(n); position: absolute; left: 0; top: 0; box-shadow: none; }
+.anat-notes b { display: block; margin-bottom: calc(.3 * var(--u)); font-size: var(--t-lede); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); }
+/* Motion: the card lands, then each pin pops with its note. */
+.stage .anat-card { --d: 160ms; --rise: 16px; }
+.stage .anat-notes li { --d: calc(700ms + var(--n) * 380ms); --rise: 8px; }
+.ac-pin { transition: opacity 300ms ease calc(600ms + var(--n) * 380ms), scale 450ms var(--ease) calc(600ms + var(--n) * 380ms); }
+.deck-ready .slide:not(.is-in) .ac-pin { opacity: 0; scale: .4; }
+@media (prefers-reduced-motion: reduce) {
+  .ac-pin { transition-delay: 0ms !important; }
+  .deck-ready .slide .ac-pin { opacity: 1 !important; scale: 1 !important; }
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  .anat { grid-template-columns: minmax(0, 1fr); gap: 5cqw; }
+  #screens .lede { display: none; }  /* the pins and notes carry it on the phone frame */
+  .anat-feed { justify-self: center; width: 64cqw; padding: 3.4cqw; border-radius: 4cqw; }
+  .ac-photo { aspect-ratio: 4 / 3; object-position: 50% 30%; }
+  .anat-card { border-radius: 2.4cqw; }
+  .ac-head { padding: 2.4cqw 4.4cqw 2cqw; } .stage .ac-bio { padding: 2cqw 4.4cqw 0; } .ac-act { padding: 2cqw 2.4cqw 2.4cqw 1.6cqw; }
+  .stage .ac-btn { height: 7cqw; border-radius: 1.6cqw; }
+  .ac-pin, .anat-notes li::before { width: 5.6cqw; height: 5.6cqw; }
+  .anat-notes { gap: 3.4cqw; }
+  .stage .anat-notes li { padding-left: 9cqw; font-size: var(--t-small); }
+  .anat-notes b { font-size: var(--t-body); }
 }
