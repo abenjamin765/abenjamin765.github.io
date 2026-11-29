@@ -1,3 +1,4 @@
+import { Leaf } from 'lucide-react'
 import { Connector, Stage, type Act } from '../../../kit'
 import '../gl-hero/shared.css'
 import './anatomy.css'
@@ -40,7 +41,7 @@ export default function GlAnatomy() {
             {c && <div className="ga-grid">{[...LEFT, ...RIGHT].map((x, i) => <Card key={x.id} x={x} on={s.open} i={i} />)}</div>}
             {!c && <div className="ga-col ga-col--l">{LEFT.map((x, i) => <Card key={x.id} x={x} on={s.open} i={i} />)}</div>}
             <div className="ga-tile" data-target="tile">
-              <div className="ga-photo" />
+              <div className="ga-photo"><Leaf aria-hidden /></div>
               <div className="ga-ttext"><b>Coastal Haze</b><span>3.5 g · $32</span><span className="gl-btn">Add to cart</span></div>
             </div>
             {!c && <div className="ga-col ga-col--r">{RIGHT.map((x, i) => <Card key={x.id} x={x} on={s.open} i={i + 3} />)}</div>}

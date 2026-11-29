@@ -20,7 +20,8 @@ async function script(a: Act<S>) {
   for (let i = 1; i <= NAME.length; i++) { a.put({ typed: i }); await a.wait(55) }
   await a.wait(300)
   a.mark('close')
-  await a.click({ at: 'close', x: 0.5, y: 0.55 })
+  await a.click({ at: 'close', x: 0.3, y: 0.55 })
+  await a.wait(320)
   a.put({ closed: true })
   await a.wait(350)
   for (const n of [1, 2, 3, 4]) { a.put({ reached: n }); await a.wait(420) }

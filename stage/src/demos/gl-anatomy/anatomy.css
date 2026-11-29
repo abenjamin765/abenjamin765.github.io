@@ -1,6 +1,7 @@
 .ga .ss-stage { overflow: hidden; background: transparent; }
 .ga-tile { position: absolute; left: 340px; top: 60px; width: 280px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(28,36,32,.08), 0 16px 40px rgba(28,36,32,.12); }
-.ga-photo { height: 200px; background: radial-gradient(circle at 50% 52%, #9bbf8a 0 20%, #6f9a62 21% 28%, transparent 29%), linear-gradient(160deg, #e8efe6, #d4e2d2); }
+.ga-photo { height: 200px; display: grid; place-items: center; background: radial-gradient(circle at 50% 52%, #9bbf8a 0 20%, #6f9a62 21% 28%, transparent 29%), linear-gradient(160deg, #e8efe6, #d4e2d2); }
+.ga-photo svg { width: 32px; height: 32px; color: rgba(255,255,255,.88); stroke-width: 1.7; }
 .ga-ttext { display: grid; gap: 6px; padding: 16px 18px 18px; }
 .ga-ttext b { font-size: 20px; } .ga-ttext span:not(.gl-btn) { color: var(--gl-mute); font-size: 15px; }
 .ga-ttext .gl-btn { width: fit-content; margin-top: 6px; }

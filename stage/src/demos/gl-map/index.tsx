@@ -8,7 +8,7 @@ import './map.css'
 // boundaries). A synthesis, not a compliance checklist: the page says so.
 
 type S = { n: number }
-async function script(a: Act<S>) { for (const n of [1, 2, 3, 4]) { await a.wait(n === 1 ? 900 : 1100); await a.set({ n }) } }
+async function script(a: Act<S>) { for (const n of [1, 2, 3, 4]) { await a.wait(n === 1 ? 300 : 500); await a.set({ n }) } }
 
 const OPEN = [['Licensing', 150, 90], ['Regulations', 90, 200], ['Suppliers', 120, 320], ['Choosing systems', 230, 410]] as const
 const RUN = [['Product information', 770, 64], ['Inventory', 800, 150], ['Payments', 840, 240], ['Age verification', 780, 330], ['Staff', 680, 410], ['Delivery', 500, 400], ['Reporting', 570, 104]] as const
@@ -37,8 +37,8 @@ export default function GlMap() {
           <span className="gm-core gm-abs" style={{ left: C[0], top: C[1] }}>I want to open a store.</span>
           <span className="gm-lab gm-abs" data-on={s.n >= 2 || undefined} style={{ left: 120, top: 30 }}>Opening</span>
           <span className="gm-lab gm-abs" data-on={s.n >= 3 || undefined} style={{ left: 760, top: 24 }}>Operating</span>
-          {OPEN.map(([t, x, y], i) => <span key={t} className="gm-n gm-abs" data-on={s.n >= 2 || undefined} style={{ left: x, top: y, transitionDelay: `${i * 90}ms` }}>{t}</span>)}
-          {RUN.map(([t, x, y], i) => <span key={t} className="gm-n gm-abs gm-n--run" data-on={s.n >= 3 || undefined} style={{ left: x, top: y, transitionDelay: `${i * 70}ms` }}>{t}</span>)}
+          {OPEN.map(([t, x, y], i) => <span key={t} className="gm-n gm-abs" data-on={s.n >= 2 || undefined} style={{ left: x, top: y, transitionDelay: `${i * 40}ms` }}>{t}</span>)}
+          {RUN.map(([t, x, y], i) => <span key={t} className="gm-n gm-abs gm-n--run" data-on={s.n >= 3 || undefined} style={{ left: x, top: y, transitionDelay: `${i * 30}ms` }}>{t}</span>)}
         </>
       )}
     </Stage>
