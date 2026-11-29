@@ -20,7 +20,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Stage public files
-        run: rsync -a --exclude '/.git*' --exclude /archive --exclude /stage --exclude /portfolio-next --exclude node_modules --exclude /.agents --exclude /.claude --exclude '*.md' ./ _site/ && touch _site/.nojekyll
+        # newsite/img and newsite/assets are still referenced by the current case pages and the
+        # homepage's logo strip; newsite/'s five single-line *.html files are intentional
+        # redirect stubs (kept). The rest of newsite/ is the pre-redesign site (its own
+        # index/work/case pages, CSS and JS) and docs/ is internal critique, audit and
+        # planning material -- neither is linked from the current site, so neither should be
+        # publicly reachable just because it's in the repo.
+        run: |
+          rsync -a \
+            --exclude '/.git*' --exclude /archive --exclude /stage --exclude /portfolio-next \
+            --exclude node_modules --exclude /.agents --exclude /.claude --exclude '*.md' \
+            --exclude /docs \
+            --exclude /newsite/index.html --exclude /newsite/work.html \
+            --exclude /newsite/design-dash.html --exclude /newsite/classroom-assignment-management.html \
+            --exclude /newsite/many-hats.html --exclude /newsite/price-adjustments.html \
+            --exclude /newsite/shapes.html \
+            --exclude /newsite/case-study.css --exclude /newsite/narrative.css \
+            --exclude /newsite/shapes.css --exclude /newsite/style.css \
+            --exclude /newsite/journey.js --exclude /newsite/process-captions.js \
+            --exclude /newsite/storytelling.js --exclude /newsite/work-showcase.js \
+            --exclude /newsite/prototypes --exclude /newsite/research \
+            ./ _site/ && touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
