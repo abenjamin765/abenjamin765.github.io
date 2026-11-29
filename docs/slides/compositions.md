@@ -51,6 +51,8 @@ Vary compositions by content. Don't let two neighbouring slides share one unless
 
 **Colour.** Ink, ink-2, muted and rule from the site; the accent blue for "chosen"/links. Product colour only in product context (Home Depot orange `#c2410c`/`#9a3412`, tint `#fdeee3`). Run `node <dataviz skill>/scripts/validate_palette.js` for any chart palette, and label every series in text.
 
+**Pitfalls.** `site.css` defines a global `.pair` grid (don't reuse the class name in a deck). `.stage ul, .stage ol { padding: 0 }` wipes padding on any list styled as a panel; set padding on a wrapper or with a more specific selector. `clip-path` reveals need an explicit end state (`inset(0 0 0 0)`), because `inset()` can't animate to `none`.
+
 **Text.** Every text element needs a type token (`--t-*`). Bare spans inherit the page's 17px and won't scale with the stage.
 
 **Imagery.** Product behaviour (demos, redrawn mockups) and the house cartoon set. No new illustration styles, no painted composites with baked-in lettering (creative audit).
@@ -65,11 +67,12 @@ Vary compositions by content. Don't let two neighbouring slides share one unless
 | az-hero | 960×480 | 358×470 (640) | in-duplicate | 700×300 | 342×300 (560) |
 | az-tone, az-prevent | 700×300 | 342×300 (480) | in-trial | 700×300 | 342×300 (560) |
 | az-coverage, az-odr | 340×300 | 342×300 (480) | in-update, in-message | 340×300 | 342×300 (480) |
-| cp-hero | 960×480 | 358×470 (640) | many-hats | 960×480 | 358×600 (600) |
+| cp-hero | 960×480 | 358×470 (640) | many-hats | 960×480 | 358×540 (600) |
 | cp-email, cp-pilot | 700×300 | 342×300 (480) | mh-layers, mh-objects | 700×300 | 342×300 (560) |
 | cp-method, cp-notify | 340×300 | 342×300 (480) | mh-approval, mh-critic | 340×300 | 342×300 (400) |
-| gl-hero | 960×480 | 358×596 (640) | or-hero | 960×480 | 358×? (640) |
-| gl-board, gl-gate | 700×300 | 342×300 (600) | or-midnight, or-endchat | 700×300 | 342×300 (560) |
+| gl-hero | 960×480 | 358×616 (640) | or-hero | 960×480 | 358×? (640) |
+| gl-board | 700×300 | 342×300 (600) | or-midnight, or-endchat | 700×300 | 342×300 (560) |
+| gl-gate | 700×300 | 342×362 (600) | | | |
 | gl-axes, gl-pricebook | 340×300 | 342×300 (300) | or-five, or-invite | 340×300 | 342×300 (480) |
 | hd-anchor | 700×330 | 342×480 (560) | price-markdown | 960×480 | 358×470 (640) |
 | hd-reversible | 700×300 | 342×330 (560) | ra-urgency | 700×440 | 342×440 (600) |

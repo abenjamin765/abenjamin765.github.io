@@ -117,3 +117,7 @@ Starting points only; each is revisited in its outline and critique.
 - **Repetition across decks:** the composition catalog keeps the nine decks from feeling like one template. Vary the layout by content, not by habit.
 - **Interactive slides (Classroom):** keyboard capture and focus handling need their own tests.
 - **Cache:** bump the `?v=` tokens and the stage build whenever shared files change.
+
+## Status (2026-11-28)
+
+All ten decks are built. Price, Curbside, Classroom and A-to-Z were built and reviewed with Aaron directly; Indeed, Many Hats, Orbit, Home Depot leadership, Green Loom and Shapes were built by six parallel agents (one git worktree each, the brief in `AGENT-BRIEF.md`), then merged, rebuilt and reviewed by the coordinator, with one round of fixes sent back where needed (Many Hats layers inset; Shapes cut from 20 to 15 slides with larger text). Shared fixes found by the agents were applied centrally: clip-path wipes, card galleries on phones, `text-wrap: pretty` on ledes, case-page button spacing. "Next case" links chain slideshow to slideshow.

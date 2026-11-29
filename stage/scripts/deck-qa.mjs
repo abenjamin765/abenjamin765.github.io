@@ -9,7 +9,7 @@
 //   · --still renders with reduced motion: demos hold their still frame and entrances show their end state,
 //     so two runs are comparable; --compare <dir> then diffs each slide against an earlier --still run
 // Exits 1 if anything failed. Output defaults to $TMPDIR/deck-qa/<slug>.
-import { mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync } from 'node:fs'
+import { mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { launch } from './browser.mjs'
@@ -28,6 +28,8 @@ const out = resolve(opt('out', join(tmpdir(), 'deck-qa', slug + (still ? '-still
 const compare = opt('compare')
 const url = `${base}/work/slides/${slug}.html`
 mkdirSync(out, { recursive: true })
+// A fresh run: clear earlier screenshots so contact sheets never mix runs
+for (const f of readdirSync(out)) if (/\.jpg$/.test(f)) rmSync(join(out, f))
 
 const problems = []
 const browser = await launch()

@@ -134,6 +134,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .deck-link:hover span { transform: translateX(3px); }
 }
 .case-hero .side-note { display: inline-block; margin-top: 20px; font-size: 14px; color: var(--muted); border: 1px solid var(--rule); border-radius: 99px; padding: 3px 12px; }
+/* Beside the slideshow button: same top edge, centred on one line, a 10px gap. */
+.case-hero .deck-link { vertical-align: middle; }
+.case-hero .deck-link + .side-note { margin: 28px 0 0 10px; vertical-align: middle; }
 
 .hero-stage { margin-block: 8px clamp(48px, 7vw, 80px); }
 .stage-slot { min-height: 200px; }
