@@ -25,7 +25,7 @@
    ux-meow.png has an opaque grey-to-white gradient baked in, so it's framed like a capture rather than set on white.
    Cropped to the drawing (x 330–1300, y 110–1010 of 1600×1066) as a background, so nothing hidden pokes past the stage. */
 .cat { box-sizing: border-box; aspect-ratio: 970 / 900; height: calc(42 * var(--u)); width: auto; max-width: 100%; max-height: none; outline: 1px solid var(--rule); outline-offset: -1px;
-  background: #fff url(/newsite/img/story/responsive/ux-meow.png-1600.webp) no-repeat 52.38% 66.2% / 164.95% auto; }
+  background: #fff url(/assets/img/story/responsive/ux-meow.png-1600.webp) no-repeat 52.38% 66.2% / 164.95% auto; }
 
 /* ---------- The first cohort: three unit rows (no mapping of people into teams; the case gives only the totals) ---------- */
 .cohort { --d: 160ms; margin: 0; align-self: center; display: grid; gap: calc(3.2 * var(--u)); }
