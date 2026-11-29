@@ -60,25 +60,6 @@
 .dial-cap span { max-width: 22ch; }
 .dial--build .dial-cap b { color: var(--ink); }
 
-/* 7 · Both sides of a full orbit: the demo (your list) beside a drawn orbit (everyone else's feeds). */
-.pair { --hd: calc(27 * var(--u)); display: grid; grid-template-columns: calc(var(--hd) * 1.133) minmax(0, 1fr); gap: calc(4 * var(--u)); align-items: start; align-self: center; }
-.pair-side { display: grid; gap: calc(1.2 * var(--u)); margin: 0; min-width: 0; }
-.stage .pair-cap { font-size: var(--t-small); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.pair .demo { --hb: var(--hd); justify-self: start; }
-.orbitfig .dg { width: auto; height: var(--hd); max-width: 100%; justify-self: start; }
-.orbitfig { --d: 420ms; }
-.o-ring { fill: none; stroke: #d4d4d8; stroke-width: 2; }
-.o-you { fill: var(--ink); }
-.dg .o-you-t { fill: #fff; font-size: 16px; }
-.o-slot { fill: url(#of-sil); stroke: #fff; stroke-width: 3; }
-.o-slot--p { fill: url(#of-sil-p); }  /* each drawing uses its own gradients: a hidden SVG's defs don't paint */
-.o-x { fill: none; stroke: var(--or-red); stroke-width: 3.5; stroke-linecap: round; }
-.o-feed { fill: url(#of-feed); }
-.o-feed--p { fill: url(#of-feed-p); }
-.o-card { fill: #fff; }
-.o-gap { fill: rgba(255, 255, 255, .16); stroke: #fff; stroke-width: 1.5; stroke-dasharray: 4 3; }
-.dg .o-gap-t { fill: #fff; font-size: 13px; }
-.dg .o-lab { font-size: 15px; }
 
 /* 10 · The voice guide beside the quieter lines it led to in the app (white cards on the feed gradient). */
 #voice .copy { grid-column: 1 / 8; }
@@ -130,7 +111,6 @@
 .tok-slots i:nth-child(4) { --f: 1260ms; } .tok-slots i:nth-child(5) { --f: 1380ms; }
 .stage .dial-cap { --rise: 0px; } .stage .dial:first-child .dial-cap { --d: 700ms; } .stage .dial--build .dial-cap { --d: 1600ms; }
 .dial--build { --d: 160ms; }
-.stage .pair-side:first-child { --d: 160ms; --rise: 16px; } .stage .pair-side.orbitfig { --d: 420ms; --rise: 0px; }
 .stage .guide { --d: 160ms; --rise: 16px; }
 .stage .lines li { --d: calc(520ms + var(--i, 0) * 160ms); }
 .stage .keeps { --d: 1500ms; }
@@ -165,11 +145,6 @@
   .stage .dial-cap { font-size: var(--t-small); }
 
   #rules .frame { row-gap: 7cqw; }
-  .pair { --hd: 52cqw; grid-template-columns: minmax(0, 1fr); gap: 5cqw; }
-  .pair .demo { justify-self: stretch; }
-  .orbitfig .dg { width: 100%; height: auto; }
-  .dg .o-lab { font-size: 14px; }
-  #five .lede { display: none; }  /* the two captions and the drawing carry it on the phone */
 
   #voice .lede { display: none; }
   .voice { grid-template-columns: minmax(0, 1fr); gap: 4cqw; }
