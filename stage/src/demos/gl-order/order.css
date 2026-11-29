@@ -20,7 +20,8 @@
 .go-rows > div > span:first-child { color: var(--gl-mute); }
 
 .go-listing { flex-direction: row; gap: 28px; padding: 0; overflow: hidden; }
-.go-photo { width: 46%; background: radial-gradient(circle at 45% 50%, #9bbf8a 0 22%, #6f9a62 23% 30%, transparent 31%), linear-gradient(160deg, #e8efe6, #d4e2d2); }
+.go-photo { width: 46%; display: grid; place-items: center; background: radial-gradient(circle at 45% 50%, #9bbf8a 0 22%, #6f9a62 23% 30%, transparent 31%), linear-gradient(160deg, #e8efe6, #d4e2d2); }
+.go-photo svg { width: 32px; height: 32px; color: rgba(255,255,255,.88); stroke-width: 1.7; transform: translateX(-10%); }
 .go-ptext { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 28px 28px 28px 0; }
 .go .ss-stage .go-price { font-size: 18px; color: var(--gl-ink); }
 .go-ptext .gl-btn { width: fit-content; height: 40px; }
@@ -70,6 +71,7 @@
 .go-line { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px; font-size: 14px; color: var(--gl-mute); }
 .go-line b { color: var(--gl-ink); }
 .go-photo--xs { width: 44px; height: 44px; border-radius: 8px; }
+.go-photo--xs svg { width: 17px; height: 17px; }
 .go-total { display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--gl-line); font-size: 15px; }
 /* board: one card slides lane to lane */
 .go-lanes { position: relative; }

@@ -1,4 +1,4 @@
-import { Check, IdCard, ShieldCheck } from 'lucide-react'
+import { Check, IdCard, Leaf, ShieldCheck } from 'lucide-react'
 import { Stage, type Act } from '../../../kit'
 import '../gl-hero/shared.css'
 import './order.css'
@@ -57,7 +57,7 @@ export default function GlOrder() {
 
             <div className="go-stage">
               <Scene on={s.scene === 0} k="record">
-                <div className="go-photo go-photo--sm" />
+                <div className="go-photo go-photo--sm"><Leaf aria-hidden /></div>
                 <div className="go-col">
                   <p className="go-k">Staff · Catalog · Product</p>
                   <h4>Coastal Haze</h4>
@@ -71,7 +71,7 @@ export default function GlOrder() {
               </Scene>
 
               <Scene on={s.scene === 1} k="listing">
-                <div className="go-photo" />
+                <div className="go-photo"><Leaf aria-hidden /></div>
                 <div className="go-ptext">
                   <p className="go-k">Elm Street</p>
                   <h4>Coastal Haze</h4>
@@ -83,7 +83,7 @@ export default function GlOrder() {
               <Scene on={s.scene === 2} k="checkout">
                 <aside className="go-cart">
                   <p className="go-k">Your cart</p>
-                  <div className="go-line"><div className="go-photo go-photo--xs" /><span><b>Coastal Haze</b><br />3.5 g · 1</span><b>$32</b></div>
+                  <div className="go-line"><div className="go-photo go-photo--xs"><Leaf aria-hidden /></div><span><b>Coastal Haze</b><br />3.5 g · 1</span><b>$32</b></div>
                   <div className="go-total"><span>Total</span><b>$32</b></div>
                 </aside>
                 <p className="go-k">Shopper · Checkout</p>
