@@ -12,24 +12,21 @@ Deck: `/work/slides/orbit.html` (+ `orbit.css`). Source of truth: `/work/orbit.h
 | Central claim | Orbit answered five problems with online dating with four rules (profiles last a day, five people at a time, no names, no swiping). Each rule has a place on the screen. It ran with fewer than 1,000 people in Atlanta, then ended; it showed the product could run, not that the rules make dating better |
 | Evidence | Only the case page: the five problems, the four rules and their details, 140 and 500 characters, 100 miles, the voice-guide lines it quotes, the colours it names, the two choices against the checklist's recommendation, fewer than 1,000 people in Atlanta, June 2025 – March 2026, no numbers on retention, invitations or conversations |
 
-## 2. Argument (14 slides)
+## 2. Argument (11 slides)
 
 | # | Job | Headline | Visual | Composition |
 |---|---|---|---|---|
 | 1 | Orient | A dating app where your profile lasts one day. | `or-hero` (compact: the feed, an invitation typed, the orbit list) | c-title |
 | 2 | Problem | Dating apps reward endless browsing. | Drawn: the press release and FAQ as a document listing its five problems | c-split |
 | 3 | Rules | Four constraints shape the whole product. | Typographic set piece: the four rules large in a 2×2, each with an Orbit token (countdown chip, five slots, codename, invitation) and one line | c-wide (copy row, then the four rules; centred as a group) |
-| 4 | The reset | One midnight for everyone. | Drawn cycle: two 24-hour dials of concentric orbits in the feed's three colours; press release (each person's day starts at sign-up) vs build (every arc ends at local midnight) | c-mirror |
-| 5 | Screen 1 | Your profile lasts until midnight. | `or-midnight` (blue) | c-wide |
-| 6 | Screen 2 | Invite with a message, not a swipe. | `or-invite` (paper); the ranking caveat as a note | c-split |
-| 7 | Screen 3 | Five people, then you’re full. | `or-five` (dark: what you see) beside a drawn orbit ("from the outside": five around you, the invite blocked, you missing from other feeds) | c-wide (pair) |
-| 8 | Screen 4 | Either person can end a chat. | `or-endchat` (sand) | c-side |
-| 9 | Pause | “You’re not a name. You’re a Violet Lizard.” | Statement; the guide's second example line as the lede | dark |
-| 10 | Voice | I wrote a voice guide before the first screen. | Drawn: the guide (three descriptors, four words to avoid, struck) beside the quieter in-app lines on white cards over the feed gradient | c-wide (two panels) |
-| 11 | Craft | A gradient feed, white cards and two signal colors. | Drawn specimen: the gradient's three stops, yellow and red as real Orbit buttons with their moves, the sent-message purple, the serif wordmark vs lowercase system type; the Figma-recreation note | c-mirror |
-| 12 | Options | Two places where I chose against the default. | Stamped cards 2×2: duplicate codenames (Dropped) / unique within 100 miles (Chosen); location optional (Dropped) / required (Chosen) | c-gallery |
-| 13 | Beta | It ran with fewer than 1,000 people in Atlanta, then ended. | Flow: concept documents → design and build with AI coding agents → public beta → beta ended → rewrite (not launched); June 2025 – March 2026 bar; what the rewrite keeps; the no-numbers note | c-stack |
-| 14 | Close | The beta showed that the product could run with real people in one city. It didn’t show whether the five-person limit and the daily reset make dating better. | Links (next: Price adjustments case page) | dark, c-close |
+| 4 | One day | Your profile lasts until midnight. | `or-day`: the four rules as one continuous day on the feed gradient, one clock (local time) and the five orbit slots on screen throughout. 8:48 am an invitation arrives and is accepted; 3:19 pm the orbit fills to five and Discover dims; 9:54 pm a chat is ended; 12:00 am the profile is gone ("a new day. everyone starts fresh."). Only two taps (accept, end chat). The ranking caveat as a note. Replaces the four separate screen slides (C-OR-01 / S2-OR-rule) | c-side |
+| 5 | The reset | Midnight is local. | Drawn cycle: two 24-hour dials of concentric orbits in the feed's three colours; press release (each person's day starts at sign-up) vs build (every arc ends at local midnight) | c-mirror |
+| 6 | Pause | “You’re not a name. You’re a Violet Lizard.” | Statement; the guide's second example line as the lede | dark |
+| 7 | Voice | I wrote a voice guide before the first screen. | Drawn: the guide (three descriptors, four words to avoid, struck) beside the quieter in-app lines on white cards over the feed gradient | c-wide (two panels) |
+| 8 | Craft | A gradient feed, white cards and two signal colors. | Drawn specimen: the gradient's three stops, yellow and red as real Orbit buttons with their moves, the sent-message purple, the serif wordmark vs lowercase system type; the Figma-recreation note | c-mirror |
+| 9 | Options | Two places where I chose against the default. | Stamped cards 2×2: duplicate codenames (Dropped) / unique within 100 miles (Chosen); location optional (Dropped) / required (Chosen) | c-gallery |
+| 10 | Beta | It ran with fewer than 1,000 people in Atlanta, then ended. | Flow: concept documents → design and build with AI coding agents → public beta → beta ended → rewrite (not launched); June 2025 – March 2026 bar; what the rewrite keeps; the no-numbers note | c-stack |
+| 11 | Close | The beta showed that the product could run with real people in one city. It didn’t show whether the five-person limit and the daily reset make dating better. | Links (next: Price adjustments case page) | dark, c-close |
 
 ## 3. Critique passes
 
@@ -40,6 +37,7 @@ Deck: `/work/slides/orbit.html` (+ `orbit.css`). Source of truth: `/work/orbit.h
 
 ## 4. Demo notes
 
+- or-day 640×360 (compact 342×440 below 560), so `--ar-l` 1.778 and `--ar-p` .777; timing measured from the production build: invite 0.6s, accepted 2.4s, orbit full 4.7s, chat ended 8.1s, midnight 10.1s, held 1.8s, loop ~12.3s. Reduced motion holds the midnight reset.
 - Sizes (read from source): or-hero 960×480, compact 358×470 below 640 (`H.compact`), so `--ar-l` .762 in the title column; or-midnight and or-endchat 700×300 (compact 342×300 below 560); or-invite and or-five 340×300 (compact 342×300 below 480).
 - Tints follow the case page: midnight blue, invite paper, five dark, end chat sand.
 - Changes (shared with the case page; bento checked after each):
