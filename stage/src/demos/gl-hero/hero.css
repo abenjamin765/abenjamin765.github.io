@@ -55,7 +55,7 @@
 .glh-hintline { position: absolute; left: 0; right: 0; bottom: 0; }
 
 /* compact */
-.glh .ss-stage[data-layout='compact'] .glh-panel { left: 16px; top: 16px; width: 326px; height: 620px; padding: 20px 16px 0; }
+.glh .ss-stage[data-layout='compact'] .glh-panel { left: 16px; top: 16px; width: 326px; height: 584px; padding: 20px 16px 0; }
 .glh .ss-stage[data-layout='compact'] .glh-top { height: 56px; }
 .glh .ss-stage[data-layout='compact'] .glh-title { font-size: 20px; }
 .glh .ss-stage[data-layout='compact'] .glh-sub { display: none; }
@@ -77,3 +77,8 @@
 .glh .ss-stage[data-layout='compact'] .glh-f--desc { grid-column: 1 / -1; }
 .glh .ss-stage[data-layout='compact'] .glh-f--thc { display: none; }
 .glh .ss-stage[data-layout='compact'] .glh-mk span { display: none; }
+/* The compact panel sits wholly inside its canvas, so its shadow may spill instead of being cut at the canvas edge. */
+.glh .ss-stage[data-layout='compact'] { overflow: visible; }
+/* At phone width the product name sets in two lines: let its box grow (and its neighbour match) instead of cramping it. */
+.glh .ss-stage[data-layout='compact'] .glh-f:not(.glh-f--thc) { display: grid; grid-template-rows: auto 1fr; }
+.glh .ss-stage[data-layout='compact'] .glh-in:not(.glh-in--tall) { height: auto; min-height: 46px; padding: 6px 10px; line-height: 1.25; }
