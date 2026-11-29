@@ -20,7 +20,7 @@
   <header class="deck-bar">
     <a href="/">Aaron Benjamin</a>
     <div class="deck-tools">
-      <span class="deck-count" aria-live="polite">1 / 20</span>
+      <span class="deck-count" aria-live="polite">1 / 15</span>
       <button class="deck-fs" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen (F)" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span class="fs-enter">Full screen</span><span class="fs-exit">Exit full screen</span></button>
       <a class="deck-exit" href="/work/shapes.html">Read the full case ✕</a>
     </div>
@@ -54,7 +54,6 @@
             <li class="pipe-code"><strong>Code</strong><span>Harbourlight carries its model into the page</span><em class="pipe-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>All 46 bindings resolve</em></li>
           </ol>
         </figure>
-        <p class="note">The idea behind pieces I’ve built for years: earlier systems I hand-coded, the shared product models I pushed for at Renaissance with Object-Oriented UX, and Envy, the design system behind Green Loom, in production at a dispensary’s five stores.</p>
       </div></div>
     </section>
 
@@ -64,32 +63,11 @@
           <p class="label">Research</p>
           <h2>Can a model recognize, invent and realize good design?</h2>
         </div>
-        <p class="lede">The program treats three abilities as separate and testable, in order. Each experiment has preregistered gates and a budget.</p>
-        <figure class="seq abil" style="--n: 3" aria-label="Three abilities in order: recognition, invention, realization. Recognition goes first, because every model-based review or quality gate depends on it.">
-          <ol class="seq-steps">
-            <li><strong>Recognition</strong><span>Can it tell exceptional design from adequate design, for reasons that hold up?</span><svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
-            <li><strong>Invention</strong><span>Can it come up with a solution instead of recombining familiar patterns?</span><svg class="seq-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16m-5-5 5 5-5 5"/></svg></li>
-            <li><strong>Realization</strong><span>Can it turn a design intention into working software that keeps it?</span></li>
-          </ol>
-          <span class="seq-wait seq-wait--plain">Recognition goes first, because every model-based review or quality gate depends on it.</span>
-        </figure>
-      </div></div>
-    </section>
-
-    <section class="slide" id="journal" aria-label="The journal">
-      <div class="stage"><div class="frame c-mirror">
-        <div class="copy">
-          <p class="label">Research</p>
-          <h2>The journal records what is established, and what isn’t.</h2>
-          <p class="lede">One finding is established, and it’s narrow. Nothing else is established as a claim across model families.</p>
-        </div>
-        <figure class="journal" role="img" aria-label="Four journal entries. REC-001, the first recognition benchmark: every model failed its stability gate, because their preferences changed with the position of the two designs; it cost $2.76 of its $5.00 budget, and no model was given the designation. Established, from one model on seven authored pairs: one model detected seeded layout overflow in 14 of 14 authored pairs, consistent under position swap (7 of 7), and forced no preference on identical controls. A documented failure, realization loses design intent: after a native rewrite, only 4 of 36 field bindings survived. And an earlier context preservation result, struck through next to its correction.">
-          <ol class="j-list">
-            <li class="j-fail"><b class="j-tag">Gate failed</b><div class="j-body"><strong>REC-001, the first recognition benchmark</strong><span>Every model failed its stability gate: their preferences changed with the position of the two designs. No model was given the designation.</span><span class="j-budget"><i></i>$2.76 of its $5.00 budget</span></div></li>
-            <li class="j-ok"><b class="j-tag">Established</b><div class="j-body"><strong>From one model, on seven authored pairs</strong><q>One model detected seeded layout overflow in 14/14 authored pairs, consistent under position swap (7/7), and forced no preference on identical controls.</q></div></li>
-            <li class="j-fail"><b class="j-tag">Failure kept</b><div class="j-body"><strong>Realization loses design intent</strong><q>after a native rewrite, only 4 of 36 field bindings survived; new labels became plain text.</q></div></li>
-            <li class="j-fix"><b class="j-tag">Corrected</b><div class="j-body"><strong><s>“Context preservation”</s></strong><span>A corrected scorer showed the earlier result was overstated. The original stays in the journal, struck through, next to the correction.</span></div></li>
-          </ol>
+        <p class="lede">Three abilities, tested in order, each experiment with preregistered gates and a budget. Recognition goes first, because every model-based review or quality gate depends on it.</p>
+        <figure class="jcards" role="img" aria-label="Two entries from the research journal. REC-001, the first recognition benchmark: every model failed its stability gate, because their preferences changed with the position of the two designs; it cost $2.76 of its $5.00 budget, and no model was given the designation. The one established finding, from one model on seven authored pairs: one model detected seeded layout overflow in 14 of 14 authored pairs, consistent under position swap (7 of 7), and forced no preference on identical controls. Nothing else is established as a claim across model families.">
+          <div class="jcard jcard--fail"><b class="j-tag">Gate failed</b><strong>REC-001, the first recognition benchmark</strong><span>Every model failed its stability gate: their preferences changed with the position of the two designs. No model was given the designation.</span><span class="j-budget"><i></i>$2.76 of its $5.00 budget</span></div>
+          <div class="jcard jcard--ok"><b class="j-tag">Established</b><strong>From one model, on seven authored pairs</strong><q>One model detected seeded layout overflow in 14/14 authored pairs, consistent under position swap (7/7), and forced no preference on identical controls.</q></div>
+          <figcaption class="note">Nothing else is established as a claim across model families. Failures stay in the journal, and an overstated result stays struck through next to its correction.</figcaption>
         </figure>
       </div></div>
     </section>
@@ -105,46 +83,41 @@
     </section>
 
     <section class="slide" id="receipt" aria-label="A function and its receipt">
-      <div class="stage"><div class="frame c-side">
+      <div class="stage"><div class="frame c-split">
         <div class="copy">
           <p class="label">Instruments</p>
-          <h2>Functions an agent calls, with a receipt for each call.</h2>
-          <p class="lede">An instrument takes a stated input and returns a measured relationship. The receipt records the input, the result and the premises behind it.</p>
+          <h2>Functions an agent calls, each with a receipt.</h2>
+          <p class="lede">The receipt records the input, the result and the premises behind it. The same input always returns the same result and the same SHA‑256 digest.</p>
         </div>
-        <figure class="rcpt" role="img" aria-label="A Color Lab call: shapes-color run measure, with foreground #8a5100 on background #f7ecd9, for normal text at level AA. The receipt: contrast 5.51, required 4.5, result meets-supplied-pair-threshold; limits: checks the supplied rendered sRGB values and samples; document scope, font metrics, focus area, forced colors and real user tasks require separate evaluation; and a SHA-256 digest. The pair is the delayed-status text in Harbourlight’s first slice.">
+        <figure class="rcpt" role="img" aria-label="A Color Lab call: shapes-color run measure, with foreground #8a5100 on background #f7ecd9. The receipt, trimmed: contrast 5.51, required 4.5, result meets-supplied-pair-threshold; limits, beginning: checks the supplied rendered sRGB values and samples; and a digest. The pair is the delayed-status text in Harbourlight’s first slice.">
           <div class="rcpt-term">
-            <p class="rcpt-call"><span class="prompt">$</span> shapes-color run measure --json '{"foreground":"#8a5100","background":"#f7ecd9","usage":"normal-text","level":"AA"}'</p>
+            <p class="rcpt-call"><span class="prompt">$</span> shapes-color run measure --json '{"foreground":"#8a5100","background":"#f7ecd9",…}'</p>
             <div class="rcpt-json">
-              <span class="l">{</span>
-              <span class="l" style="--in: 1"><i class="k">"operation"</i>: <i class="s">"measure"</i>,</span>
+              <span class="l">{ <i class="k">"operation"</i>: <i class="s">"measure"</i>,</span>
               <span class="l" style="--in: 1"><i class="k">"result"</i>: {</span>
-              <span class="l" style="--in: 2"><i class="k">"samples"</i>: [{ <i class="k">"contrast"</i>: <i class="n">5.511670227744405</i>, <i class="k">"deltaE2000"</i>: <i class="n">46.89305087314082</i>, … }],</span>
+              <span class="l" style="--in: 2"><i class="k">"samples"</i>: [{ <i class="k">"contrast"</i>: <i class="n">5.511670227744405</i>, … }],</span>
               <span class="l" style="--in: 2"><i class="k">"required"</i>: <i class="n">4.5</i>,</span>
               <span class="l" style="--in: 2"><i class="k">"result"</i>: <i class="s">"meets-supplied-pair-threshold"</i>,</span>
-              <span class="l is-mark" style="--in: 2" data-n="1"><i class="k">"limits"</i>: [</span>
-              <span class="l is-mark" style="--in: 3"><i class="s">"Checks the supplied rendered sRGB values and samples."</i>,</span>
-              <span class="l is-mark" style="--in: 3"><i class="s">"Document scope, font metrics, focus area, forced colors, and real user tasks require separate evaluation."</i></span>
-              <span class="l is-mark" style="--in: 2">]</span>
+              <span class="l is-mark" style="--in: 2"><i class="k">"limits"</i>: [<i class="s">"Checks the supplied rendered sRGB values and samples."</i>, … ]</span>
               <span class="l" style="--in: 1">},</span>
-              <span class="l is-mark is-mark--2" style="--in: 1" data-n="2"><i class="k">"digest"</i>: <i class="s">"e75df3c8011404ac2817e9be3b21f0f945f5ff2ef9875ebcba8eb61e727a8005"</i></span>
-              <span class="l">}</span>
+              <span class="l" style="--in: 1"><i class="k">"digest"</i>: <i class="s">"e75df3c8…727a8005"</i> }</span>
             </div>
           </div>
           <div class="rcpt-key">
-            <p class="rcpt-sw"><span class="sw">Delayed +20 min</span><span>The delayed-status text in Harbourlight’s first slice</span></p>
-            <p class="rcpt-n" data-n="1"><b>limits</b>Says what the number doesn’t cover.</p>
-            <p class="rcpt-n" data-n="2"><b>digest</b>The same input always returns the same result and the same SHA‑256 digest.</p>
+            <p class="rcpt-sw"><span class="sw">Delayed +20 min</span><span>The pair it checked: Harbourlight’s delayed-status text</span></p>
+            <p class="rcpt-n"><b>limits</b>Says what the number doesn’t cover. Trimmed here; “…” marks removed fields.</p>
           </div>
         </figure>
       </div></div>
     </section>
 
     <section class="slide" id="status" aria-label="Five instruments">
-      <div class="stage"><div class="frame c-stack">
+      <div class="stage"><div class="frame c-wide">
         <div class="copy">
           <p class="label">Instruments</p>
           <h2>Five instruments. One is on npm.</h2>
         </div>
+        <p class="lede">Color Lab is designed like an API: its MCP server exposes two tools, and an agent looks up the rest through the catalog. Tiering cut the tool list an agent reads from 96&nbsp;KB to 9.7&nbsp;KB.</p>
         <ul class="cards inst" style="--n: 5">
           <li><b class="st st--npm">On npm · 0.3.0 · MIT</b>
             <svg class="dg" viewBox="0 0 160 72" aria-hidden="true"><rect class="pop" x="18" y="10" width="62" height="52" rx="10" fill="#f7ecd9"/><text class="pop" x="49" y="42" text-anchor="middle" fill="#8a5100" style="font-size:17px">Aa</text><rect class="pop" style="--k: 120ms" x="92" y="10" width="50" height="52" rx="10" fill="#e4e4e7"/><text class="m-strong pop" style="--k: 240ms; font-size:15px" x="117" y="41" text-anchor="middle">5.51</text></svg>
@@ -153,7 +126,7 @@
             <svg class="dg" viewBox="0 0 160 72" aria-hidden="true"><rect class="m-box draw" pathLength="1" x="30" y="6" width="100" height="60" rx="18"/><rect class="m-box draw" style="--k: 150ms" pathLength="1" x="42" y="18" width="76" height="36" rx="6"/></svg>
             <strong>Geometry</strong><span>Generates nested or spaced alternatives, with the cost of each in pixels. A browser playground.</span></li>
           <li><b class="st">Repository only</b>
-            <svg class="dg" viewBox="0 0 160 72" aria-hidden="true"><rect class="m-grey pop" x="34" y="4" width="92" height="12" rx="3"/><rect class="m-grey pop" style="--k: 80ms" x="34" y="20" width="58" height="12" rx="3"/><rect class="m-box pop" style="--k: 160ms" x="34" y="36" width="40" height="14" rx="4"/><path class="m-ink m-dashline draw" style="--k: 260ms" pathLength="1" d="M14 58h132"/><text class="m-muted pop" style="--k: 360ms; font-size:11px" x="80" y="71" text-anchor="middle">visible without scrolling</text></svg>
+            <svg class="dg" viewBox="0 0 160 72" aria-hidden="true"><rect class="m-grey pop" x="34" y="4" width="92" height="12" rx="3"/><rect class="m-grey pop" style="--k: 80ms" x="34" y="20" width="58" height="12" rx="3"/><rect class="m-box pop" style="--k: 160ms" x="34" y="36" width="40" height="14" rx="4"/><path class="m-ink m-dashline draw" style="--k: 260ms" pathLength="1" d="M14 60h132"/></svg>
             <strong>Composition</strong><span>Arranges a structure from content and declared relations, and lists which relations each alternative breaks.</span></li>
           <li><b class="st st--spec">Specified</b>
             <svg class="dg" viewBox="0 0 160 72" aria-hidden="true"><rect class="m-box pop" x="58" y="2" width="44" height="22" rx="6"/><path class="m-ink draw" style="--k: 150ms" pathLength="1" d="M80 24v10M80 34H34v10M80 34h46v10M80 34v10"/><rect class="m-dash pop" style="--k: 300ms" x="16" y="46" width="36" height="22" rx="5"/><rect class="m-dash pop" style="--k: 360ms" x="62" y="46" width="36" height="22" rx="5"/><rect class="m-dash pop" style="--k: 420ms" x="108" y="46" width="36" height="22" rx="5"/></svg>
@@ -162,23 +135,6 @@
             <svg class="dg" viewBox="0 0 160 72" aria-hidden="true"><rect class="m-box pop" x="30" y="4" width="100" height="64" rx="8"/><path class="m-ink draw" style="--k: 150ms" pathLength="1" d="M44 20h52M44 34h72M44 48h60"/><circle class="m-dot pop" style="--k: 350ms; fill: var(--accent)" cx="112" cy="20" r="6"/></svg>
             <strong>Atlas</strong><span>A field guide to interface phenomena that started with 39 entries, each with its mechanism, counterexamples and evidence class.</span></li>
         </ul>
-      </div></div>
-    </section>
-
-    <section class="slide" id="api" aria-label="Designed like an API">
-      <div class="stage"><div class="frame c-chart">
-        <div class="copy">
-          <p class="label">Color Lab · a developer tool</p>
-          <h2>Designed the way you would design an API.</h2>
-          <p class="lede">Its users are developers and the agents they run. The Shapes studio uses the same pattern: 17 core tools, about 9.6&nbsp;KB, and every other operation fetched through a catalog.</p>
-        </div>
-        <figure class="tiers" role="img" aria-label="Bar chart to scale: tiering cut the tool list an agent reads from 96 KB to 9.7 KB. Color Lab’s MCP server exposes only two tools, color_catalog and color_run. Its answers say what happened: a search status of found, exhausted-within-beam or proven-infeasible, and BROWSER_UNAVAILABLE with the install step when the optional browser isn’t installed.">
-          <p class="label">The tool list an agent reads</p>
-          <div class="bar"><span class="bar-k">Before tiering</span><span class="bar-t"><i style="--v: 1"></i></span><b>96 KB</b></div>
-          <div class="bar bar--after"><span class="bar-k">After tiering</span><span class="bar-t"><i style="--v: .101"></i></span><b>9.7 KB</b></div>
-          <div class="chips"><p class="label">Color Lab’s MCP server exposes</p><p><code>color_catalog</code><code>color_run</code></p></div>
-          <div class="chips"><p class="label">Answers that say what happened</p><p><code>found</code><code>exhausted-within-beam</code><code>proven-infeasible</code><code>BROWSER_UNAVAILABLE</code></p></div>
-        </figure>
       </div></div>
     </section>
 
@@ -210,43 +166,14 @@
       </div></div>
     </section>
 
-    <section class="slide" id="object" aria-label="Deciding what the object is">
-      <div class="stage"><div class="frame c-split">
-        <div class="copy">
-          <p class="label">Semantic View Model</p>
-          <h2>Decide what the object is, and the interface follows.</h2>
-          <p class="lede">The test bench uses music. A composition can have many recordings, and a recording can appear on several albums and hundreds of playlists.</p>
-        </div>
-        <figure class="fork" role="img" aria-label="Decide that a song is a recording, and a live version becomes a different song with its own play count. Decide that it’s a composition, and the cover and the original share a page.">
-          <p class="fork-q">A song is…</p>
-          <div class="fork-lines" aria-hidden="true"><i></i></div>
-          <div class="fork-opts">
-            <div class="fork-opt"><strong>a recording</strong><span>A live version becomes a different song, with its own play count.</span></div>
-            <div class="fork-opt"><strong>a composition</strong><span>The cover and the original share a page.</span></div>
-          </div>
-        </figure>
-      </div></div>
-    </section>
-
     <section class="slide" id="types" aria-label="Model first">
       <div class="stage"><div class="frame c-wide">
         <div class="copy">
           <p class="label">Semantic View Model</p>
-          <h2>Model first, then style every representation.</h2>
+          <h2>Decide what the object is, and the interface follows.</h2>
         </div>
-        <p class="lede">Define a Song once: its identifier, attributes and actions. Its card, list row and table row all follow the definition, so they can’t drift apart.</p>
+        <p class="lede">Decide a song is a recording, and a live version becomes a different song with its own play count. Define the Song once, and its card, list row and table row follow, so they can’t drift apart.</p>
         <div class="demo tile--dark" style="--ar-l: 2.333; --ar-p: 1.14" data-stage="sh-types" data-ss-wide data-wide data-ss-fill></div>
-      </div></div>
-    </section>
-
-    <section class="slide" id="boundaries" aria-label="Boundaries">
-      <div class="stage"><div class="frame c-mirror">
-        <div class="copy">
-          <p class="label">Semantic View Model</p>
-          <h2>Boundaries around shared identity.</h2>
-          <p class="lede">A recording and a playlist entry share a song, but not every rule. Remaster the recording, and the playlist keeps the version the listener added. Position belongs to the entry.</p>
-        </div>
-        <div class="demo tile--paper" style="--ar-l: 1.133; --ar-p: 1.133; --max: 680px" data-stage="sh-boundaries" data-ss-fill></div>
       </div></div>
     </section>
 
@@ -265,32 +192,21 @@
       <div class="stage"><div class="frame c-side">
         <div class="copy">
           <p class="label">Shapes Kit</p>
-          <h2>A design language built through whole products.</h2>
-          <p class="lede">Harbourlight, the first specimen, is a ferry operator’s day at an invented port: 6 routes, 7 named vessels and 16 sailings. Colour appears only for exceptions.</p>
+          <h2>Built through whole products.</h2>
+          <p class="lede">Shapes Kit is a design language built through complete specimens, not a component catalog. Harbourlight, the first, is a ferry operator’s day at an invented port: 6 routes, 7 vessels, 16 sailings.</p>
         </div>
         <figure class="spec">
           <div class="spec-shots">
             <img src="/assets/img/shapes/harbourlight-sailings.webp" width="1440" height="900" alt="Harbourlight’s sailings board at desktop width: a sidebar of views and routes, a list of 16 sailings with departure times, passenger and vehicle loads and status, and a detail pane for the selected 13:20 Port Harrow to Muckle Isle sailing, delayed 20 minutes.">
             <img class="spec-b" src="/assets/img/shapes/harbourlight-cancel-confirm.webp" width="1440" height="900" alt="A confirmation dialog over the sailings board: “Cancel the 13:00 Port Harrow → Muckle Isle?” It says 66 passengers and 9 vehicles are booked and will be told straight away. “Keep sailing” has focus.">
           </div>
-          <figcaption class="note">An agent built it. I approved it as the quality bar for the kit, not a template, and gave eight directions. One: confirmation depends on consequence and reversibility, so cancelling asks first only when people are booked. Captures of the specimen; the data is invented.</figcaption>
+          <figcaption class="note">An agent built it. I approved it as the quality bar, not a template. One of my eight directions: confirmation depends on consequence and reversibility, so cancelling asks first only when people are booked. Captures of the specimen; the data is invented.</figcaption>
         </figure>
       </div></div>
     </section>
 
-    <section class="slide" id="standards" aria-label="Nothing promoted automatically">
-      <div class="stage"><div class="frame c-mirror">
-        <div class="copy">
-          <p class="label">Shapes Kit</p>
-          <h2>Nothing is promoted automatically.</h2>
-          <p class="lede">The kit is built through complete specimens instead of a component catalog. A pattern is extracted only after it has been built more than once.</p>
-        </div>
-        <div class="demo tile--tint-blue" style="--ar-l: 1.133; --ar-p: 1.133; --max: 680px" data-stage="sh-standards" data-ss-fill></div>
-      </div></div>
-    </section>
-
     <section class="slide" id="tests" aria-label="Tests">
-      <div class="stage"><div class="frame c-split">
+      <div class="stage"><div class="frame c-chart">
         <div class="copy">
           <p class="label">Shapes Kit · tests</p>
           <h2>Tested in three engines, light and dark, at three widths.</h2>
