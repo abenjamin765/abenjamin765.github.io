@@ -1,0 +1,1 @@
+import{j as r}from"./mount-DPZQlT-J.js";/* empty css               */const p="#0f6b45",m=({children:a,kind:t,target:s,hover:o})=>r.jsx("span",{className:`gl-btn${t?` gl-btn--${t}`:""}`,"data-target":s,"data-cursor":"pointer","data-hover":o||void 0,children:a});export{p as A,m as B};

@@ -100,3 +100,35 @@
 .go .ss-stage[data-layout='compact'] .go-strip ol { display: none; }
 .go-handbtn { max-width: 200px; overflow: hidden; transition: opacity .3s var(--ease), max-width .45s var(--ease), padding .45s var(--ease); }
 .go-handbtn[data-off] { max-width: 0; padding: 0; }
+
+/* Polish pass: product art, fuller scenes, a board that looks in use. */
+.go-photo { background: linear-gradient(155deg, #e6eee2, #c8dbc4); }
+.go-photo svg { width: 34%; max-width: 132px; height: auto; color: rgba(255,255,255,.92); stroke-width: 1.15; transform: none; }
+.go-photo--xs svg { width: 20px; height: 20px; stroke-width: 1.7; }
+.go-col { justify-content: center; }
+.go-record .go-rows > div { min-height: 54px; }
+.go .ss-stage .go-listing h4 { font-size: 36px; letter-spacing: -.02em; }
+.go .ss-stage .go-listing .go-price { font-size: 20px; color: var(--gl-mute); }
+.go-ptext { gap: 14px; padding-left: 12px; }
+.go-ptext .gl-btn { height: 46px; padding: 0 22px; font-size: 15px; margin-top: 8px; }
+.go-age, .go-hand { min-height: 64px; box-sizing: border-box; }
+.go-age > svg, .go-hand > svg { flex: none; }
+.go-agetxt > span { align-self: center; }
+.go-checkout .go-rows > div { min-height: 54px; }
+.go-place { width: auto; height: 46px; margin-top: 6px; justify-content: center; font-size: 15px; }
+.go-lane { gap: 10px; }
+.go-slot { height: 84px; box-sizing: border-box; border-radius: 9px; border: 1px dashed #d3d9d5; transition: opacity .4s var(--ease); }
+.go-lane[data-here] .go-slot { opacity: 0; }
+.go-lanes .go-card { height: 84px; box-sizing: border-box; align-content: center; }
+.go-card b { display: flex; justify-content: space-between; gap: 8px; }
+.go-card b i { font-style: normal; font-weight: 500; color: var(--gl-mute); }
+.go-ghost { height: 64px; padding: 14px 12px; box-sizing: border-box; display: grid; align-content: center; gap: 8px; opacity: 1; background: rgba(255,255,255,.7); }
+.go-ghost i { height: 8px; border-radius: 4px; background: #e3e7e4; }
+.go-ghost i:last-child { width: 58%; }
+.go .ss-stage[data-layout='compact'] {
+  .go-listing h4 { font-size: 28px; }
+  .go-slot, .go-lanes .go-card { height: 74px; }
+  .go-ghost { height: 48px; padding: 8px 6px; }
+  .go-card b i { display: none; }
+  .go-place { margin-top: auto; }
+}

@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/site.css?v=1795911637">
+  <link rel="stylesheet" href="/site.css?v=1795911638">
   <link rel="stylesheet" href="/assets/cases/markdown-demo.css">
 </head>
 <body>
@@ -62,12 +62,12 @@
             <p>Order Up is the app Home Depot associates use to build orders in the aisle and at the service desk. Competitor price matches and discounts for damaged items happen many times a day in every store, yet Order Up couldn’t handle them. That feature still lived in ESVS, the decade-old app Order Up was replacing, and my team’s brief was to bring Order Up to feature parity by the end of the year.</p>
             <p>I visited 12 stores, watched associates work, and interviewed them and their managers. The workaround was the same everywhere: print a receipt, cancel the order, open a different app, scan the receipt to rebuild the order, apply the discount, then check out, often with a manager called over to help. Associates couldn’t predict which orders would need a markdown, so they were trained to start every order in Order Up and abandon it when one came up. Customers stood waiting through all of it.</p>
             <p>I brought that back to the team. Our product manager checked it against store feedback and app analytics from stores across the country, and the same pattern showed up there: switching apps for a price adjustment was a major source of delay. Markdowns moved to the top of the list.</p>
-            <figure class="flow" aria-label="Steps to apply one markdown, before and after">
+            <figure class="flow flow--line" aria-label="Steps to apply one markdown, before and after">
               <div class="flow-row"><span class="flow-label">Before · 7 steps, 2 apps</span><ol><li>Print receipt</li><li>Cancel order</li><li>Open second app</li><li>Scan receipt</li><li>Rebuild order</li><li>Apply discount</li><li>Check out again</li></ol></div>
               <div class="flow-row is-after"><span class="flow-label">After · 3 steps, 1 app</span><ol><li>Apply markdown</li><li>Enter amount</li><li>Apply</li></ol></div>
               <figcaption>The observed workaround in 12 stores, and the redesigned flow.</figcaption>
             </figure>
-            <p class="pullquote">Managers trusted associates to make the call. The software didn’t.</p>
+            <p class="pullquote">Managers trusted associates to make the call. <span class="turn">The software didn’t.</span></p>
             <p>Associates already had the authority to make these decisions, but no safe place in the product to act on it. Every workaround also made shrink and policy compliance harder for store leadership to see.</p>
           </div>
         </section>
@@ -139,16 +139,14 @@
           <p class="label">Beyond the screen</p>
           <div>
             <h2 id="beyond">Four decisions that weren’t about layout.</h2>
-            <h3>Remove the approval instead of redesigning it</h3>
-            <p>Waiting for a manager was one of the biggest delays in a markdown. I could have made requesting approval faster. Store operations and I asked a different question: when is approval needed at all? We removed mandatory manager approval for markdowns under $50, so small adjustments stopped waiting on a manager. That was a change to store policy, and it did more for speed than any screen I drew.</p>
-            <h3>Three numbers for one markdown</h3>
-            <p>ESVS took a dollar amount. Associates thought about a markdown three ways: a percentage off, dollars off, or a new price. Which one they used depended on the associate and the sale. It also depended on the customer. When associates explained a goodwill markdown, they picked whichever number sounded bigger: 50% off a $2 item, but $20 off a $200 one. So the form accepts any of the three and shows the other two, and the associate has the number they want to say out loud.</p>
-            <h3>Rebuild the reason codes</h3>
-            <p>Before drawing screens, I worked through the reason codes with store operations: what each one was for, which were obsolete, and which common situations had none. We retired the dead codes and added the missing ones, so associates no longer had to file an ordinary markdown under customer satisfaction.</p>
-            <h3>Split the line once, for everyone</h3>
-            <p>Marking down one unit out of six meant splitting a line item, which Order Up couldn’t do. Partial returns and split payments needed the same thing. I took it to the product team that owned line items, and they agreed to build it as a shared capability. I then used their design in my prototype. The quantity field in the demo below is that split.</p>
           </div>
         </section>
+        <div class="notes" role="list">
+          <article class="note-card" role="listitem"><h3>Remove the approval instead of redesigning it</h3><p>Waiting for a manager was one of the biggest delays in a markdown. I could have made requesting approval faster. Store operations and I asked a different question: when is approval needed at all? We removed mandatory manager approval for markdowns under $50, so small adjustments stopped waiting on a manager. That was a change to store policy, and it did more for speed than any screen I drew.</p></article>
+          <article class="note-card" role="listitem"><h3>Three numbers for one markdown</h3><p>ESVS took a dollar amount. Associates thought about a markdown three ways: a percentage off, dollars off, or a new price. Which one they used depended on the associate and the sale. It also depended on the customer. When associates explained a goodwill markdown, they picked whichever number sounded bigger: 50% off a $2 item, but $20 off a $200 one. So the form accepts any of the three and shows the other two, and the associate has the number they want to say out loud.</p></article>
+          <article class="note-card" role="listitem"><h3>Rebuild the reason codes</h3><p>Before drawing screens, I worked through the reason codes with store operations: what each one was for, which were obsolete, and which common situations had none. We retired the dead codes and added the missing ones, so associates no longer had to file an ordinary markdown under customer satisfaction.</p></article>
+          <article class="note-card" role="listitem"><h3>Split the line once, for everyone</h3><p>Marking down one unit out of six meant splitting a line item, which Order Up couldn’t do. Partial returns and split payments needed the same thing. I took it to the product team that owned line items, and they agreed to build it as a shared capability. I then used their design in my prototype. The quantity field in the demo below is that split.</p></article>
+        </div>
 
         <section class="chapter" aria-labelledby="markdown-demo-title">
           <p class="label">Prototype</p>
@@ -197,7 +195,7 @@
       <p class="fine"><span>© 2026 Aaron Benjamin</span><a href="/">Back to all work</a></p>
     </div>
   </footer>
-  <script type="module" src="/assets/stage/mount-BMAw8OIC.js"></script>
+  <script type="module" src="/assets/stage/mount-DPZQlT-J.js"></script>
   <script src="/assets/cases/price-markdown-demo.js" defer></script>
 </body>
 </html>

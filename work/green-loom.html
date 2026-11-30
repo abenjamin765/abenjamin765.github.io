@@ -18,12 +18,52 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/site.css?v=1795911636">
+  <link rel="stylesheet" href="/site.css?v=1795911638">
   <style>
     /* A real product capture cropped to the region that matters. Inline: --ar and the region --x --y --w --h as fractions
        of the image; on phones, --ar-p and --px --py --pw --ph (against the -phone file where there is one). */
     .ui-crop { --cx: var(--x, 0); --cy: var(--y, 0); --cw: var(--w, 1); --ch: var(--h, 1); display: block; position: relative; overflow: hidden; aspect-ratio: var(--ar); border: 1px solid var(--rule); border-radius: 12px; }
     .ui-crop img { position: absolute; max-width: none; height: auto; border-radius: 0; background: none; width: calc(100% / var(--cw)); left: calc(-100% * var(--cx) / var(--cw)); top: calc(-100% * var(--cy) / var(--ch)); }
+    /* Products table, redrawn. Same markup and rules as the deck; --u is the deck's unit. */
+    .pm { --u: 11px; border-radius: 12px; overflow: hidden; }
+    .pm { --hb: calc(40 * var(--u)); border: 1px solid var(--rule); background: var(--paper); font-size: calc(1.25 * var(--u)); line-height: 1.3; color: var(--ink); }
+    .pm table { width: 100%; border-collapse: collapse; }
+    .pm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .pm :is(th, td) { padding: calc(1.05 * var(--u)) calc(1.4 * var(--u)); text-align: left; vertical-align: middle; font-weight: 400; border-top: 1px solid var(--rule); }
+    .pm thead th { border-top: 0; background: var(--paper-2); font-size: calc(1.05 * var(--u)); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding-block: calc(.8 * var(--u)); }
+    .pm small { display: block; margin-top: calc(.25 * var(--u)); font-size: calc(1.05 * var(--u)); color: var(--muted); }
+    .pm-prod { display: flex; align-items: center; gap: calc(1.1 * var(--u)); }
+    .pm-prod b { font-weight: 600; }
+    .pm-thumb { flex: none; display: grid; place-items: center; width: calc(3.4 * var(--u)); aspect-ratio: 1; border-radius: calc(.7 * var(--u)); background: var(--paper-2); color: var(--muted); }
+    .pm-thumb svg { width: 52%; }
+    .pm-sku { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: calc(1.05 * var(--u)); color: var(--ink-2); white-space: nowrap; }
+    .pm .pm-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .pm-field { display: inline-block; min-width: calc(5.4 * var(--u)); padding: calc(.35 * var(--u)) calc(.8 * var(--u)); border: 1px solid var(--rule); border-radius: calc(.5 * var(--u)); }
+    .pm .pm-pin { color: #1d4ed8; }
+    .pm .pm-low { color: #b45309; font-weight: 500; }
+    .pm-lab { display: inline-flex; align-items: center; gap: calc(.55 * var(--u)); font-weight: 500; white-space: nowrap; }
+    .pm-lab::before { content: ""; width: calc(.8 * var(--u)); aspect-ratio: 1; border-radius: 50%; background: currentColor; }
+    .pm-lab--ok { color: #166534; }
+    .pm-lab--bad { color: #b91c1c; }
+    .pm-lab--warn { color: #a16207; }
+    .pm-status { white-space: nowrap; }
+    .pm-dot { display: inline-block; width: calc(.7 * var(--u)); aspect-ratio: 1; margin-right: calc(.6 * var(--u)); border-radius: 50%; background: #16a34a; }
+    .pm-dot--off { background: none; box-shadow: inset 0 0 0 1.5px var(--muted); }
+    @media (max-width: 700px) {
+      .pm { --u: 9.6px; }
+      .pm :is(.pm-sku, .pm-status, .pm-thumb, .pm-price) { display: none; }
+      .pm-lab { white-space: normal; align-items: baseline; }
+    }
+    /* Two ways to organise navigation, side by side. */
+    .navs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .navs > div { border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px; }
+    .navs .is-chosen { border-color: var(--ink); }
+    .navs h3 { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .navs .is-chosen h3 { color: var(--ink); }
+    .navs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; line-height: 1.4; }
+    .navs li span { color: var(--muted); }
+    @media (max-width: 600px) { .navs { grid-template-columns: 1fr; } }
+    .order-card { max-width: 340px; }
     .hero-stage figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
     @media (max-width: 600px) {
       .ui-crop { aspect-ratio: var(--ar-p); --cx: var(--px, var(--x, 0)); --cy: var(--py, var(--y, 0)); --cw: var(--pw, var(--w, 1)); --ch: var(--ph, var(--h, 1)); }
@@ -60,32 +100,31 @@
 
       <div class="wrap">
         <dl class="snapshot">
-          <div><dt>Role</dt><dd>Co-founder and product design lead. My co-founder and I modelled the business and sketched the core screens together. I then designed the rest and built the product, with coding agents I directed.</dd></div>
+          <div><dt>Role</dt><dd>Co-founder and product design lead. I modelled the business with my co-founder, then designed and built the product.</dd></div>
           <div><dt>Team</dt><dd>My co-founder, who owns and runs the stores and is Green Loom’s first operator, plus coding agents under my review (<a href="/work/many-hats.html">Many Hats</a>)</dd></div>
-          <div><dt>Timeline</dt><dd>Early 2026 to now. Separate tools for her stores came first, then Green Loom as one product from August 2026.</dd></div>
-          <div><dt>Status</dt><dd>Five stores run on Green Loom for point of sale, catalog, fulfillment and inventory control. The screens on this page come from the public demo build, which uses sample data and stand-ins for outside services.</dd></div>
+          <div><dt>Timeline</dt><dd>Early 2026 to now; one product since August 2026</dd></div>
+          <div><dt>Status</dt><dd>Five stores run on it every day. The screens here are from the demo build, with sample data.</dd></div>
         </dl>
+
+        <section class="chapter" aria-labelledby="origin">
+          <p class="label">How it started</p>
+          <div>
+            <h2 id="origin">Three small tools for one shop.</h2>
+            <p>Green Loom didn’t start as a product. My co-founder and I both designed retail software at The Home Depot and stayed friends after we left. In early 2026 she was running a hemp retail business and asked if I wanted to build something together. We started with three separate tools for her stores: an order dispatch app, a way to log lab certificates, and a WordPress theme for her sites. Combining them and offering the result to other retailers was her idea, and it came later.</p>
+            <p>I learned the business by working in it. She taught me how her stores ran and what the rules asked of them, and I spent time working alongside her in the shop. Adding one product to the catalog took nine steps:</p>
+            <figure class="flow" aria-label="Nine manual steps to add one product to the catalog">
+              <div class="flow-row"><span class="flow-label">Before · 9 steps to add one product</span><ol><li>Open lab certificate</li><li>Find the results</li><li>Retype into WordPress</li><li>Write description</li><li>Write search metadata</li><li>Set prices</li><li>Enter stock</li><li>Record the lot</li><li>Prepare labels</li></ol></div>
+              <figcaption>What I watched in the shop. Every step copied information from one system to another by hand, and each copy was a chance to get it wrong.</figcaption>
+            </figure>
+            <p>I also studied the software she could have bought, reading its documentation and trying what I could. In my assessment there was a gap. Mainstream small-business platforms restricted the products she sold. Cannabis retail platforms had the specialist features, but were built and priced for much larger operators.</p>
+          </div>
+        </section>
 
         <section class="chapter" aria-labelledby="rabbit-hole">
           <p class="label">01 · The rabbit hole</p>
           <div>
             <h2 id="rabbit-hole">How hard could it be to open a store?</h2>
-            <p>Green Loom didn’t start as a product. My co-founder and I both designed retail software at The Home Depot and stayed friends after we left. In early 2026 she was running a hemp retail business and asked if I wanted to build something together. We started with three separate tools for her stores: an order dispatch app, a way to log lab certificates, and a WordPress theme for her sites. Combining them and offering the result to other retailers was her idea, and it came later.</p>
-            <p>I learned the business by working in it. She taught me how her stores ran and what the rules asked of them, and I spent time working alongside her in the shop. Adding one product to the catalog looked like this:</p>
-            <ol>
-              <li>Open the lab certificate on the lab’s website.</li>
-              <li>Find the results that matter.</li>
-              <li>Retype them into WordPress.</li>
-              <li>Write a product description.</li>
-              <li>Write the search metadata.</li>
-              <li>Set prices.</li>
-              <li>Enter stock quantities.</li>
-              <li>Record the lot.</li>
-              <li>Prepare labels and disclosures.</li>
-            </ol>
-            <p>Every step copied information from one system to another by hand, and each copy was a chance to get it wrong.</p>
-            <p>I also studied the software she could have bought, reading its documentation and trying what I could. In my assessment there was a gap. Mainstream small-business platforms restricted the products she sold. Cannabis retail platforms had the specialist features, but were built and priced for much larger operators.</p>
-            <p>So the question became the one a new retailer would ask. Find something people want to buy. Put it on a shelf. Open the doors.</p>
+            <p>Find something people want to buy. Put it on a shelf. Open the doors.</p>
             <p>In a regulated industry, that simple idea leads to a surprisingly complicated set of questions. Every product needs lab evidence before it can be listed. Every buyer has to be old enough, and someone has to check. Delivery depends on where the buyer lives and when they want it. The store might have to stop selling at short notice. And all of that has to hold on an ordinary Tuesday, not just on opening day.</p>
             <figure class="figure breakout">
               <div data-stage="gl-map" class="stage-slot"></div>
@@ -113,8 +152,47 @@
               <figcaption>Product anatomy. Each card’s definition comes from the object library.</figcaption>
             </figure>
             <figure class="figure breakout">
-              <picture class="ui-crop" style="--ar: 2.64; --x: .017; --y: .265; --w: .853; --h: .517; --ar-p: .717; --px: .595; --pw: .231; --ph: .516"><img src="/assets/img/green-loom/ui-products.webp" width="2880" height="1800" loading="lazy" alt="The Green Loom products table. Paperwork column: Lab record checked, Lab record expired, Lab record unchecked. One price is marked Price pinned by hand; two quantities are flagged Low stock; statuses are Published or Draft."></picture>
-              <figcaption>Catalog → Products, where the model shows: each row is a listing, the Paperwork column is the lab gate made visible, and a price set by hand says “Price pinned by hand”. Real Green Loom screen, rendered from the app’s sample data; store name changed.</figcaption>
+              <div class="pm">
+            <table>
+              <caption class="pm-sr">Proposed products table: four listings with price, quantity, paperwork and status.</caption>
+              <thead><tr><th scope="col">Listing</th><th scope="col" class="pm-sku">SKU</th><th scope="col" class="pm-num pm-price">Price</th><th scope="col" class="pm-num">On hand</th><th scope="col">Paperwork</th><th scope="col" class="pm-status">Status</th></tr></thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span class="pm-prod"><span class="pm-thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 0v18M4 7l8 4 8-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>Coastal Haze Flower</b><small>Elm Street · 3.5 g · Flower</small></span></span></th>
+                  <td class="pm-sku">ELM-HAZE-3-5</td>
+                  <td class="pm-num pm-price"><span class="pm-field">$42.00</span></td>
+                  <td class="pm-num"><span class="pm-field">14</span></td>
+                  <td><span class="pm-lab pm-lab--ok">Lab record checked</span><small>Receipt on file · 1 photo</small></td>
+                  <td class="pm-status"><span class="pm-dot"></span>Published</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="pm-prod"><span class="pm-thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 0v18M4 7l8 4 8-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>Zero Stock Vapor</b><small>Elm Street · 1 g cart · Vapes</small></span></span></th>
+                  <td class="pm-sku">ELM-VAPOR-1</td>
+                  <td class="pm-num pm-price"><span class="pm-field">$36.00</span></td>
+                  <td class="pm-num"><span class="pm-field">0</span><small class="pm-low">Low stock</small></td>
+                  <td><span class="pm-lab pm-lab--bad">Lab record expired</span><small>No receipt · 1 photo</small></td>
+                  <td class="pm-status"><span class="pm-dot"></span>Published</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="pm-prod"><span class="pm-thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 0v18M4 7l8 4 8-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>Blue Dream Rechargeable Vape</b><small>Cloud Nine · 0.5 g · Vapes</small></span></span></th>
+                  <td class="pm-sku">CN-BDREAM-05</td>
+                  <td class="pm-num pm-price"><span class="pm-field">$38.00</span><small class="pm-pin">Pinned by hand</small></td>
+                  <td class="pm-num"><span class="pm-field">9</span></td>
+                  <td><span class="pm-lab pm-lab--warn">Lab record unchecked</span><small>No receipt · 1 photo</small></td>
+                  <td class="pm-status"><span class="pm-dot pm-dot--off"></span>Draft</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="pm-prod"><span class="pm-thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 0v18M4 7l8 4 8-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>Strawberry Gummies</b><small>Field Day · 10 pk · 100 mg · Edibles</small></span></span></th>
+                  <td class="pm-sku">FD-STRAW-10</td>
+                  <td class="pm-num pm-price"><span class="pm-field">$24.00</span></td>
+                  <td class="pm-num"><span class="pm-field">2</span><small class="pm-low">Low stock</small></td>
+                  <td><span class="pm-lab pm-lab--ok">Lab record checked</span><small>Receipt on file · 1 photo</small></td>
+                  <td class="pm-status"><span class="pm-dot"></span>Published</td>
+                </tr>
+              </tbody>
+            </table>
+              </div>
+              <figcaption>Catalog → Products, where the model shows: each row is a listing, the Paperwork column is the lab gate made visible, and a price set by hand says “Pinned by hand”. Redrawn from the app’s sample data; store name changed.</figcaption>
             </figure>
             <p>Designing screens without settling this first would have spread the ambiguity everywhere. So we modelled the domain independently of any screen. We started with a design dash, an AI-facilitated modelling session I had developed earlier, and spent several hours working through the objects in her business. Then we kept refining them on the whiteboard in our office, drawing on the retail systems we had both worked on before. The result is one machine-readable file per object, with its attributes, actions and relationships, a schema, a generated graph and a small query tool. By my count today it holds 91 objects in 12 domains. More than half sit in the catalog domain; the rest of the business is drawn more thinly.</p>
             <p>Thirty-three design decisions were recorded along the way. The one that changed the most was a name.</p>
@@ -161,6 +239,13 @@
             <h2 id="navigation">Do you go to Fulfilment to find orders, or to Orders to fulfil them?</h2>
             <p>My co-founder and I disagreed about how staff should find their way around. One option was to organise the product by the work: fulfilment, inventory, dispatch. I argued for organising it by the things: orders, products, customers, with the work available wherever the thing is.</p>
             <p class="pullquote">A person looks at their dog and thinks “I should give her a bath.” They don’t think “what should I bathe? The dog? The car? The dishes?”</p>
+            <figure class="figure">
+              <div class="navs">
+                <div><h3>By the work</h3><ul><li><b>Fulfilment</b> <span>→ Orders</span></li><li><b>Inventory</b> <span>→ Products</span></li><li><b>Dispatch</b> <span>→ Orders</span></li></ul></div>
+                <div class="is-chosen"><h3>By the thing · main navigation</h3><ul><li><b>Orders</b> <span>→ Accept, pack, send</span></li><li><b>Products</b> <span>→ Price, publish</span></li><li><b>Customers</b></li></ul></div>
+              </div>
+              <figcaption>The two structures we argued over, simplified. Not the product’s actual menus.</figcaption>
+            </figure>
             <p>My case was that even when someone arrives with a task in mind, they usually know what it applies to. Someone who needs to fulfil orders can go to Orders and find fulfilment there. The things stay put while the work changes.</p>
             <p>We never fully agreed, and the product is a compromise. Objects hold the main navigation, which is why the screens on this page sit under Catalog and Orders. Actions appear in context on each object or in a second level of navigation. We haven’t tested the two approaches against each other, so I can’t yet say which serves which role better.</p>
           </div>
@@ -193,6 +278,10 @@
               <li><b>The order’s detail view</b> holds what a packer needs to understand and fulfil the purchase.</li>
               <li><b>A row in order history</b> helps staff find and review a past sale.</li>
             </ul>
+            <figure class="figure order-card">
+              <picture class="ui-crop" style="--ar: 1.27; --x: .503; --y: .198; --w: .234; --h: .295; --ar-p: 1.27"><img src="/assets/img/green-loom/ui-dispatch-board.webp" width="2880" height="1800" loading="lazy" alt="An order card on the dispatch board: Priya S., same-day delivery, order GL-1045, 21 items, Packing, $546.00. Collect $45.36 at handoff. A Mark ready button. Ordered 1 h 55 min ago."></picture>
+              <figcaption>The card: who, which stage, and the next action. Real Green Loom screen, sample data.</figcaption>
+            </figure>
             <p>The order is the same thing in all three. Each one shows a different part of it. Once we had that rhythm, from object to representation, the baseline designs for the other core objects came much faster, and I extended them to the remaining states and edge cases myself.</p>
             <p>A component library can make screens look consistent, but looking consistent doesn’t keep the meaning straight. So in envy, a component is registered against the object it represents, with the attributes and actions it uses, and a test fails if a component asks for something the object doesn’t have.</p>
             <figure class="figure breakout">
@@ -263,6 +352,6 @@
       <p class="fine"><span>© 2026 Aaron Benjamin</span><a href="/">Back to all work</a></p>
     </div>
   </footer>
-  <script type="module" src="/assets/stage/mount-BMAw8OIC.js"></script>
+  <script type="module" src="/assets/stage/mount-DPZQlT-J.js"></script>
 </body>
 </html>

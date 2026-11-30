@@ -14,6 +14,8 @@ import './order.css'
 type S = { scene: number; age: boolean; lane: number; handed: boolean }
 const STEPS = ['Record', 'Listing', 'Checkout', 'Board', 'Handoff']
 const LANES = ['On hold', 'In queue', 'Packing', 'Dispatched']
+// Other orders on the board, drawn as blank cards so the lanes read as a working board.
+const GHOSTS = [1, 2, 0, 2]
 const initial: S = { scene: 0, age: false, lane: 1, handed: false }
 const poster: S = { scene: 4, age: true, lane: 3, handed: true }
 
@@ -105,11 +107,13 @@ export default function GlOrder() {
               <Scene on={s.scene === 3 || s.scene === 4} k="board">
                 <div className="go-lanes" style={{ ['--lane' as string]: s.lane }}>
                   <div className="go-card" data-now={!s.handed || undefined}>
-                    <b>Order 1042</b><span>Coastal Haze · 3.5 g</span><span className="go-mode">Pickup</span>
+                    <b>Order 1042 <i>$32</i></b><span>Coastal Haze · 3.5 g</span><span className="go-mode">Pickup</span>
                   </div>
                   {LANES.map((l, i) => (
-                    <div key={l} className="go-lane">
+                    <div key={l} className="go-lane" data-here={s.lane === i || undefined}>
                       <p>{l}</p>
+                      <div className="go-slot" />
+                      {Array.from({ length: GHOSTS[i] }, (_, g) => <div key={g} className="go-ghost"><i /><i /></div>)}
                     </div>
                   ))}
                 </div>
