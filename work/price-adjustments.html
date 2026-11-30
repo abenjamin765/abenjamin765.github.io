@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/site.css?v=1795911636">
+  <link rel="stylesheet" href="/site.css?v=1795911637">
   <link rel="stylesheet" href="/assets/cases/markdown-demo.css">
 </head>
 <body>
@@ -59,8 +59,9 @@
           <div>
             <h2 id="problem">A routine request turned into a restart.</h2>
             <figure class="spot"><img src="/assets/img/spots/price-adjustments.webp" alt="Illustration: a puzzled associate in an orange apron tangled in a long receipt at a register." loading="lazy" width="1400" height="565"></figure>
-            <p>Order Up is the app Home Depot associates use to build orders in the aisle and at the service desk. Competitor price matches and discounts for damaged items happen many times a day in every store, yet Order Up had no consistent way to handle them, and its reason codes didn’t cover the situations associates actually ran into.</p>
-            <p>I visited 12 stores, watched associates work, and interviewed them and their managers. The workaround was the same everywhere: print a receipt, cancel the order, open a different app, scan the receipt to rebuild the order, apply the discount, then check out. Customers stood waiting through all of it.</p>
+            <p>Order Up is the app Home Depot associates use to build orders in the aisle and at the service desk. Competitor price matches and discounts for damaged items happen many times a day in every store, yet Order Up couldn’t handle them. That feature still lived in ESVS, the decade-old app Order Up was replacing, and my team’s brief was to bring Order Up to feature parity by the end of the year.</p>
+            <p>I visited 12 stores, watched associates work, and interviewed them and their managers. The workaround was the same everywhere: print a receipt, cancel the order, open a different app, scan the receipt to rebuild the order, apply the discount, then check out, often with a manager called over to help. Associates couldn’t predict which orders would need a markdown, so they were trained to start every order in Order Up and abandon it when one came up. Customers stood waiting through all of it.</p>
+            <p>I brought that back to the team. Our product manager checked it against store feedback and app analytics from stores across the country, and the same pattern showed up there: switching apps for a price adjustment was a major source of delay. Markdowns moved to the top of the list.</p>
             <figure class="flow" aria-label="Steps to apply one markdown, before and after">
               <div class="flow-row"><span class="flow-label">Before · 7 steps, 2 apps</span><ol><li>Print receipt</li><li>Cancel order</li><li>Open second app</li><li>Scan receipt</li><li>Rebuild order</li><li>Apply discount</li><li>Check out again</li></ol></div>
               <div class="flow-row is-after"><span class="flow-label">After · 3 steps, 1 app</span><ol><li>Apply markdown</li><li>Enter amount</li><li>Apply</li></ol></div>
@@ -71,13 +72,28 @@
           </div>
         </section>
 
+        <section class="chapter" aria-labelledby="brief">
+          <p class="label">The brief</p>
+          <div>
+            <h2 id="brief">The brief was to copy the old feature. It wasn’t worth copying.</h2>
+            <p>Before rebuilding markdowns in Order Up, I went back to a store to watch associates do one in ESVS. The old feature had five problems that a straight copy would have carried over:</p>
+            <ul>
+              <li><strong>Missing reason codes.</strong> Common situations had no code, so associates filed them under customer satisfaction by default. Reason codes feed store budgets, so the records were wrong, not just the screen.</li>
+              <li><strong>Dead reason codes.</strong> Some codes were no longer used and only added choices to get wrong.</li>
+              <li><strong>No order in view.</strong> Associates had to leave the order to apply a markdown to it.</li>
+              <li><strong>Dollars only.</strong> A percentage discount meant working out the dollar amount by hand.</li>
+              <li><strong>All or nothing.</strong> Six of the same item were one line, so a markdown meant for one damaged unit landed on all six.</li>
+            </ul>
+            <p>I showed this to my product and engineering partners, and we agreed that parity would preserve too much of it. The job changed from migrating the feature to redesigning it.</p>
+          </div>
+        </section>
+
         <section class="chapter" aria-labelledby="constraints">
           <p class="label">Constraints</p>
           <div>
             <h2 id="constraints">Flexibility had to live inside business rules.</h2>
             <ul>
-              <li><strong>Approval:</strong> markdowns over $50 need a manager, through an approval workflow that already existed and couldn’t change.</li>
-              <li><strong>Budget:</strong> each store has a fixed customer-satisfaction budget that markdowns draw from.</li>
+              <li><strong>Budget:</strong> each store has a fixed customer-satisfaction budget that markdowns draw from, so the reason a markdown is filed under matters to the store’s numbers.</li>
               <li><strong>Allocation:</strong> a markdown on the whole order has to be split across individual SKUs for inventory and finance.</li>
               <li><strong>Interruption:</strong> associates often leave an order mid-task for a phone call, another customer or another app, and have to find their place when they come back.</li>
             </ul>
@@ -87,11 +103,12 @@
         <section class="chapter" aria-labelledby="options">
           <p class="label">Options explored</p>
           <div>
-            <h2 id="options">Four patterns, tested in the stores.</h2>
-            <p>I started out arguing for a modal. It kept associates on the order instead of sending them to another screen, and that seemed like the whole point.</p>
-            <p>Then I tested four patterns with associates in their own stores, and the stores kept interrupting. After an interruption, associates often had to redo part of the task. The modal made that worse: it covered the item being adjusted, so after an interruption they lost track of which line they were changing.</p>
+            <h2 id="options">The modal passed in the lab and failed in the store.</h2>
+            <p>I started out arguing for a modal. It kept associates on the order instead of sending them to another screen, and that seemed like the whole point. In the usability lab, at a desk with no distractions, it tested well.</p>
+            <p>Then I took it into stores alongside three other patterns. Associates kept closing the modal to check something about the item they were changing, then reopened it and started the markdown again. Phone calls and other customers made it worse.</p>
+            <p>The obvious fix was to save a half-finished form. I dropped that idea because it only made leaving the modal cheaper. It did nothing about why associates left. Keeping them on the order wasn’t enough: they needed the markdown controls and the item’s details on screen at the same time.</p>
             <div class="options">
-              <div class="option"><span class="verdict">Dropped</span><div><strong>Modal dialog</strong>My first proposal, and quick to build. It kept associates on the order, but it hid the item they were changing.</div></div>
+              <div class="option"><span class="verdict">Dropped</span><div><strong>Modal dialog</strong>My first proposal, and it tested well in the lab. In stores it hid the item being changed, so associates closed it to look and then started over.</div></div>
               <div class="option"><span class="verdict">Dropped</span><div><strong>Separate page</strong>Plenty of space for the rules, but it broke the conversation with the customer. Associates couldn’t point to the price while explaining it.</div></div>
               <div class="option"><span class="verdict">Dropped</span><div><strong>Inline row editor</strong>Kept the context, but the row got too crowded for reason, type, amount and quantity, especially on handheld devices.</div></div>
               <div class="option chosen"><span class="verdict">Chosen</span><div><strong>Fly-out anchored to the item</strong>The item and the running total stay visible. The form has room for the rules, and an associate can come back to it after an interruption.</div></div>
@@ -113,10 +130,25 @@
         </section>
         <div class="bento" role="list">
           <article class="tile tile--wide tile--tint-orange" role="listitem"><div class="tile-copy"><h3>Anchor the form to the item</h3><p>The fly-out opens beside the line being changed, never over it. Price, discount and new total stay visible while the associate explains the math.</p></div><div class="tile-stage" data-stage="hd-anchor"></div></article>
-          <article class="tile tile--narrow tile--paper" role="listitem"><div class="tile-copy"><h3>Use their word</h3><p>“Adjustment” became “markdown,” the word associates already used. Training adopted it too.</p></div><div class="tile-stage" data-stage="hd-language"></div></article>
-          <article class="tile tile--narrow tile--dark" role="listitem"><div class="tile-copy"><h3>Rules inside the flow</h3><p>Over $50 hands off to manager approval with the order context attached. Every markdown records a reason.</p></div><div class="tile-stage" data-stage="hd-rules"></div></article>
-          <article class="tile tile--wide tile--tint-sand" role="listitem"><div class="tile-copy"><h3>Make every markdown reversible</h3><p>Apply, update or remove at the item or order level. Being able to undo is what made associates trust the feature over the workaround.</p></div><div class="tile-stage" data-stage="hd-reversible"></div></article>
+          <article class="tile tile--narrow tile--paper" role="listitem"><div class="tile-copy"><h3>Use their word</h3><p>“Adjustment” became “markdown,” the word associates already used. With store operations, I made it the same word in the app, the operating procedures and training.</p></div><div class="tile-stage" data-stage="hd-language"></div></article>
+          <article class="tile tile--narrow tile--dark" role="listitem"><div class="tile-copy"><h3>Rules inside the flow</h3><p>Under $50, the associate applies the markdown on the spot. Over $50, it hands off to manager approval with the order context attached. Every markdown records a reason.</p></div><div class="tile-stage" data-stage="hd-rules"></div></article>
+          <article class="tile tile--wide tile--tint-sand" role="listitem"><div class="tile-copy"><h3>Make every markdown reversible</h3><p>Apply, update or remove at the item or order level. A mistake costs one tap to fix, not a rebuilt order.</p></div><div class="tile-stage" data-stage="hd-reversible"></div></article>
         </div>
+
+        <section class="chapter" aria-labelledby="beyond">
+          <p class="label">Beyond the screen</p>
+          <div>
+            <h2 id="beyond">Four decisions that weren’t about layout.</h2>
+            <h3>Remove the approval instead of redesigning it</h3>
+            <p>Waiting for a manager was one of the biggest delays in a markdown. I could have made requesting approval faster. Store operations and I asked a different question: when is approval needed at all? We removed mandatory manager approval for markdowns under $50, so small adjustments stopped waiting on a manager. That was a change to store policy, and it did more for speed than any screen I drew.</p>
+            <h3>Three numbers for one markdown</h3>
+            <p>ESVS took a dollar amount. Associates thought about a markdown three ways: a percentage off, dollars off, or a new price. Which one they used depended on the associate and the sale. It also depended on the customer. When associates explained a goodwill markdown, they picked whichever number sounded bigger: 50% off a $2 item, but $20 off a $200 one. So the form accepts any of the three and shows the other two, and the associate has the number they want to say out loud.</p>
+            <h3>Rebuild the reason codes</h3>
+            <p>Before drawing screens, I worked through the reason codes with store operations: what each one was for, which were obsolete, and which common situations had none. We retired the dead codes and added the missing ones, so associates no longer had to file an ordinary markdown under customer satisfaction.</p>
+            <h3>Split the line once, for everyone</h3>
+            <p>Marking down one unit out of six meant splitting a line item, which Order Up couldn’t do. Partial returns and split payments needed the same thing. I took it to the product team that owned line items, and they agreed to build it as a shared capability. I then used their design in my prototype. The quantity field in the demo below is that split.</p>
+          </div>
+        </section>
 
         <section class="chapter" aria-labelledby="markdown-demo-title">
           <p class="label">Prototype</p>
@@ -137,13 +169,13 @@
               <div class="metric"><b>50</b><span>pilot stores for 90 days before rollout</span></div>
             </div>
             <p>In store testing, markdowns took less time than the receipt workaround. Pilot stores also recorded less unexplained shrink.</p>
-            <p>Because every markdown now records a reason code inside the order, adjustments that used to disappear into untracked workarounds became visible to store leadership. That visibility is where we attributed the shrink reduction. Leaders also reported that associates followed the standard procedure more often and felt more trusted to handle routine requests on the spot.</p>
+            <p>Because every markdown now records a reason code inside the order, adjustments that used to disappear into untracked workarounds became visible to store leadership. That visibility is where we attributed the shrink reduction. Leaders also reported that associates followed the standard procedure more often and felt more trusted to handle routine requests on the spot. With approval gone for markdowns under $50, managers were pulled away less often for small ones.</p>
           </div>
         </section>
 
         <div class="reflection">
           <p class="eyebrow">Looking back</p>
-          <p>I would have spent more time watching associates work before proposing anything. My modal was a reasonable answer to the problem as I understood it at my desk.</p>
+          <p>My mistake was where I tested. The lab took away the interruptions and the need to look things up, which were exactly what broke the modal, so it gave me good results for a design that didn’t fit the job. I now test in the place the work happens before I trust a result.</p>
         </div>
 
         <a class="next-case" href="/work/classroom-assignments.html">

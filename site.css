@@ -260,11 +260,14 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .flow { margin: 32px 0; display: grid; gap: 14px; }
 .flow-row { display: grid; gap: 8px; }
 .flow-label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.flow ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; counter-reset: step; }
-.flow li { counter-increment: step; font-size: 14px; padding: 6px 10px; border-radius: 8px; background: var(--paper-2); color: var(--ink-2); }
+.flow ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 0; counter-reset: step; }
+.flow li { counter-increment: step; position: relative; margin-right: 28px; font-size: 14px; padding: 6px 12px 6px 10px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); }
+.flow li:last-child { margin-right: 0; }
+.flow li:not(:last-child)::after { content: ""; position: absolute; left: calc(100% + 5px); top: 50%; width: 18px; height: 10px; translate: 0 -50%; background: var(--muted); clip-path: polygon(0 4px, 12px 4px, 12px 0, 18px 5px, 12px 10px, 12px 6px, 0 6px); }
 .flow li::before { content: counter(step); display: inline-block; min-width: 1.1em; margin-right: 6px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .flow-row.is-after li { background: #fdeee3; color: #9a3d0c; font-weight: 500; }
 .flow-row.is-after li::before { color: #c2410c; }
+.flow-row.is-after li:not(:last-child)::after { background: #c2410c; }
 .flow figcaption { font-size: 14px; color: var(--muted); }
 
 /* More-work thumbnails */

@@ -49,7 +49,7 @@
       <header class="wrap case-hero">
         <p class="eyebrow">Green Loom · Co-founder · Design and build</p>
         <h1>Everything behind the buy button.</h1>
-        <p class="deck">Green Loom is retail software for regulated stores: storefronts, catalog, orders and staff tools. I designed and built it with my co-founder. She runs her five stores on Green Loom, on its own deployment. This is the story of what we found behind an ordinary purchase, and what we decided to do about it.</p>
+        <p class="deck">Green Loom is retail software for regulated stores: storefronts, catalog, orders and staff tools. I designed and built it with my co-founder. Her five stores run on it every day. This is the story of what we found behind an ordinary purchase, and what we decided to do about it.</p>
         <a class="deck-link" href="/work/slides/green-loom.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>View as a slideshow<span aria-hidden="true">→</span></a>
       </header>
 
@@ -60,18 +60,32 @@
 
       <div class="wrap">
         <dl class="snapshot">
-          <div><dt>Role</dt><dd>Co-founder. I designed and built Green Loom, with my co-founder as co-decision-maker. The current version has 346 commits, all mine, most of them co-written with coding agents I directed.</dd></div>
-          <div><dt>Team</dt><dd>My co-founder, who owns and runs the dispensary and is Green Loom’s first operator, plus coding agents under my review (<a href="/work/many-hats.html">Many Hats</a>)</dd></div>
-          <div><dt>Timeline</dt><dd>Aug 2026 to now, across three generations of the product</dd></div>
-          <div><dt>Status</dt><dd>My co-founder runs her five stores on Green Loom, on its own deployment. What you see here is the demo build, with sample data.</dd></div>
-          <!-- TODO confirm: “Atlanta”, “demoed to other operators” and “public beta scheduled” were in Status; restore only once Aaron confirms. -->
+          <div><dt>Role</dt><dd>Co-founder and product design lead. My co-founder and I modelled the business and sketched the core screens together. I then designed the rest and built the product, with coding agents I directed.</dd></div>
+          <div><dt>Team</dt><dd>My co-founder, who owns and runs the stores and is Green Loom’s first operator, plus coding agents under my review (<a href="/work/many-hats.html">Many Hats</a>)</dd></div>
+          <div><dt>Timeline</dt><dd>Early 2026 to now. Separate tools for her stores came first, then Green Loom as one product from August 2026.</dd></div>
+          <div><dt>Status</dt><dd>Five stores run on Green Loom for point of sale, catalog, fulfillment and inventory control. The screens on this page come from the public demo build, which uses sample data and stand-ins for outside services.</dd></div>
         </dl>
 
         <section class="chapter" aria-labelledby="rabbit-hole">
           <p class="label">01 · The rabbit hole</p>
           <div>
             <h2 id="rabbit-hole">How hard could it be to open a store?</h2>
-            <p>Find something people want to buy. Put it on a shelf. Open the doors.</p>
+            <p>Green Loom didn’t start as a product. My co-founder and I both designed retail software at The Home Depot and stayed friends after we left. In early 2026 she was running a hemp retail business and asked if I wanted to build something together. We started with three separate tools for her stores: an order dispatch app, a way to log lab certificates, and a WordPress theme for her sites. Combining them and offering the result to other retailers was her idea, and it came later.</p>
+            <p>I learned the business by working in it. She taught me how her stores ran and what the rules asked of them, and I spent time working alongside her in the shop. Adding one product to the catalog looked like this:</p>
+            <ol>
+              <li>Open the lab certificate on the lab’s website.</li>
+              <li>Find the results that matter.</li>
+              <li>Retype them into WordPress.</li>
+              <li>Write a product description.</li>
+              <li>Write the search metadata.</li>
+              <li>Set prices.</li>
+              <li>Enter stock quantities.</li>
+              <li>Record the lot.</li>
+              <li>Prepare labels and disclosures.</li>
+            </ol>
+            <p>Every step copied information from one system to another by hand, and each copy was a chance to get it wrong.</p>
+            <p>I also studied the software she could have bought, reading its documentation and trying what I could. In my assessment there was a gap. Mainstream small-business platforms restricted the products she sold. Cannabis retail platforms had the specialist features, but were built and priced for much larger operators.</p>
+            <p>So the question became the one a new retailer would ask. Find something people want to buy. Put it on a shelf. Open the doors.</p>
             <p>In a regulated industry, that simple idea leads to a surprisingly complicated set of questions. Every product needs lab evidence before it can be listed. Every buyer has to be old enough, and someone has to check. Delivery depends on where the buyer lives and when they want it. The store might have to stop selling at short notice. And all of that has to hold on an ordinary Tuesday, not just on opening day.</p>
             <figure class="figure breakout">
               <div data-stage="gl-map" class="stage-slot"></div>
@@ -102,7 +116,7 @@
               <picture class="ui-crop" style="--ar: 2.64; --x: .017; --y: .265; --w: .853; --h: .517; --ar-p: .717; --px: .595; --pw: .231; --ph: .516"><img src="/assets/img/green-loom/ui-products.webp" width="2880" height="1800" loading="lazy" alt="The Green Loom products table. Paperwork column: Lab record checked, Lab record expired, Lab record unchecked. One price is marked Price pinned by hand; two quantities are flagged Low stock; statuses are Published or Draft."></picture>
               <figcaption>Catalog → Products, where the model shows: each row is a listing, the Paperwork column is the lab gate made visible, and a price set by hand says “Price pinned by hand”. Real Green Loom screen, rendered from the app’s sample data; store name changed.</figcaption>
             </figure>
-            <p>Designing screens without settling this first would have spread the ambiguity everywhere. So we modelled the domain independently of any screen: one machine-readable file per object, with its attributes, actions and relationships, a schema, a generated graph and a small query tool. By my count today it holds 91 objects in 12 domains. More than half sit in the catalog domain; the rest of the business is drawn more thinly.</p>
+            <p>Designing screens without settling this first would have spread the ambiguity everywhere. So we modelled the domain independently of any screen. We started with a design dash, an AI-facilitated modelling session I had developed earlier, and spent several hours working through the objects in her business. Then we kept refining them on the whiteboard in our office, drawing on the retail systems we had both worked on before. The result is one machine-readable file per object, with its attributes, actions and relationships, a schema, a generated graph and a small query tool. By my count today it holds 91 objects in 12 domains. More than half sit in the catalog domain; the rest of the business is drawn more thinly.</p>
             <p>Thirty-three design decisions were recorded along the way. The one that changed the most was a name.</p>
             <figure class="figure breakout">
               <div data-stage="gl-listing" class="stage-slot"></div>
@@ -141,28 +155,46 @@
           </div>
         </section>
 
+        <section class="chapter" aria-labelledby="navigation">
+          <p class="label">04 · Orders, or fulfilment?</p>
+          <div>
+            <h2 id="navigation">Do you go to Fulfilment to find orders, or to Orders to fulfil them?</h2>
+            <p>My co-founder and I disagreed about how staff should find their way around. One option was to organise the product by the work: fulfilment, inventory, dispatch. I argued for organising it by the things: orders, products, customers, with the work available wherever the thing is.</p>
+            <p class="pullquote">A person looks at their dog and thinks “I should give her a bath.” They don’t think “what should I bathe? The dog? The car? The dishes?”</p>
+            <p>My case was that even when someone arrives with a task in mind, they usually know what it applies to. Someone who needs to fulfil orders can go to Orders and find fulfilment there. The things stay put while the work changes.</p>
+            <p>We never fully agreed, and the product is a compromise. Objects hold the main navigation, which is why the screens on this page sit under Catalog and Orders. Actions appear in context on each object or in a second level of navigation. We haven’t tested the two approaches against each other, so I can’t yet say which serves which role better.</p>
+          </div>
+        </section>
+
         <section class="chapter" aria-labelledby="modular">
-          <p class="label">04 · Together, without being all-in-one</p>
+          <p class="label">05 · Together, without being all-in-one</p>
           <div>
             <h2 id="modular">Together, without being all-in-one.</h2>
             <p>Retailers are pushed to choose between separate specialist tools and one platform that does everything. We wanted a third option: capabilities a store could adopt one at a time, all sharing the same understanding of the business.</p>
-            <p>Today Green Loom is one product in one codebase, and it has no POS or inventory integrations. What “modular” means right now is four seams we built on purpose:</p>
+            <p>Today Green Loom is one product in one codebase. What “modular” means right now is four seams we built on purpose:</p>
             <ul>
               <li><b>A shared object model,</b> so every part of the product names things the same way.</li>
-              <li><b>A shared design system,</b> envy, used by both the staff and the shopper screens.</li>
+              <li><b>A shared design system,</b> which we call envy, used by both the staff and the shopper screens.</li>
               <li><b>Capability-based permissions:</b> Owner, Manager and Crew roles, and specific capabilities such as reopening after a closure.</li>
-              <li><b>Vendor-adapter seams</b> for age verification, reading lab reports and importing delivery zones. Each one runs on a test adapter or offline data today.</li>
+              <li><b>Vendor-adapter seams</b> for age verification, reading lab reports and importing delivery zones. In her stores a third party verifies a buyer’s age before the order is placed. In the demo build each seam runs on a stand-in.</li>
             </ul>
-            <p>The longer plan is a family of nine modules: Storefront, Studio, Rules, Connect, Flow, Dispatch, Staff, Audit and Insights. That is direction, not built. The storefront, the dispatch board and staff roles exist; the others are deferred or don’t exist yet.</p>
+            <p>The longer plan is a family of modules a store could adopt separately. That is direction, not something we have built.</p>
           </div>
         </section>
 
         <section class="chapter" aria-labelledby="envy">
-          <p class="label">05 · Same thing, different needs</p>
+          <p class="label">06 · Same thing, different needs</p>
           <div>
             <h2 id="envy">Same thing, different needs.</h2>
-            <p>A shopper browsing a product and a packer counting it need different things from related records. A component library can make their screens look consistent, but looking consistent doesn’t keep the meaning straight.</p>
-            <p>So in envy, a component is registered against an object. Each entry says which object it represents, which related objects it reads through, its context, and which attributes and actions it uses. A test checks every entry against the object library’s graph and fails if one asks for something that doesn’t exist.</p>
+            <p>Take an order. It holds the products bought, their quantities and prices, the customer, and a set of states such as paid, verified, pending and needs attention. Those states decide what staff can do next: accept it, pack it, send it. Showing all of that everywhere would bury the one thing each person came for.</p>
+            <p>My co-founder and I worked out what an order should look like together, sketching in Figma and building working prototypes with Claude Code. After several rounds we settled on three representations of the same order:</p>
+            <ul>
+              <li><b>A card on the dispatch board</b> answers who the customer is and where the order is in the process.</li>
+              <li><b>The order’s detail view</b> holds what a packer needs to understand and fulfil the purchase.</li>
+              <li><b>A row in order history</b> helps staff find and review a past sale.</li>
+            </ul>
+            <p>The order is the same thing in all three. Each one shows a different part of it. Once we had that rhythm, from object to representation, the baseline designs for the other core objects came much faster, and I extended them to the remaining states and edge cases myself.</p>
+            <p>A component library can make screens look consistent, but looking consistent doesn’t keep the meaning straight. So in envy, a component is registered against the object it represents, with the attributes and actions it uses, and a test fails if a component asks for something the object doesn’t have.</p>
             <figure class="figure breakout">
               <div data-stage="gl-chain" class="stage-slot"></div>
               <figcaption>Object → registry → component: an inventory record’s on-hand quantity, from its definition to the stock row staff use.</figcaption>
@@ -173,7 +205,7 @@
         </section>
 
         <section class="chapter" aria-labelledby="order">
-          <p class="label">06 · All of that, just to place an order</p>
+          <p class="label">07 · All of that, just to place an order</p>
           <div>
             <h2 id="order">All of that, just to place an order.</h2>
             <p>The point of the model, the rules and the registry is that an ordinary task should feel ordinary. Here is one order, start to finish:</p>
@@ -182,11 +214,11 @@
               <figcaption>One order through five scenes. Sample data and a fictional store.</figcaption>
             </figure>
             <ol>
-              <li><b>Create the record.</b> Staff build the product from its files in nine visible steps. In this build those steps run on sample output, not a live model.</li>
+              <li><b>Create the record.</b> Staff upload the product’s files, such as its lab certificate and label, and the software drafts the record from them in nine visible steps: it pulls the lab results into catalog fields and drafts the description and search metadata. Nothing gets published without a person reviewing it. In the demo build these steps run on sample output.</li>
               <li><b>Publish the listing.</b> The listing goes live only with lab evidence and a price, and the shopper sees it in the storefront.</li>
-              <li><b>Check eligibility.</b> Checkout refuses a closed store, a paused method or an address outside the delivery zone, and says what to do instead. The age check runs on a test adapter here; real age verification isn’t connected yet.</li>
+              <li><b>Check eligibility.</b> Checkout refuses a closed store, a paused method or an address outside the delivery zone, and says what to do instead. In her stores a third party verifies the buyer’s age before the order is placed.</li>
               <li><b>Manage the order.</b> It lands on the four-lane dispatch board shown at the top of this page, where staff accept it, pack it and send it.</li>
-              <li><b>Hand it over.</b> “Check the buyer’s ID and age before handing this over, then confirm it.” Payment happens at handoff, and the order’s timeline keeps the history.</li>
+              <li><b>Hand it over.</b> “Check the buyer’s ID and age before handing this over, then confirm it.” In this example payment is collected at handoff. How payment works differs by sales channel, as each channel’s regulations require. The order’s timeline keeps the history.</li>
             </ol>
           </div>
         </section>
@@ -195,13 +227,15 @@
           <p class="label">What is built, what is next</p>
           <div>
             <h2 id="built">What is built, what is next.</h2>
-            <p>The current version took about three weeks, from 5 to 28 November, after a design dash in August and a 139-commit prototype. In this build:</p>
+            <p>The current version is a rebuild. It took about three weeks, from 5 to 28 November, because the modelling and a 139-commit prototype came first. In the demo build:</p>
             <ul>
               <li><b>Built:</b> the shopper storefront with cart, four-stage checkout and order tracking; the catalog with its lab-result gate; orders and the four-lane dispatch board; staff accounts and roles; closures and pauses; envy; and the object library.</li>
-              <li><b>Not connected yet:</b> real age verification, card payments, and any POS or inventory system. The AI steps and lab-report reader run on sample output.</li>
-              <li><b>Deferred:</b> a standalone rules engine, Law Hub, Studio, Connect, Insights and an audit page. The audit data is recorded, but there is no screen for it.</li>
+              <li><b>Stand-ins in the demo:</b> age verification, payments, the AI drafting steps and the lab-report reader.</li>
+              <li><b>Deferred:</b> a standalone rules engine and an audit screen. The audit data is already recorded.</li>
             </ul>
-            <p>The model’s foundational decisions were made around one operator’s way of working, and the next step is to test them with other retailers. That operator, my co-founder, runs her five stores on Green Loom today, on its own deployment.</p>
+            <p>What changed for the operator is that the work now happens in one place. Her five stores run point of sale, catalog, fulfillment and inventory control on Green Loom. I don’t have before-and-after measurements to show for it yet.</p>
+            <p>The model’s foundational decisions were made around one operator’s way of working. That is its main limit today.</p>
+            <p>The reason to keep going is what happens when the rules change. A new rule can mean pulling products, rewriting catalog entries and relabelling stock at short notice. For a small retailer doing that by hand it can be overwhelming, and some close. We think most retailers want to comply and lack the tools, and that software which helps them also gives regulators more consistent records.</p>
           </div>
         </section>
 

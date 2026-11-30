@@ -41,15 +41,17 @@
 .c-bleed .demo { --hb: calc(47.2 * var(--u)); width: 100%; align-self: end; border-radius: 0; }
 
 /* Language + reversible: two captioned beats, read left to right. */
-.c-pair { grid-template-columns: minmax(0, 5fr) auto minmax(0, 7fr); column-gap: calc(1.4 * var(--u)); align-items: center; }
+/* Columns share the demos' aspect ratios, so both demos come out the same height and line up top and bottom. */
+.c-pair { grid-template-columns: minmax(0, 1.133fr) minmax(0, 2.333fr); grid-template-rows: auto auto; column-gap: calc(4 * var(--u)); row-gap: calc(2.4 * var(--u)); align-content: center; }
 .c-pair > * { grid-column: auto; }
 .c-pair > #reversible { display: none; }
-.beat { display: grid; gap: calc(2 * var(--u)); align-content: center; }
+.beat { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.beat .copy { align-content: start; }
 .beat .copy { gap: calc(.8 * var(--u)); }
 .stage .beat h2 { font-size: calc(2.7 * var(--u)); max-width: 20ch; }
 .stage .beat .lede { font-size: var(--t-body); max-width: 40ch; }
-.beat .demo { --hb: calc(34 * var(--u)); width: 100%; }
-.pair-arrow { width: calc(3 * var(--u)); height: auto; color: var(--muted); }
+.beat .demo { --hb: calc(34 * var(--u)); width: 100%; align-self: start; }
+.pair-arrow { display: none; }
 
 @media (orientation: portrait) and (max-width: 700px) {
   .c-bleed { padding: 0; row-gap: 3cqw; align-items: start; }
@@ -57,16 +59,16 @@
   .c-bleed .lede { padding: 0 7cqw; }
   .stage .c-bleed h2 { white-space: normal; }
   .c-bleed .demo { --hb: 112cqw; width: min(100%, calc(var(--hb) * var(--ar))); margin-top: 2cqw; }
-  .c-pair { grid-template-columns: minmax(0, 1fr); row-gap: 3cqw; align-content: center; }
-  .c-pair .beat { gap: 3cqw; }
+  .c-pair { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 5cqw; align-content: center; }
+  .c-pair .beat { grid-row: auto; grid-template-rows: none; gap: 3cqw; }
   .stage .beat h2 { font-size: 5.6cqw; }
   .stage .beat .lede { font-size: var(--t-small); }
   .beat .demo { --hb: 40cqw; width: min(100%, calc(var(--hb) * var(--ar))); }
-  .pair-arrow { rotate: 90deg; width: 7cqw; justify-self: center; }
 }
 
 /* Insight: the statement centred over the cartoon, which spans the bottom and bleeds into the bottom padding. */
 #insight .statement { grid-column: 1 / -1; justify-self: center; text-align: center; max-width: 22ch; text-wrap: balance; }
+#insight .turn { display: block; color: var(--accent); }
 #insight .frame.c-art--band .spot-art { justify-self: center; width: auto; max-width: 100%; height: calc(100% + var(--pad) - 1 * var(--u)); }
 @media (orientation: portrait) and (max-width: 700px) {
   #insight .frame.c-art--band .spot-art { height: auto; width: 100%; justify-self: stretch; }

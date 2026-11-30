@@ -56,6 +56,8 @@ html { scroll-snap-type: y mandatory; }
 .stage .statement { font-size: var(--t-statement); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; max-width: 20ch; text-wrap: balance; }
 .slide--dark .label { color: #a1a1aa; }
 .slide--dark .lede { color: #c4c4cc; }
+/* A short line that fits its column on one line: lift the measure so it is not broken in two. */
+.stage :is(h1, h2, .statement).fit { max-width: none; }
 .stage .statement--long { font-size: calc(var(--t-statement) * .78); max-width: 26ch; }
 .copy { display: grid; gap: var(--gap); align-content: center; }
 

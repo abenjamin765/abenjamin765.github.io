@@ -54,7 +54,7 @@
     const result = calculation(), approval = !result.error && result.total > 5000;
     value.max = type.value === 'percent' ? 100 : active.price / 100;
     $('#markdown-value-label').textContent = type.value === 'percent' ? 'Amount (%)' : type.value === 'price' ? 'New price ($)' : 'Amount ($)';
-    $('#markdown-preview').textContent = result.error ? '' : `${currency(result.unit)} off each × ${result.qty} = ${currency(result.total)} markdown`;
+    $('#markdown-preview').textContent = result.error ? '' : `${currency(result.unit)} off each · ${+(result.unit / active.price * 100).toFixed(1)}% off · new price ${currency(active.price - result.unit)}. ${result.qty} of ${available()}, ${currency(result.total)} markdown in all.`;
     $('#markdown-error').hidden = !result.error && !approval;
     $('#markdown-error').textContent = result.error || (approval ? 'Markdowns over $50 require manager approval.' : '');
     $('.markdown-demo__apply').disabled = Boolean(result.error || approval);

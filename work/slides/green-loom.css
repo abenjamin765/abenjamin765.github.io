@@ -77,7 +77,39 @@
 @media (prefers-reduced-motion: reduce) { .stage * { --d: 0ms !important; } }
 
 /* ---------- Phone portrait (9:16) ---------- */
+/* Products mockup: a drawn redesign of the catalog table, one compact row per listing. */
+.pm { --hb: calc(40 * var(--u)); border: 1px solid var(--rule); background: var(--paper); font-size: calc(1.25 * var(--u)); line-height: 1.3; color: var(--ink); }
+.c-top .pm { --hb: calc(40 * var(--u)); }
+.pm table { width: 100%; border-collapse: collapse; }
+.pm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pm :is(th, td) { padding: calc(1.05 * var(--u)) calc(1.4 * var(--u)); text-align: left; vertical-align: middle; font-weight: 400; border-top: 1px solid var(--rule); }
+.pm thead th { border-top: 0; background: var(--paper-2); font-size: calc(1.05 * var(--u)); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding-block: calc(.8 * var(--u)); }
+.pm small { display: block; margin-top: calc(.25 * var(--u)); font-size: calc(1.05 * var(--u)); color: var(--muted); }
+.pm-prod { display: flex; align-items: center; gap: calc(1.1 * var(--u)); }
+.pm-prod b { font-weight: 600; }
+.pm-thumb { flex: none; display: grid; place-items: center; width: calc(3.4 * var(--u)); aspect-ratio: 1; border-radius: calc(.7 * var(--u)); background: var(--paper-2); color: var(--muted); }
+.pm-thumb svg { width: 52%; }
+.pm-sku { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: calc(1.05 * var(--u)); color: var(--ink-2); white-space: nowrap; }
+.pm .pm-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pm-field { display: inline-block; min-width: calc(5.4 * var(--u)); padding: calc(.35 * var(--u)) calc(.8 * var(--u)); border: 1px solid var(--rule); border-radius: calc(.5 * var(--u)); }
+.pm .pm-pin { color: #1d4ed8; }
+.pm .pm-low { color: #b45309; font-weight: 500; }
+.pm-lab { display: inline-flex; align-items: center; gap: calc(.55 * var(--u)); font-weight: 500; white-space: nowrap; }
+.pm-lab::before { content: ""; width: calc(.8 * var(--u)); aspect-ratio: 1; border-radius: 50%; background: currentColor; }
+.pm-lab--ok { color: #166534; }
+.pm-lab--bad { color: #b91c1c; }
+.pm-lab--warn { color: #a16207; }
+.pm-status { white-space: nowrap; }
+.pm-dot { display: inline-block; width: calc(.7 * var(--u)); aspect-ratio: 1; margin-right: calc(.6 * var(--u)); border-radius: 50%; background: #16a34a; }
+.pm-dot--off { background: none; box-shadow: inset 0 0 0 1.5px var(--muted); }
+
 @media (orientation: portrait) and (max-width: 700px) {
+  .pm, .c-top .pm { --hb: 100cqw; font-size: 3.1cqw; }
+  .pm :is(th, td) { padding: 2.2cqw 2.4cqw; }
+  .pm thead th, .pm small, .pm-sku { font-size: 2.6cqw; }
+  .pm :is(.pm-sku, .pm-status, .pm-thumb, .pm-price) { display: none; }
+  .pm-lab { white-space: normal; align-items: baseline; }
+  .pm-field { min-width: 0; padding: 1cqw 2cqw; }
   #start .lede { display: none; }  /* the phone frame gives the title demo the room instead */
   #start .ui { --hb: 96cqw; }
   .ui { --cx: var(--px, var(--x, 0)); --cy: var(--py, var(--y, 0)); --cw: var(--pw, var(--w, 1)); --ch: var(--ph, var(--h, 1)); }

@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/site.css?v=1795911636">
   <script>document.documentElement.classList.add('deck-ready')</script>
-  <link rel="stylesheet" href="/slides.css?v=1795910684">
-  <link rel="stylesheet" href="/work/slides/green-loom.css?v=1796200000">
+  <link rel="stylesheet" href="/slides.css?v=1795910685">
+  <link rel="stylesheet" href="/work/slides/green-loom.css?v=1796200002">
 </head>
 <body>
   <header class="deck-bar">
@@ -33,7 +33,7 @@
           <p class="label">Green Loom · Co-founder</p>
           <h1>Everything behind the buy button.</h1>
           <p class=”lede”>An operations platform for regulated retail: a catalog with a lab-record gate on publishing, orders dispatched through four lanes, and rules that derive from what the system holds — not typed as claims.</p>
-          <p class=”byline”>Designed and built with my co-founder as co-decision-maker · all my engineering, partly written with AI coding tools I directed · August 2026 to now</p>
+          <p class=”byline”>Modelled and sketched with my co-founder · designed and built by me, with AI coding tools I directed · early 2026 to now</p>
         </div>
         <figure class="at">
           <picture class="demo ui" style="--ar-l: 1.096; --x: 0; --y: 0; --w: .5; --h: .73; --ar-p: .711; --pw: 1; --ph: .65"><source media="(orientation: portrait) and (max-width: 700px)" srcset="/assets/img/green-loom/ui-dispatch-board-phone.webp" width="780" height="1688"><img src="/assets/img/green-loom/ui-dispatch-board.webp" width="2880" height="1800" loading="lazy" alt="The Green Loom order board: an order on hold with an exception and a Retry button, a guest pickup waiting for payment with 25 minutes left, and a pickup in the queue marked Late."></picture>
@@ -76,7 +76,46 @@
           <p class="lede">Each row is a listing. Paperwork shows whether its lab record is checked, expired or unchecked, and a price someone set by hand says so.</p>
         </div>
         <figure class="at">
-          <picture class="demo ui" style="--ar-l: 2.64; --x: .017; --y: .265; --w: .853; --h: .517; --ar-p: .717; --px: .595; --pw: .231; --ph: .516"><img src="/assets/img/green-loom/ui-products.webp" width="2880" height="1800" loading="lazy" alt="The Green Loom products table. Paperwork column: Lab record checked, Lab record expired, Lab record unchecked. One price is marked Price pinned by hand; two quantities are flagged Low stock; statuses are Published or Draft."></picture>
+          <div class="demo pm" style="--ar-l: 2.7; --ar-p: 2">
+            <table>
+              <caption class="pm-sr">Proposed products table: four listings with price, quantity, paperwork and status.</caption>
+              <thead><tr><th scope="col">Listing</th><th scope="col" class="pm-sku">SKU</th><th scope="col" class="pm-num pm-price">Price</th><th scope="col" class="pm-num">On hand</th><th scope="col">Paperwork</th><th scope="col" class="pm-status">Status</th></tr></thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span class="pm-prod"><span class="pm-thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 0v18M4 7l8 4 8-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>Coastal Haze Flower</b><small>Elm Street · 3.5 g · Flower</small></span></span></th>
+                  <td class="pm-sku">ELM-HAZE-3-5</td>
+                  <td class="pm-num pm-price"><span class="pm-field">$42.00</span></td>
+                  <td class="pm-num"><span class="pm-field">14</span></td>
+                  <td><span class="pm-lab pm-lab--ok">Lab record checked</span><small>Receipt on file · 1 photo</small></td>
+                  <td class="pm-status"><span class="pm-dot"></span>Published</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="pm-prod"><span class="pm-thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 0v18M4 7l8 4 8-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>Zero Stock Vapor</b><small>Elm Street · 1 g cart · Vapes</small></span></span></th>
+                  <td class="pm-sku">ELM-VAPOR-1</td>
+                  <td class="pm-num pm-price"><span class="pm-field">$36.00</span></td>
+                  <td class="pm-num"><span class="pm-field">0</span><small class="pm-low">Low stock</small></td>
+                  <td><span class="pm-lab pm-lab--bad">Lab record expired</span><small>No receipt · 1 photo</small></td>
+                  <td class="pm-status"><span class="pm-dot"></span>Published</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="pm-prod"><span class="pm-thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 0v18M4 7l8 4 8-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>Blue Dream Rechargeable Vape</b><small>Cloud Nine · 0.5 g · Vapes</small></span></span></th>
+                  <td class="pm-sku">CN-BDREAM-05</td>
+                  <td class="pm-num pm-price"><span class="pm-field">$38.00</span><small class="pm-pin">Pinned by hand</small></td>
+                  <td class="pm-num"><span class="pm-field">9</span></td>
+                  <td><span class="pm-lab pm-lab--warn">Lab record unchecked</span><small>No receipt · 1 photo</small></td>
+                  <td class="pm-status"><span class="pm-dot pm-dot--off"></span>Draft</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="pm-prod"><span class="pm-thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 0v18M4 7l8 4 8-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>Strawberry Gummies</b><small>Field Day · 10 pk · 100 mg · Edibles</small></span></span></th>
+                  <td class="pm-sku">FD-STRAW-10</td>
+                  <td class="pm-num pm-price"><span class="pm-field">$24.00</span></td>
+                  <td class="pm-num"><span class="pm-field">2</span><small class="pm-low">Low stock</small></td>
+                  <td><span class="pm-lab pm-lab--ok">Lab record checked</span><small>Receipt on file · 1 photo</small></td>
+                  <td class="pm-status"><span class="pm-dot"></span>Published</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </figure>
       </div></div>
     </section>
@@ -131,7 +170,7 @@
             <li><b>Capability-based permissions</b>Owner, Manager and Crew</li>
             <li><b>Vendor-adapter seams</b>age checks, lab reports, zone import</li>
           </ul>
-          <p class="lede">A family of nine modules is the direction, not built. There are no POS or inventory integrations yet.</p>
+          <p class="lede">A family of modules a store could adopt separately is the direction, not built.</p>
         </div>
       </div></div>
     </section>
@@ -180,7 +219,7 @@
       <div class="stage"><div class="frame c-bounds">
         <div class="copy">
           <p class="label">Outcome</p>
-          <p class="statement statement--long">My co-founder runs her five stores on Green Loom, on its own deployment.</p>
+          <p class="statement statement--long">Five stores run on Green Loom: point of sale, catalog, fulfillment and inventory control.</p>
           <p class="lede">The build shown here is the demo, on sample data.</p>
         </div>
         <div class="bounds">
@@ -194,11 +233,11 @@
             </ul>
           </div>
           <div>
-            <p class="bounds-h">Not yet</p>
+            <p class="bounds-h">Stand-ins in the demo</p>
             <ul class="facts">
-              <li>Real age verification and card payments</li>
-              <li>POS or inventory integrations</li>
-              <li>A rules engine, Law Hub or analytics</li>
+              <li>Age verification, done by a third party in the stores</li>
+              <li>Payments, which differ by sales channel</li>
+              <li>AI drafting and the lab-report reader</li>
             </ul>
           </div>
         </div>
@@ -210,7 +249,7 @@
         <div class="copy">
           <p class="label">What I learned</p>
           <p class="statement statement--long">All of that work, just to make an ordinary task feel ordinary.</p>
-          <p class="lede">The decisions that mattered most didn’t start with screens. They started with what things are and which rules apply to them. Next: test that model with more retailers than one.</p>
+          <p class="lede">The decisions that mattered most didn’t start with screens. They started with what things are and which rules apply to them.</p>
         </div>
         <p class="links">
           <a href="/work/green-loom.html">Read the full case</a>
