@@ -4,7 +4,7 @@ import { MacPointer } from '../../../kit/cursors'
 import './rooms.css'
 
 // Shapes case, visual 13 (together mode). See sh-rooms/index.tsx for the
-// opening chat illustration. This file holds the shared workspace visual
+// opening handoff illustration. This file holds the shared workspace visual
 // used by sh-together: the same materials in one room, wall dissolved,
 // both pointers on the same step.
 

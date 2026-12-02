@@ -45,6 +45,13 @@ export interface StageProps<S> {
   cursor?: { at: Target | { wide: Target; compact: Target }; kind?: CursorKind; style?: CursorStyle; still?: boolean; ripple?: boolean; idle?: number | false }
   play?: Play
   /**
+   * How much of the stage (0 to 1, of the stage or the viewport, whichever is
+   * shorter) must have scrolled into view before the script starts. Default 0:
+   * any sliver starts it. Give a `once` stage about 0.6 so its one run isn't
+   * spent while most of it is still below the fold.
+   */
+  seen?: number
+  /**
    * A second, smaller design for narrow containers. Below `below` px of
    * container width the stage uses this size, the render's `layout` argument
    * (and `useLook().layout` inside the stage) and data-layout become 'compact', and the script restarts. Build the
@@ -97,6 +104,7 @@ export function Stage<S extends object>({
   cursor,
   hover,
   play: playProp = 'loop',
+  seen = 0,
   compact,
   keys: keysAt = 'bottom',
   palette = 'accent',
@@ -523,12 +531,15 @@ export function Stage<S extends object>({
 
     const markOffscreen = () => stage.toggleAttribute('data-offscreen', !onScreen || document.hidden)
     markOffscreen()
+    // `seen` pulls the viewport's bottom edge up, so the stage only counts as
+    // on screen once that much of it has cleared the fold
+    const need = Math.round(seen * Math.min(root.getBoundingClientRect().height, window.innerHeight))
     const io = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting
       // Off screen its CSS animations pause too, so nothing runs out of view
       markOffscreen()
       onScreen ? start() : stop()
-    })
+    }, need ? { rootMargin: `0px 0px -${need}px 0px` } : undefined)
     io.observe(root)
     const onVisibility = () => {
       markOffscreen()
@@ -558,7 +569,7 @@ export function Stage<S extends object>({
       autoRef.current = null
       cancelReset()
     }
-  }, [still, script, makeAct, play, layout]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [still, script, makeAct, play, layout, seen]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useLayoutEffect(() => {
     if (cursor && !still && !dragging.current) autoRef.current?.(pos.current)

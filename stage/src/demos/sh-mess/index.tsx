@@ -1,63 +1,123 @@
-import { useMemo } from 'react'
-import { Stage, type Act } from '../../../kit'
+import type { CSSProperties } from 'react'
+import { Boxes, Compass, Layers2, Lightbulb, PanelsTopLeft, RotateCcw } from 'lucide-react'
+import { Stage, type Act, type Layout } from '../../../kit'
 import './mess.css'
 
-// Shapes case, visual 03: design is a messy activity. One continuous line
-// draws left to right; it loops, doubles back and crosses itself before it
-// leaves calmer, with a small return at the end (design continues). Labels
-// are examples of activities, not numbered phases. Plays once and holds.
+const milestones = {
+  question: { label: 'Question', Icon: Lightbulb },
+  prototype: { label: 'Prototype', Icon: PanelsTopLeft },
+  explore: { label: 'Explore', Icon: Compass },
+  model: { label: 'Model', Icon: Boxes },
+  reconsider: { label: 'Reconsider', Icon: RotateCcw },
+  synthesize: { label: 'Synthesize', Icon: Layers2 },
+} as const
 
-type S = { drawn: boolean }
+type Milestone = keyof typeof milestones
+type Point = readonly [x: number, y: number]
+type Leg = readonly [from: Milestone, to: Milestone]
 
-async function script(a: Act<S>) {
-  await a.wait(400)
-  await a.set({ drawn: true })
+const matrix = [
+  ['question', 'prototype', 'explore'],
+  ['model', 'reconsider', 'synthesize'],
+] as const
+
+const wide = {
+  width: 960, height: 480,
+  columns: [174, 480, 786], rows: [143, 323],
+}
+const compact = {
+  width: 358, height: 480,
+  columns: [103, 255], rows: [96, 231, 366],
 }
 
-const WIDE = {
-  d: 'M24 345 C 120 345, 150 180, 230 225 S 300 435, 250 375 S 200 300, 330 165 S 470 390, 420 405 S 360 255, 470 240 S 560 90, 620 210 S 560 375, 640 345 S 740 225, 800 285 C 850 330, 890 300, 936 294',
-  dots: [[0.07, 'Question'], [0.21, 'Model'], [0.35, 'Explore'], [0.5, 'Prototype'], [0.66, 'Reconsider'], [0.87, 'Synthesize']] as const,
-}
-const COMPACT = {
-  d: 'M20 40 C 120 40, 300 30, 300 100 S 80 110, 90 170 S 300 150, 270 220 S 60 200, 120 280 S 330 260, 300 330 C 280 380, 200 390, 338 396',
-  dots: [[0.06, 'Question'], [0.22, 'Model'], [0.38, 'Explore'], [0.54, 'Prototype'], [0.72, 'Reconsider'], [0.9, 'Synthesize']] as const,
+// A repeatable route that starts in the middle of the work and revisits earlier ideas.
+const walk = [
+  'prototype', 'model', 'reconsider', 'explore', 'synthesize',
+  'reconsider', 'question', 'prototype', 'explore', 'reconsider',
+  'model', 'question', 'prototype',
+] as const satisfies readonly Milestone[]
+
+const legs: Leg[] = walk.slice(1).map((to, index) => [walk[index], to])
+const trackKey = ([a, b]: Leg) => [a, b].sort().join('-')
+const tracks = Array.from(new Map(legs.map(leg => [trackKey(leg), leg])).values())
+
+function place(layout: Layout): Record<Milestone, Point> {
+  const points = matrix.flatMap((row, r) => row.map((id, c) => [
+    id,
+    layout === 'compact' ? [compact.columns[r], compact.rows[c]] : [wide.columns[c], wide.rows[r]],
+  ]))
+  return Object.fromEntries(points) as Record<Milestone, Point>
 }
 
-// The labelled points sit on the line itself, at fractions of its length
-function useDots(d: string, dots: readonly (readonly [number, string])[]) {
-  return useMemo(() => {
-    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path')
-    p.setAttribute('d', d)
-    const L = p.getTotalLength()
-    return dots.map(([f, t]) => { const q = p.getPointAtLength(L * f); return [q.x, q.y, t] as const })
-  }, [d, dots])
+const positions = { wide: place('wide'), compact: place('compact') }
+const distance = ([x1, y1]: Point, [x2, y2]: Point) => Math.hypot(x2 - x1, y2 - y1)
+const segment = ([x1, y1]: Point, [x2, y2]: Point) => `M${x1} ${y1} L${x2} ${y2}`
+
+function travelTime([from, to]: Leg, layout: Layout) {
+  const points = positions[layout]
+  const pace = layout === 'compact' ? 2.15 : 1.25
+  return Math.round(410 + distance(points[from], points[to]) * pace)
 }
 
-function Line({ g, w, h, drawn }: { g: typeof WIDE | typeof COMPACT; w: number; h: number; drawn: boolean }) {
-  const pts = useDots(g.d, g.dots)
+type Scene = { current: Milestone; leg: number | null; still: boolean }
+const initial: Scene = { current: walk[0], leg: null, still: false }
+const poster: Scene = { current: 'reconsider', leg: null, still: true }
+
+async function script(act: Act<Scene>) {
+  await act.wait(340)
+  for (const [index, leg] of legs.entries()) {
+    await act.set({ leg: index })
+    await act.wait(travelTime(leg, act.layout))
+    await act.set({ leg: null, current: leg[1] })
+    await act.wait(index % 3 === 1 ? 290 : 120)
+  }
+}
+
+function Trace({ leg, layout }: { leg: Leg; layout: Layout }) {
+  const [from, to] = leg
+  const points = positions[layout]
+  const tail = Math.min(52, (100 * (layout === 'compact' ? 46 : 74)) / distance(points[from], points[to]))
+  const style = { '--ms-tail': tail, '--ms-duration': `${travelTime(leg, layout)}ms` } as CSSProperties
+  const path = segment(points[from], points[to])
   return (
-    <svg className="ms-svg" viewBox={`0 0 ${w} ${h}`} width={w} height={h} data-drawn={drawn || undefined} aria-hidden>
-      <path className="ms-line" d={g.d} pathLength={1} />
-      {pts.map(([x, y, t], i) => (
-        <g key={t} className="ms-dot" style={{ transitionDelay: `${0.35 + i * 0.28}s` }}>
-          <circle cx={x} cy={y} r={5} />
-          <text x={x} y={y - 14} textAnchor="middle">{t}</text>
-        </g>
-      ))}
+    <g className="ms-trace" style={style} strokeDasharray={`${tail} 170`}>
+      <path className="ms-trace-glow" d={path} pathLength={100} />
+      <path className="ms-trace-line" d={path} pathLength={100} />
+    </g>
+  )
+}
+
+function Matrix({ scene, layout }: { scene: Scene; layout: Layout }) {
+  const geometry = layout === 'compact' ? compact : wide
+  const points = positions[layout]
+  const stillTrail = (['prototype', 'model', 'reconsider', 'explore'] as const).map((id, i) => `${i === 0 ? 'M' : 'L'}${points[id].join(' ')}`).join(' ')
+
+  return (
+    <svg className="ms-svg" viewBox={`0 0 ${geometry.width} ${geometry.height}`} width={geometry.width} height={geometry.height}
+      role="img" aria-label="Design milestones arranged in a matrix. The work moves between questioning, modeling, exploring, prototyping, reconsidering, and synthesizing, returning to earlier ideas along the way.">
+      {tracks.map(leg => <path key={trackKey(leg)} className="ms-track" d={segment(points[leg[0]], points[leg[1]])} />)}
+      {scene.still && <path className="ms-trace-line ms-still" d={stillTrail} />}
+      {scene.leg !== null && <Trace key={scene.leg} leg={legs[scene.leg]} layout={layout} />}
+      {matrix.flat().map(id => {
+        const { label, Icon } = milestones[id]
+        const [x, y] = points[id]
+        return (
+          <g key={id} className="ms-node" data-milestone={id} data-active={id === scene.current || undefined} transform={`translate(${x} ${y})`}>
+            <rect className="ms-tile" x={-29} y={-29} width={58} height={58} rx={13} />
+            <Icon className="ms-icon" x={-13} y={-13} size={26} strokeWidth={1.85} />
+            <text y={51} textAnchor="middle">{label}</text>
+          </g>
+        )
+      })}
     </svg>
   )
 }
 
 export default function ShMess() {
   return (
-    <Stage<S> width={960} height={480} compact={{ below: 600, width: 358, height: 480 }} initial={{ drawn: false }} poster={{ drawn: true }} script={script} play="once" className="ms">
-      {(s, _r, layout) => {
-        const g = layout === 'compact' ? COMPACT : WIDE
-        const [w, h] = layout === 'compact' ? [358, 480] : [960, 480]
-        return (
-          <Line g={g} w={w} h={h} drawn={s.drawn} />
-        )
-      }}
+    <Stage<Scene> width={wide.width} height={wide.height} compact={{ below: 640, width: compact.width, height: compact.height }}
+      initial={initial} poster={poster} script={script} seen={0.5} className="ms">
+      {(scene, _rect, layout) => <Matrix scene={scene} layout={layout} />}
     </Stage>
   )
 }

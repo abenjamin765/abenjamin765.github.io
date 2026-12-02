@@ -1,152 +1,218 @@
-import { EllipsisVertical } from 'lucide-react'
-import { Field, Menu, Popover, Roll, Stage, type Act, type Layout } from '../../../kit'
-import { ACCENT, Chev, PHOTO, Thumb } from '../hd-anchor/shared'
+import { EllipsisVertical, Minus, Plus, X } from 'lucide-react'
+import { Count, Menu, Popover, Roll, Stage, type Act, type Layout } from '../../../kit'
+import { ACCENT, Chev, PHOTO, Thumb, money } from '../hd-anchor/shared'
 import './price-markdown.css'
 import './hero.css'
 
-// Order Up: one object. The bulb's cart row opens downward into the Apply
-// markdown form and folds back. The row content stays put as the form's header
-// (the form is anchored to the item because it IS the item), and the price
-// strikes to $45.00 with the green discount line while the amount is typed, so
-// the calculation is visible in the item itself.
+// Order Up, the hero moment: one line of six bulbs becomes five at $50.00 and
+// one at $40.00, and the associate never leaves the order.
 //
-// Loop (~9s): row at rest; the menu opens, "Apply markdown"; the card opens;
-// 5.00 typed; Apply morphs to "Applied"; the card folds back to a marked-down
-// row; reset: the same menu, "Remove markdown", rolls the price back.
+// The order steps aside for the Apply markdown fly-out (it never goes away),
+// the associate marks one unit of six, types 20 in "Percent off", and the
+// other two ways of saying it resolve together: $10.00 off, $40.00 new price.
+// On Apply the marked unit slides out from under its line as a line of its
+// own; the quantity it left behind rolls 6 to 5, the new line takes its price,
+// and the summary follows: Markdown −$10.00, Order total $290.00. The fly-out
+// closes and the order comes back to the middle.
+//
+// $10.00 is under the $50 approval threshold, so no approval step appears.
+//
+// Loops (about 14s), starting once most of it is in view. The result holds,
+// then the reset has a cause: the new line's own menu, Remove markdown. The
+// unit goes back under its line and every number returns the way it came.
 
-type S = { open: boolean; menu: boolean; amount: string; typing: boolean; focus: boolean; applied: boolean }
-
-const initial: S = { open: false, menu: false, amount: '', typing: false, focus: false, applied: false }
-const poster: S = { open: true, menu: false, amount: '5.00', typing: false, focus: true, applied: false }
-
-const GEO: Record<Layout, { l: number; t: number; w: number; hRow: number; hOpen: number; stageH: number; rest: { x: number; y: number } }> = {
-  wide: { l: 200, t: 20, w: 560, hRow: 184, hOpen: 440, stageH: 480, rest: { x: 850, y: 330 } },
-  compact: { l: 16, t: 28, w: 326, hRow: 168, hOpen: 414, stageH: 470, rest: { x: 330, y: 470 } },
+type S = {
+  open: boolean
+  press: '' | 'more' | 'apply'
+  focus: '' | 'qty' | 'pct'
+  /** Units the markdown applies to, of the six on the line. */
+  qty: number
+  pct: string
+  /** The other two representations have resolved. */
+  solved: boolean
+  /** The marked unit is a line of its own. */
+  split: boolean
+  priced: boolean
+  md: boolean
+  total: boolean
+  /** The marked-down line's menu, and its Remove markdown item picked. */
+  menu: boolean
+  pick: boolean
 }
 
-const ITEMS = (md: boolean) => (md ? ['Edit markdown', 'Remove markdown'] : ['Apply markdown', 'Edit quantity'])
+const initial: S = { open: false, press: '', focus: '', qty: 6, pct: '', solved: false, split: false, priced: false, md: false, total: false, menu: false, pick: false }
+const poster: S = { ...initial, qty: 1, pct: '20', solved: true, split: true, priced: true, md: true, total: true }
 
 async function script(a: Act<S>) {
-  const rest = a.layout === 'wide' ? GEO.wide.rest : GEO.compact.rest
-  await a.wait(150)
-  // 0.7: the row's menu, then Apply markdown (1.3)
-  a.mark('menu')
-  await a.click('more')
-  await a.set({ menu: true })
-  await a.wait(300)
-  await a.move('item-0', { duration: 350 })
-  await a.click()
-  await a.set({ menu: false })
-  await a.wait(220)
-  await a.set({ open: true })
-  // 1.6: the card opens; 2.6: the amount
-  await a.wait(800)
-  a.mark('type')
-  await a.click({ at: 'amount', x: 0.85, y: 0.5 })
-  await a.set({ focus: true, typing: true })
-  await a.type('amount', '5.00', { interval: 90 })
-  await a.set({ typing: false })
+  // The order as it stands: six at $50.00, $300.00
   await a.wait(1200)
-  // 4.0: Apply, the same button confirms on itself; 4.4: the card folds back
-  a.mark('apply')
-  await a.click({ at: 'apply', x: 0.9, y: 0.8 })
-  await a.set({ applied: true, focus: false })
-  await a.wait(400)
-  await a.set({ open: false })
-  await a.move(rest, { duration: 500 })
-  await a.wait(2300)
-  // 7.0: caused reset, the same menu
-  a.mark('remove')
-  await a.click('more')
-  await a.set({ menu: true })
-  await a.wait(300)
-  await a.move('item-1', { duration: 350 })
-  await a.click()
-  await a.set({ menu: false, amount: '' })
+  a.mark('open')
+  await a.set({ press: 'more' })
+  await a.wait(160)
+  await a.set({ press: '', open: true })
   await a.wait(1000)
-  await a.snap({ applied: false })
-  await a.move(rest, { duration: 450 })
+  // One unit of the six
+  a.mark('qty')
+  await a.set({ focus: 'qty' })
+  await a.wait(260)
+  await a.set({ qty: 1 })
+  await a.wait(800)
+  // "Twenty percent": typed as it was said, the other two follow at once
+  a.mark('type')
+  await a.set({ focus: 'pct' })
+  await a.wait(380)
+  await a.set({ pct: '2' })
   await a.wait(150)
+  await a.set({ pct: '20', solved: true })
+  await a.wait(1600)
+  // Apply: the unit leaves its line, then each number that depends on it
+  a.mark('apply')
+  await a.set({ press: 'apply', focus: '' })
+  await a.wait(170)
+  await a.set({ press: '', split: true })
+  await a.wait(700)
+  await a.set({ priced: true })
+  await a.wait(420)
+  await a.set({ md: true })
+  await a.wait(200)
+  await a.set({ total: true })
+  await a.wait(1500)
+  a.mark('close')
+  await a.set({ open: false })
+  await a.wait(600)
+  // The closed form empties out of sight, ready for the next time
+  await a.snap({ qty: 6, pct: '', solved: false }, 'fly')
+  // The result holds: five at $50.00, one at $40.00, $290.00
+  await a.wait(2200)
+  // Every markdown is reversible: the line's own menu takes it off, and the unit rejoins its line
+  a.mark('remove')
+  await a.set({ menu: true })
+  await a.wait(520)
+  await a.set({ pick: true })
+  await a.wait(300)
+  await a.set({ menu: false, pick: false })
+  await a.wait(240)
+  await a.set({ priced: false, md: false, total: false })
+  await a.wait(380)
+  await a.set({ split: false })
+  await a.wait(900)
 }
 
-/** Old price, then the new one in the same line; "each" is swapped for "$45.00 each" with no overlap. */
-function Price({ md }: { md: boolean }) {
+// Wide: where the fly-out's pointer sits on its left edge, in the fly-out's own
+// pixels. It points at the line being marked down, then follows the unit that
+// left it. From hero.css: stage 480, fly-out 300 tall (top 90); order 322 tall
+// at first (top 79), 430 once split (top 25); header 56, line 88, new line 108.
+const NOTCH = { line: 79 + 56 + 44 - 90, unit: 25 + 56 + 88 + 54 - 90 }
+
+/** A cart line. `own` is the unit that left it: room for its discount, and the struck price. */
+function Line({ qty, own, md, hl, open, lift, more }: { qty: number; own?: boolean; md?: boolean; hl?: boolean; open?: boolean; lift?: boolean; more?: string }) {
   return (
-    <div className="px-price" data-md={md || undefined}>
-      <span className="pm-was" data-struck={md || undefined}>$50.00</span>
-      <span className="px-slot">
-        <span className="px-each"><i>each</i></span>
-        <span className="px-new"><b>$45.00</b> <i>each</i></span>
-      </span>
+    <div className="ou-row" data-own={own || undefined} data-md={md || undefined} data-hl={hl || undefined} data-lift={lift || undefined}>
+      <Thumb src={PHOTO.bulb} size={60} />
+      <div className="ou-info">
+        <div className="pm-sku">SKU 1006 217 524</div>
+        <div className="ou-name"><b>Philips</b> Hue A19 <span className="ou-long">Smart </span>Bulb</div>
+        <div className="px-price" data-md={md || undefined}>
+          <span className="pm-was" data-struck={md || undefined}>$50.00</span>
+          <span className="px-slot">
+            <span className="px-each"><i>each</i></span>
+            <span className="px-new"><b>$40.00</b> <i>each</i></span>
+          </span>
+        </div>
+        {own && <div className="ou-disc" data-show={md || undefined}>$10.00 discount (Damaged)</div>}
+      </div>
+      <div className="ou-qty">
+        <Minus size={16} strokeWidth={2.25} />
+        <span><Count value={qty} duration={520} /></span>
+        <Plus size={16} strokeWidth={2.25} />
+      </div>
+      <span className="ou-more" data-target={more} data-open={open || undefined}><EllipsisVertical size={20} strokeWidth={2} /></span>
     </div>
   )
 }
 
+function Flyout({ s, notch }: { s: S; notch?: number }) {
+  return (
+    <div className="ou-fly" data-target="fly" data-show={s.open || undefined} style={notch === undefined ? undefined : { ['--notch' as string]: `${notch}px` }}>
+      <div className="ou-fly__body">
+        <div className="ou-fly__title">Apply markdown<X size={20} strokeWidth={2} className="ou-x" /></div>
+        <div className="ou-pair">
+          <div className="ou-f">
+            <span className="ou-f__label">Reason for Markdown</span>
+            <div className="ou-f__box">6 - Damaged<Chev /></div>
+          </div>
+          <div className="ou-f" data-focus={s.focus === 'qty' || undefined}>
+            <span className="ou-f__label">Qty (of 6)</span>
+            <div className="ou-f__box"><Count value={s.qty} duration={480} /></div>
+          </div>
+        </div>
+        {/* Three ways to say one markdown: type any, the other two follow */}
+        <div className="ou-trio">
+          <div className="ou-f" data-focus={s.focus === 'pct' || undefined}>
+            <span className="ou-f__label">Percent off</span>
+            <div className="ou-f__box">
+              <span className="ou-f__val" data-on={s.pct ? true : undefined}>{s.pct || '0'}</span>
+              <span className="ou-caret" data-on={s.focus === 'pct' || undefined} key={s.pct} />
+              <span className="ou-f__unit">%</span>
+            </div>
+          </div>
+          <div className="ou-f" data-solved={s.solved || undefined}>
+            <span className="ou-f__label">Dollars off</span>
+            <div className="ou-f__box"><span className="ou-f__val" data-on={s.solved || undefined}>$<Roll>{s.solved ? '10.00' : '0.00'}</Roll></span></div>
+          </div>
+          <div className="ou-f" data-solved={s.solved || undefined}>
+            <span className="ou-f__label">New price</span>
+            <div className="ou-f__box"><span className="ou-f__val" data-on={s.solved || undefined}>$<Roll>{s.solved ? '40.00' : '50.00'}</Roll></span></div>
+          </div>
+        </div>
+      </div>
+      <div className="ou-fly__foot">
+        <div className="pm-btn pm-btn--outline">Cancel</div>
+        <div className="pm-btn pm-btn--solid" data-press={s.press === 'apply' || undefined}>Apply</div>
+      </div>
+    </div>
+  )
+}
+
+const LABEL =
+  'Order Up, sample data. One of six $50.00 light bulbs is damaged. Without leaving the order, the associate opens Apply markdown beside the line, sets it to 1 of 6 and enters 20 percent off; the form shows that as $10.00 off and a new price of $40.00. The line splits into five at $50.00 and one at $40.00, and the order total goes from $300.00 to $290.00.'
+
 export default function PriceMarkdown() {
   return (
-    <Stage<S>
-      width={960}
-      height={480}
-      compact={{ below: 640, width: 358, height: 470 }}
-      initial={initial}
-      poster={poster}
-      script={script}
-      accent={ACCENT}
-      cursor={{ at: { wide: GEO.wide.rest, compact: GEO.compact.rest } }}
-      className="pm pmx"
-    >
-      {(s, rect, layout) => {
-        const g = GEO[layout]
-        const compact = layout === 'compact'
-        const priced = s.amount === '5.00'
-        const openTop = (g.stageH - g.hOpen) / 2
-        const closedShift = (g.hOpen - g.hRow) / 2
-        const more = rect('more')
-        const menu = { left: more.x + more.width - 230, top: more.y + more.height + 4, width: 230 }
-        return (
-          <>
-            <div className="oc" data-layout={layout} style={{ left: g.l, top: openTop, width: g.w, height: s.open ? g.hOpen : g.hRow, transform: s.open ? 'none' : `translateY(${closedShift}px)` }}>
-              <div className="oc-head" style={{ height: g.hRow }}>
-                <Thumb src={PHOTO.bulb} size={compact ? 64 : 84} alt="Philips Hue bulb" />
-                <div className="oc-info">
-                  <div className="pm-sku">SKU 1006 217 524</div>
-                  <div className="oc-name">{compact ? 'Philips Hue White and Color Ambiance A19' : 'Philips Hue White and Color Ambiance A19 LED'}</div>
-                  <Price md={priced} />
-                  <div className="oc-disc" data-show={priced || undefined}>$5.00 discount (Damaged)</div>
-                </div>
-                <span className="oc-more" data-target="more" data-cursor="pointer" data-open={s.menu || undefined}>
-                  <EllipsisVertical size={22} strokeWidth={2} />
-                </span>
-              </div>
-              <div className="oc-form" data-open={s.open || undefined}>
-                <Field label="Reason for Markdown" value="6 - Damaged" trailing={<Chev />} />
-                <div className="oc-pair">
-                  <div className="ss-field" data-focused={s.focus || undefined}>
-                    <span className="ss-field__label">Amount</span>
-                    <div className="ss-field__box" data-target="amount" data-cursor="ibeam">
-                      <span className="pm-dollar">$</span>
-                      <span className="oc-amt" data-typing={s.typing || undefined}>
-                        <span className="oc-amt__ph" data-hide={s.amount ? true : undefined}>0.00</span>
-                        <span className="oc-amt__v">{s.amount}</span>
-                        <span className="oc-amt__caret" data-on={s.focus || undefined} />
-                      </span>
+    <div role="img" aria-label={LABEL}>
+      <Stage<S> width={960} height={480} compact={{ below: 640, width: 358, height: 666 }} initial={initial} poster={poster} script={script} seen={0.6} accent={ACCENT} className="pm pmx">
+        {(s, rect, layout: Layout) => {
+          const compact = layout === 'compact'
+          const more = rect('unit-more')
+          return (
+            <>
+              <div className="ou" data-layout={layout} data-open={s.open || undefined}>
+                <div className="ou-order">
+                  <div className="ou-items">
+                    <div className="ou-head">Shopping Cart</div>
+                    <Line qty={s.split ? 5 : 6} hl={s.open && !s.split} open={s.press === 'more' || (s.open && !s.split)} lift={s.split && !s.priced} />
+                    <div className="ou-twin" data-open={s.split || undefined}>
+                      <Line own qty={1} md={s.priced} hl={s.open && s.split} open={(s.open && s.split) || s.menu} more="unit-more" />
                     </div>
                   </div>
-                  <Field label="Qty (of 6)" value="6" />
+                  {compact && <div className="ou-flyslot"><Flyout s={s} /></div>}
+                  <div className="ou-sum">
+                    <div className="pm-line"><span>6 items</span><span>$300.00</span></div>
+                    <div className="pm-line ou-md" data-on={s.md || undefined}><span>Markdown</span><span><Roll>{s.md ? '−$10.00' : '$0.00'}</Roll></span></div>
+                    <div className="pm-dots" />
+                    <div className="pm-line pm-line--total"><span>Order total</span><Count value={s.total ? 290 : 300} format={money} /></div>
+                    {!compact && <div className="pm-btn pm-btn--solid ou-place">Place order</div>}
+                  </div>
                 </div>
-                <div className="oc-foot">
-                  <div className="pm-btn pm-btn--outline">Cancel</div>
-                  <div className="pm-btn pm-btn--solid" data-target="apply"><Roll variant="fade">{s.applied ? 'Applied ✓' : 'Apply'}</Roll></div>
-                </div>
+                {!compact && <Flyout s={s} notch={s.split ? NOTCH.unit : NOTCH.line} />}
               </div>
-            </div>
-
-            <Popover show={s.menu} origin="top right" className="pm-menu oc-menu" style={menu}>
-              <Menu items={ITEMS(priced)} targets={['item-0', 'item-1']} />
-            </Popover>
-          </>
-        )
-      }}
-    </Stage>
+              <Popover show={s.menu} origin="top right" className="pm-menu ou-menu" style={{ left: more.x + more.width - 200, top: more.y + more.height + 4, width: 200 }}>
+                <Menu items={['Edit markdown', 'Remove markdown']} value={s.pick ? 1 : undefined} />
+              </Popover>
+            </>
+          )
+        }}
+      </Stage>
+    </div>
   )
 }

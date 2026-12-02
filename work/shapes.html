@@ -20,14 +20,36 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/site.css?v=1795911636">
   <style>
-    /* This page only: a terminal receipt, a 2×2 of specimen captures, the probe frames. */
+    #podcast-card-study { scroll-margin-top: 76px; }
+    /* This page only: the receipt, specimen grid, and motion probe. */
     .receipt { overflow-x: auto; margin: 0; padding: 20px; border-radius: 12px; background: #15161a; color: #d4d4d8; font-size: 13px; line-height: 1.6; }
     .receipt b { font-weight: 500; color: #a5b4fc; }
     .kit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .kit-grid img { display: block; width: 100%; height: auto; }
-    .probe img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
-    .probe img + img { margin-top: 12px; }
-    .probe img:first-child { width: min(100%, 420px); }
+    #motion-probe { scroll-margin-top: 76px; }
+    .probe__compare { min-inline-size: 0; margin: 0; padding: 12px 15px 15px; border: 1px solid var(--rule); border-radius: 14px; }
+    .probe__compare legend { padding: 0 6px; font-size: 13px; font-weight: 650; }
+    .probe__times { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+    .probe__times label { display: grid; min-height: 44px; place-items: center; padding: 4px; border: 1px solid var(--rule); border-radius: 7px; color: var(--ink-2); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; }
+    .probe__times input { position: absolute; width: 1px; height: 1px; margin: 0; clip-path: inset(50%); }
+    .probe__times label:has(:checked) { background: #eef2ff; border-color: var(--accent); color: #203aab; }
+    .probe__times label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .probe__samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .probe__sample { display: grid; align-content: start; gap: 8px; padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper-2); }
+    .probe__sample h4 { margin: 0; font-size: 13px; font-weight: 650; }
+    .probe__capture { overflow: hidden; padding: 5px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+    .probe__capture img { display: block; width: 100%; height: auto; border-radius: 0; background: #fff; }
+    .probe__capture [data-frame] { display: none; }
+    .probe:has([value='0']:checked) [data-frame='0'],
+    .probe:has([value='50']:checked) [data-frame='50'],
+    .probe:has([value='100']:checked) [data-frame='100'],
+    .probe:has([value='150']:checked) [data-frame='150'],
+    .probe:has([value='200']:checked, [value='settled']:checked) [data-frame='open'] { display: block; }
+    @media (max-width: 520px) {
+      .probe__compare { padding-inline: 10px; }
+      .probe__times { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .probe__samples { grid-template-columns: minmax(0, 1fr); }
+    }
     @media (max-width: 600px) { .kit-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -54,6 +76,10 @@
         <a class="deck-link" href="/work/slides/shapes.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>View as a slideshow<span aria-hidden="true">→</span></a>
         <span class="side-note">Independent project · in development</span>
       </header>
+
+      <figure id="podcast-card-study" class="wrap hero-stage">
+        <div data-stage="sh-hero" class="stage-slot"></div>
+      </figure>
 
       <div class="wrap">
         <dl class="snapshot">
@@ -154,10 +180,37 @@ fix #c2410c -> #b73900  (normal-text at AA; feasible)
 
             <h3>Motion: a still or frames? Narrow</h3>
             <p>Two panels open, one with a transition and one without. Settled, they differ in 0 of 18,142 pixels. We showed three models (gpt-5.5, claude-sonnet-5.5 and gemini-3.8-flash) the still, and all three correctly said it couldn’t be determined. Shown five frames per panel, at 0 to 200&nbsp;ms, all three correctly named the panel that didn’t animate.</p>
-            <figure class="figure probe">
-              <img src="/assets/img/shapes/probe-still.webp" width="812" height="112" loading="lazy" alt="The probe’s still image: two panels, both fully open and identical.">
-              <img src="/assets/img/shapes/probe-frames.webp" width="2005" height="168" loading="lazy" alt="The probe’s frames: each panel captured at 0, 50, 100, 150 and 200 ms after it was opened. Row A fades in; row B is already fully open at 0 ms.">
-              <figcaption>The probe’s own stimuli: the still, then the frames. Our own specimens.</figcaption>
+            <figure id="motion-probe" class="figure probe">
+              <fieldset class="probe__compare">
+                <legend>Time after opening</legend>
+                <div class="probe__times">
+                  <label><input type="radio" name="motion-capture" value="0">0 ms</label>
+                  <label><input type="radio" name="motion-capture" value="50" checked>50 ms</label>
+                  <label><input type="radio" name="motion-capture" value="100">100 ms</label>
+                  <label><input type="radio" name="motion-capture" value="150">150 ms</label>
+                  <label><input type="radio" name="motion-capture" value="200">200 ms</label>
+                  <label><input type="radio" name="motion-capture" value="settled">Settled</label>
+                </div>
+                <div class="probe__samples">
+                  <section class="probe__sample" aria-labelledby="probe-fade">
+                    <h4 id="probe-fade">With transition</h4>
+                    <div class="probe__capture">
+                      <img data-frame="0" src="/assets/img/shapes/motion-probe/opening-0.png" width="386" height="47" loading="lazy" alt="The panel has started opening and is still invisible.">
+                      <img data-frame="50" src="/assets/img/shapes/motion-probe/opening-50.png" width="386" height="47" loading="lazy" alt="The panel is faint as it fades in.">
+                      <img data-frame="100" src="/assets/img/shapes/motion-probe/opening-100.png" width="386" height="47" loading="lazy" alt="The panel is nearly open.">
+                      <img data-frame="150" src="/assets/img/shapes/motion-probe/opening-150.png" width="386" height="47" loading="lazy" alt="The panel looks open, with slight pixel differences from the settled capture.">
+                      <img data-frame="open" src="/assets/img/shapes/motion-probe/open.png" width="386" height="47" loading="lazy" alt="The panel is fully open and matches the other panel pixel for pixel.">
+                    </div>
+                  </section>
+                  <section class="probe__sample" aria-labelledby="probe-instant">
+                    <h4 id="probe-instant">Without transition</h4>
+                    <div class="probe__capture">
+                      <img src="/assets/img/shapes/motion-probe/open.png" width="386" height="47" loading="lazy" alt="The panel is already fully open in the first capture.">
+                    </div>
+                  </section>
+                </div>
+              </fieldset>
+              <figcaption>Original browser captures. Each time is measured from the panel’s own open action.</figcaption>
             </figure>
             <p>The control item was invalid as built, and we found four errors in the setup along the way. On this tested pair, the kind of evidence decided whether the defect was detectable. It isn’t a general claim.</p>
 
@@ -316,6 +369,6 @@ fix #c2410c -> #b73900  (normal-text at AA; feasible)
       <p class="fine"><span>© 2026 Aaron Benjamin</span><a href="/">Back to all work</a></p>
     </div>
   </footer>
-  <script type="module" src="/assets/stage/mount-DPZQlT-J.js"></script>
+  <script type="module" src="/assets/stage/mount-BZ9kIV2B.js"></script>
 </body>
 </html>
