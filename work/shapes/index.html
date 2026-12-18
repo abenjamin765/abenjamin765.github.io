@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="noindex,nofollow" name="robots"/><title>Shapes · Aaron Benjamin</title><meta content="Shapes is a framework for building a product design language: an object library, design intelligence, design instruments and an expressive UI system." name="description"/><meta content="Shapes · Aaron Benjamin" property="og:title"/><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link as="font" crossorigin="" href="/assets/dm.woff2" rel="preload" type="font/woff2"/><link href="/style.css" rel="stylesheet"/><link href="/details.css" rel="stylesheet"/><link href="/edition.css" rel="stylesheet">
+<link href="/polish.css" rel="stylesheet">
+<link href="/work/shapes/shapes.css" rel="stylesheet">
+<script type="module" src="/site.js"></script>
+<script type="module" src="/work/shapes/shapes.js"></script>
+<script type="module" src="/motion.js"></script></head><body class="case" id="top"><a class="skip" href="#main">Skip to content</a><header class="wrap site-head"><a class="name" href="/"><img alt="" height="56" src="/assets/aaron-avatar.webp" width="56"/>Aaron Benjamin</a><nav aria-label="Main"><a href="/#work">Career</a><a href="/#leadership">Leadership</a><a href="/#independent">Independent</a><a href="/about/">About</a><a href="/resume/">Résumé</a></nav><a class="contact" href="mailto:hello@aaronbenjamin.design">Get in touch <svg class="ic ic-next" aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.75" viewbox="0 0 24 24" width="20"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></header><main id="main"><article class="wrap feature" data-project="shapes"><header class="storytop"><a class="back" href="/#work"><svg aria-hidden="true" class="ic ic-prev" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All work</a><a class="presentation-link" href="/work/shapes/slides/"><svg aria-hidden="true" class="ic ic-slides" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg> Slideshow</a></header>
+
+<!-- Opening -->
+<section class="chapter opening" id="shapes">
+<div class="chapter-intro"><div><small>Shapes &nbsp;/&nbsp; Independent design and engineering project</small><h1>A design language that starts with meaning.</h1></div><div><p>Design systems give teams a shared language for building interfaces. I built Shapes to find out what happens when that language also describes the product itself: its objects, how they relate, what people can do with them, and the ways people encounter them.</p>
+<dl class="role"><dt>Role</dt><dd>Creator and principal investigator. I set the direction, define the models and rules, and make the design calls. AI agents I direct do much of the building, measuring and record-keeping.</dd><dt>Status</dt><dd>Working framework, UI system and research tools. Not yet tested with users or adopted by a team.</dd></dl></div></div>
+
+<figure class="hero">
+  <a class="hero-lucent" href="https://shapeslab.dev/apps/afterglow/"><span class="surface"><img src="/work/shapes/img/ag-album.webp" width="2000" height="1194" fetchpriority="high" alt="Afterglow, a listening app in Lucent: the album Sodium by The Vantage Hours opens as a glass sheet over the library, its track list and credits tinted by the cover art."></span><span class="label">Lucent &nbsp;/&nbsp; Afterglow <svg class="ic ic-up" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+  <a class="hero-tactile" href="https://shapeslab.dev/apps/tally/"><span class="surface"><img src="/work/shapes/img/ta-phone.webp" width="780" height="1400" fetchpriority="high" alt="Tally, a studio planner in Tactile, on a phone: raised capsule controls, a paper day sheet for Thursday and task slips with project colours and initials."></span><span class="label">Tactile &nbsp;/&nbsp; Tally <svg class="ic ic-up" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+  <figcaption>Two design languages from Shapes UI, built on the same components and behaviour. Lucent in Afterglow, a listening app; Tactile in Tally, a studio planner. Both are live.</figcaption>
+</figure>
+</section>
+
+<!-- Orientation -->
+<section class="chapter framework" id="framework">
+<div class="chapter-intro"><div><small>The framework</small><h2>From what a product means to how it looks and behaves.</h2></div><p>Shapes connects four capabilities. The object library gives people and agents something shared to reason about. Design intelligence helps decide how to represent it, instruments make the interface observable, and Shapes UI gives those decisions form.</p></div>
+
+<figure class="map" aria-labelledby="map-cap">
+  <ol class="spine">
+    <li><b>Product vocabulary</b><span class="frag words-frag">boat · crossing · sailing · cancel · delayed</span></li>
+    <li class="lib"><b>Object library</b><em>What exists and what it means.</em><code class="frag">status: [on-time, boarding, departed, delayed, cancelled]</code></li>
+    <li><b>Representations</b><span class="frag reps-frag" aria-hidden="true"><i></i><i></i><i></i></span><em>List, detail, phone, confirmation.</em></li>
+    <li><b>Product surfaces</b><img class="frag" src="/work/shapes/img/hl-board.webp" width="2000" height="1250" loading="lazy" alt=""></li>
+  </ol>
+  <div class="support">
+    <div class="di"><b>Design intelligence</b><em>Knowledge for deciding how to represent it.</em></div>
+    <div class="ins"><b>Design instruments</b><em>Ways to inspect, explore and verify the interface.</em></div>
+    <div class="ui"><b>Shapes UI</b><em>The visual and interaction language that expresses it.</em><span class="swatches" aria-hidden="true"><i class="l"></i><i class="t"></i><i class="g"></i></span></div>
+  </div>
+  <p class="loop">Each finished surface feeds back into the model: what it couldn’t express, what the instruments found, what I changed.</p>
+  <figcaption id="map-cap">A conceptual map rather than a pipeline. People and agents move back and forth between these parts.</figcaption>
+</figure>
+</section>
+
+<!-- 01 Words become objects -->
+<section class="chapter objects" id="objects">
+<div class="chapter-intro"><div><small>01 &nbsp;/&nbsp; Object library</small><h2>The product has a language before it has an interface.</h2></div><p>Before designing screens, I want to know what the product is made of. Requirements describe things, attributes and actions, but those words live separately in notes, tickets, design files and code. The object library gives them one home: what each thing is, what defines it, what can happen to it, and how it relates to everything else.</p></div>
+
+<figure class="model">
+  <div class="heard">
+    <small>Words in use</small>
+    <ul><li>sailing</li><li class="amb">boat</li><li>crossing</li><li>vessel</li><li>route</li><li>delayed</li><li>cancel</li><li>passengers</li><li>vehicles</li><li>berth</li><li>tide</li><li>note</li></ul>
+    <p class="resolve"><b>“Boat”</b> On the quay it means the ship. On the board it means one running of a route. The library records it as unresolved instead of guessing.</p>
+  </div>
+  <div class="type">
+    <small>Object type</small>
+    <h3>Sailing</h3>
+    <p>One scheduled crossing of a route by a vessel at a time on a day.</p>
+    <dl>
+      <dt>Attributes</dt><dd>departure · status · passenger load · vehicle load · reason · note</dd>
+      <dt>Actions</dt><dd>delay <i>undo</i> · restore · cancel <i>notifies passengers</i> · edit note</dd>
+      <dt>Lifecycle</dt><dd class="states"><span>on time</span><span>boarding</span><span>departed</span><span>delayed</span><span>cancelled</span></dd>
+      <dt>Rule</dt><dd>Cancelling a sailing with bookings notifies the passengers, and that can’t be taken back.</dd>
+    </dl>
+  </div>
+  <div class="relations" aria-label="Relationships">
+    <small>Relationships</small>
+    <p><b>Route</b><em>belongs to</em></p>
+    <p><b>Vessel</b><em>operates on · its capacity bounds the loads</em></p>
+    <p><b>Condition</b><em>references · the day’s weather</em></p>
+    <p><b>View</b><em>a saved filter over sailings, not a copy</em></p>
+  </div>
+  <div class="instance">
+    <small>One instance</small>
+    <img src="/work/shapes/img/hl-row.webp" width="1632" height="106" loading="lazy" alt="A Harbourlight row: 13:20, scheduled 13:00, Port Harrow to Muckle Isle, MV Fulmar, 66 of 96 passengers, 9 of 12 vehicles, delayed 20 minutes.">
+  </div>
+  <figcaption>Harbourlight is a fictional ferry operation built as a Shapes test specimen. The type is excerpted from its object library (<code>sailing.yaml</code>, one of five objects); the row is the running specimen.</figcaption>
+</figure>
+<p class="bridge">The library says what a sailing is. It doesn’t say which fields belong on which screen. That’s a separate decision.</p>
+</section>
+
+<!-- 02 Representations -->
+<section class="chapter reps" id="representations">
+<div class="chapter-intro"><div><small>02 &nbsp;/&nbsp; Representations</small><h2>One object. Different ways to encounter it.</h2></div><p>A sailing isn’t a row, a panel or a dialog. Those are representations. A dispatcher scans the day, works on one sailing, checks it from the quay, and sometimes takes an action that can’t be undone. Each moment needs different information in a different order, but every view has to agree on what the sailing is and what can happen to it.</p></div>
+
+<figure class="branches">
+  <div class="identity"><small>Same sailing</small><b>13:20 Port Harrow → Muckle Isle</b><span>status: delayed · MV Fulmar</span></div>
+  <div class="views">
+    <div class="v-detail"><small>Working on it <i>detail</i></small><img src="/work/shapes/img/hl-detail.webp" width="734" height="1480" loading="lazy" alt="Detail panel: departure 13:20 instead of 13:00, arrival 14:05, passenger and vehicle loads as bars, vessel, master, conditions on the route, dispatcher note and actions."></div>
+    <div class="v-phone"><small>From the quay <i>narrow stack</i></small><img src="/work/shapes/img/hl-phone.webp" width="780" height="1500" loading="lazy" alt="The same sailing on a phone, as its own screen with a back link to Sailings."></div>
+    <div class="v-dialog"><small>Before it can’t be undone <i>confirmation</i></small><img src="/work/shapes/img/hl-dialog.webp" width="832" height="644" loading="lazy" alt="Dialog: Cancel the 13:00 Port Harrow to Muckle Isle? 66 passengers and 9 vehicles are booked. They are told straight away; reinstating the sailing afterwards does not unsend that notice.">
+      <p class="trace"><b>From the rule</b> “Cancelling a sailing with bookings notifies the passengers, and that can’t be taken back.” The dialog is only asked when something is booked.</p></div>
+  </div>
+  <figcaption>The contexts the library names for a sailing, rendered by Harbourlight. The cancel dialog’s wording follows the object’s rule; the specimen doesn’t actually send anything.</figcaption>
+</figure>
+</section>
+
+<!-- 03 Intelligence and instruments -->
+<section class="chapter reasoning" id="instruments">
+<div class="chapter-intro"><div><small>03 &nbsp;/&nbsp; Design intelligence and instruments</small><h2>From knowing what something is to knowing what to do with it.</h2></div><p>An object definition gives an agent useful context, but it doesn’t settle the design. Shapes pairs that context with design knowledge and with instruments that measure the rendered interface. I don’t ask an agent to “make it better.” I ask it to find a problem, cite what applies, try alternatives and show what changed. Then I decide.</p></div>
+
+<figure class="decision" data-switch="0">
+  <div class="specimen">
+    <div class="bar"><small>Green Loom &nbsp;/&nbsp; dispatch card</small><div class="choices" role="group" aria-label="Show"><button type="button" aria-pressed="true">Measured</button><button type="button" aria-pressed="false">Changed</button></div></div>
+    <div class="card-wrap">
+      <img src="/work/shapes/img/gl-card.webp" width="656" height="610" loading="lazy" alt="A Green Loom dispatch card for Hollis Grey, order 1044: a 10 minute countdown, a delivery address with copy and map buttons, a phone number with Send text, the customer's note, a message count, a Queue action and a more menu.">
+      <div class="boxes" data-stage="0" aria-hidden="true">
+        <i style="--x:43%;--y:16.07%;--w:4.88%;--h:5.25%"></i><i class="over" style="--x:46.65%;--y:16.07%;--w:4.88%;--h:5.25%"><span>16 × 16, overlapping 4 px</span></i>
+        <i style="--x:50.3%;--y:37.38%;--w:4.88%;--h:5.25%"></i><i style="--x:32.93%;--y:46.23%;--w:4.88%;--h:5.25%"></i>
+        <i style="--x:70.88%;--y:45.08%;--w:21.34%;--h:7.54%"><span>70 × 23</span></i><i style="--x:7.01%;--y:85.25%;--w:10.06%;--h:6.56%"><span>33 × 20</span></i>
+      </div>
+      <div class="boxes after" data-stage="1" hidden aria-hidden="true">
+        <i style="--x:41.16%;--y:14.1%;--w:5.49%;--h:9.18%"></i><i style="--x:46.65%;--y:14.1%;--w:6.71%;--h:9.18%"><span>meet at the midpoint</span></i>
+        <i style="--x:48.48%;--y:35.41%;--w:8.54%;--h:9.18%"></i><i style="--x:31.1%;--y:44.26%;--w:8.54%;--h:9.18%"></i>
+        <i style="--x:70.88%;--y:44.26%;--w:21.34%;--h:9.18%"><span>28 high</span></i><i style="--x:7.01%;--y:83.93%;--w:10.06%;--h:9.18%"><span>28 high</span></i>
+      </div>
+    </div>
+    <p class="drawn" aria-live="polite"><span data-stage="0">Pointer targets as the check found them, all under the 28 px floor.</span><span data-stage="1" hidden>Same drawing. Each control’s hit area now reaches 28 × 28 with a pointer and 44 × 44 on touch.</span></p>
+  </div>
+  <ol class="loop-steps">
+    <li><b>Context</b>An order on the dispatch board: one card, four regions, one stage action. Staff use it with a mouse at the desk and by touch on a phone.</li>
+    <li><b>Knowledge</b>Green Loom’s house style, measured from computed styles on eight screens, and its rules, including “colour only for something to act on or something wrong.” Minimum targets: 28 px with a pointer, 44 px on touch.</li>
+    <li><b>Observation</b>The Shapes rendered-page check found the copy and link glyphs at 16 × 16 and overlapping, Send text at 70 × 23 and messages at 33 × 20. Color Lab: all text passes; the light button fills measure 1.10∶1 against the card.</li>
+    <li><b>Exploration</b>Five alternatives built inside the real app, each with its cost written down: Baseline, Quiet pills, Compact, One surface, Runs.</li>
+    <li><b>Judgment</b>The agent recommended Quiet pills. I kept the Baseline and ruled out tinting cards as a signal. Its cost stays on the record: on a 30-card board, every dark pill shouts equally.</li>
+    <li><b>Change and verification</b>The agent extended each control’s hit area with invisible layers, leaving the drawing untouched. A check measures the real hit areas in the browser and fails without the change: copy was 12 × 16.</li>
+  </ol>
+  <figcaption>Green Loom is a retail platform I design and build. This card lives in its design-system prototype, on simulated data and an unmerged branch. Outlines show the recorded sizes, placed on the controls for illustration. The component check wasn’t re-run after the change, and no staff have tested the card yet.</figcaption>
+</figure>
+</section>
+
+<!-- 04 Shapes UI -->
+<section class="chapter ui" id="ui">
+<div class="chapter-intro"><div><small>04 &nbsp;/&nbsp; Shapes UI</small><h2>Shared foundations. Distinct expressions.</h2></div><p>I wanted the visual language to express the product, not be imposed by a component library. Shapes UI gives every component one structure and behaviour, including focus, keyboard, menus, dialogs and motion, then skins it in design languages that feel recognizably different.</p></div>
+
+<figure class="lang lucent">
+  <div class="lang-head"><h3>Lucent</h3><p>Light comes from the content. The cover of what’s playing tints the glass, layers stay readable over busy art, and controls sit inside the material rather than on top of it.</p></div>
+  <img class="lang-main" src="/work/shapes/img/ag-library.webp" width="2000" height="1194" loading="lazy" alt="Afterglow's library: a grid of album covers behind a glass sidebar, mood filters in a glass capsule and a floating mini player.">
+  <img class="lang-phone" src="/work/shapes/img/ag-player.webp" width="780" height="1400" loading="lazy" alt="Afterglow on a phone: the now-playing card for Slack Water with a large cover, scrubber and transport controls on glass.">
+  <div class="lang-details">
+    <img src="/work/shapes/img/ag-menu.webp" width="570" height="360" loading="lazy" alt="Close-up of a glass track menu: Play next highlighted with a bright inner rim, Add to playlist, Copy link and a destructive Remove from library in soft red.">
+    <img src="/work/shapes/img/ag-mini.webp" width="830" height="140" loading="lazy" alt="Close-up of the mini player, a glass capsule with artwork, title, progress and play controls.">
+  </div>
+  <figcaption>Afterglow on desktop and phone, with details of the track menu and mini player.</figcaption>
+</figure>
+
+<figure class="lang tactile">
+  <div class="lang-head"><h3>Tactile</h3><p>Surfaces have thickness. Controls stand on a ledge and press down, the day is a sheet of paper, choices fill with solid colour, and each weekday brings its own ground.</p></div>
+  <img class="lang-phone" src="/work/shapes/img/ta-detail.webp" width="780" height="1584" loading="lazy" alt="Tally's task drawer on a phone: project, owner, date, estimate and state, a notes field and a checklist of four steps.">
+  <img class="lang-main" src="/work/shapes/img/ta-head.webp" width="1584" height="840" loading="lazy" alt="Close-up of Tally's Thursday sheet: a raised week strip with Thursday selected, the day title, and tally marks counting 2 of 6 done.">
+  <div class="lang-details">
+    <img src="/work/shapes/img/ta-assign.webp" width="720" height="960" loading="lazy" alt="Close-up of an Assign dialog: people as rows with avatars and roles, the chosen illustrator filled in cobalt, and raised Cancel and Assign buttons.">
+    <img src="/work/shapes/img/ta-wed.webp" width="1600" height="956" loading="lazy" alt="Tally on Wednesday, the same planner on a burnt-orange ground with five of six tasks done.">
+  </div>
+  <figcaption>Tally’s task drawer, day sheet and assign dialog, and the same planner on a Wednesday.</figcaption>
+</figure>
+
+<figure class="swap">
+  <div><img src="/work/shapes/img/ag-sodium-lucent.webp" width="1300" height="1153" loading="lazy" alt="Sodium's album sheet in Lucent: dark glass over the library, white Play capsule."><small>Lucent</small></div>
+  <div><img src="/work/shapes/img/ag-sodium-tactile.webp" width="1300" height="1153" loading="lazy" alt="The same album sheet in Tactile: a paper card on cobalt, a red raised Play button and track rows as separate slips."><small>Tactile</small></div>
+  <figcaption>A controlled comparison: the same Afterglow page and markup, with Tactile’s stylesheet swapped in for Lucent’s. A third language, Graphic, shipped in Shapes UI 1.3.</figcaption>
+</figure>
+
+<div class="key">
+  <p><b>Representation</b> decides what information and actions a context gets, and how they’re arranged.</p>
+  <p><b>Design language</b> decides the material, type and motion that realise it.</p>
+  <p><b>Component</b> is a reusable building block. None of the three is the object itself.</p>
+</div>
+</section>
+
+<!-- 05 Product reference -->
+<section class="chapter product" id="product">
+<div class="chapter-intro"><div><small>05 &nbsp;/&nbsp; Product reference</small><h2>The product, not just its components, becomes the reference.</h2></div><p>As a product grows, its definitions need to travel with it. An order shouldn’t mean one thing on the dispatch board and another in the orders list or on the customer’s receipt. In Green Loom, the object library is the reference the product is designed and built against, connected to the requirements that constrain each object and the screens that show it.</p></div>
+
+<figure class="system">
+  <div class="core">
+    <small>Green Loom object library &nbsp;·&nbsp; 91 objects</small>
+    <h3>Order</h3>
+    <p>An immutable snapshot of what was bought, at what price, and how it will be fulfilled.</p>
+    <ul class="counts"><li><b>41</b>attributes</li><li><b>16</b>actions</li><li><b>7</b>states</li><li><b>30</b>requirements</li><li><b>18</b>screens</li></ul>
+    <ul class="neighbours" aria-label="Related objects"><li>Store</li><li>Customer</li><li>Cart</li><li>Order Item</li><li>Stock Reservation</li><li>Payment Transaction</li><li>Order Fulfillment</li><li>Age Verification</li><li>Fulfillment Method</li><li>Offline Payment Method</li><li>Support Thread</li><li>Service Interruption</li></ul>
+    <blockquote>“Order lifecycle, payment summary, and fulfillment summary are separate axes and must never overwrite one another.”</blockquote>
+  </div>
+  <div class="surfaces">
+    <div class="s-board"><small>Dispatch board</small><img src="/work/shapes/img/gl-lena.webp" width="720" height="475" loading="lazy" alt="Dispatch card for Lena Marsh, order 1047: pickup 3 to 5, phone number, Card result unknown."></div>
+    <div class="s-list"><small>Orders list</small><div class="hl"><img src="/work/shapes/img/gl-orders.webp" width="1600" height="792" loading="lazy" alt="The Orders list: a Needs you group of nine orders with status badges such as Delivery failed, Card result unknown and Payment overdue, then today's orders. Lena Marsh, order 1047, shows Card result unknown."><i aria-hidden="true"></i></div></div>
+    <div class="s-sheet"><small>Order sheet, phone exploration</small><img src="/work/shapes/img/gl-sheet.webp" width="780" height="1310" loading="lazy" alt="Order 1047 for Lena Marsh as a phone sheet: at the counter now, needs acceptance, an Accept button, who's taking it, her message, three items and store pickup."></div>
+  </div>
+  <ul class="uses">
+    <li><b>Product</b>Lifecycles and business rules, with requirement IDs.</li>
+    <li><b>Design</b>Which screens surface each object, and what a card shows first.</li>
+    <li><b>Engineering</b>A schema, a generated graph and state and action contracts.</li>
+    <li><b>Agents</b>A load order and a query tool: one command returns an object’s actions, lifecycle, neighbours and screens.</li>
+  </ul>
+  <figcaption>Order, one of 91 objects in Green Loom’s library; most are still marked for review. Its generated graph has 2,457 nodes and 3,881 links. The surfaces come from the design-system prototype on simulated data; the phone sheet is a separate exploration captured later in the shift, so the order’s state differs.</figcaption>
+</figure>
+</section>
+
+<div class="conclusion">
+  <h2>Designing the language, not just the screens.</h2>
+  <p>Shapes is my attempt to pull the parts of product design usually scattered across requirements, design files, code and conversation into one framework. It joins the precision of a structured model with the judgment and craft a good interface still needs.</p>
+  <dl class="standing">
+    <dt>Built</dt><dd>An object-library format with lint and query tools. Instruments for colour (published on npm as <code>shapes-color-lab</code>), geometry and rendered-page checks. Shapes UI 1.3 in three design languages. Four test specimens.</dd>
+    <dt>Applied</dt><dd>Green Loom’s object library and design work, and one test on a production order screen, where an agent using Shapes made state and consequences clearer and the change was merged.</dd>
+    <dt>Not yet shown</dt><dd>Evidence from users, or that the whole loop beats a skilled designer working without it. Agents rarely reach for an instrument unless they’re asked to.</dd>
+  </dl>
+  <p class="links"><a href="https://shapeslab.dev/">Explore Shapes <svg class="ic ic-up" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="https://shapeslab.dev/lucent/">Lucent <svg class="ic ic-up" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="https://shapeslab.dev/tactile/">Tactile <svg class="ic ic-up" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
+</div>
+<div class="after"><a class="presentation-link" href="/work/shapes/slides/"><svg aria-hidden="true" class="ic ic-slides" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg> Slideshow</a><a href="/work/order-up/">Next: The Home Depot · Enterprise modernization <svg aria-hidden="true" class="ic ic-next" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div></article></main><footer class="wrap" id="contact"><h2>Let’s talk<span>.</span></h2><a href="mailto:hello@aaronbenjamin.design">hello@aaronbenjamin.design <svg aria-hidden="true" class="ic ic-up" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="https://www.linkedin.com/in/aaronbenjamindesign/">LinkedIn <svg aria-hidden="true" class="ic ic-up" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="#top">Back to top <svg class="ic ic-arrow-up" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a></footer></body></html>
