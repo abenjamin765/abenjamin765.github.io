@@ -3,3 +3,7 @@ node_modules/
 portfolio-next/
 .claude/worktrees/
 tmp/
+
+# Internal notes and screenshots live in the private portfolio-notes repo
+docs/
+stage/shots/
