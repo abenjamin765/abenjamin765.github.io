@@ -25,8 +25,10 @@ jobs:
         run: |
           rsync -a \
             --exclude '/.git*' --exclude /stage --exclude node_modules \
-            --exclude /.agents --exclude /.claude --exclude '*.md' --exclude /docs \
+            --exclude /.agents --exclude /.claude --exclude '*.md' --exclude /docs --exclude /scripts \
             ./ _site/ && touch _site/.nojekyll
+      - name: Bundle each page's stylesheets into one file
+        run: node scripts/bundle-css.mjs _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
