@@ -7,3 +7,6 @@ tmp/
 # Internal notes and screenshots live in the private portfolio-notes repo
 docs/
 stage/shots/
+
+# Local preview output of scripts/build-writing.mjs (built from posts/ on deploy)
+writing/

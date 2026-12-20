@@ -27,10 +27,12 @@ jobs:
         run: |
           rsync -a \
             --exclude '/.git*' --exclude /stage --exclude node_modules \
-            --exclude /.agents --exclude /.claude --exclude '*.md' --exclude /docs --exclude /scripts \
+            --exclude /.agents --exclude /.claude --exclude '*.md' --exclude /docs --exclude /scripts --exclude /posts --exclude /writing \
             ./ _site/ && touch _site/.nojekyll
       - name: Stamp last-modified dates in the sitemap and structured data
         run: node scripts/stamp-dates.mjs _site
+      - name: Build the writing section from posts/
+        run: node scripts/build-writing.mjs _site
       - name: Bundle each page's stylesheets into one file
         run: node scripts/bundle-css.mjs _site
       - uses: actions/configure-pages@v5
