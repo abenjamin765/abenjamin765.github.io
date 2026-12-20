@@ -118,3 +118,13 @@
 @media (max-width: 560px) {
   .lr-grades, .lr-pair { grid-template-columns: 1fr; }
 }
+
+/* Animated versions (JellyBean films) on wide screens; the HTML screens stand in on phones. */
+.lr-film { margin: 0; }
+.lr-film video { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--paper); }
+.lr-film.lr-hero { margin-top: clamp(28px, 4vw, 56px); }
+.lr-static { display: none; }
+@media (max-width: 860px) {
+  .lr-film { display: none; }
+  .lr-static { display: block; }
+}
