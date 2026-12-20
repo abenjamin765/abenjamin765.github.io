@@ -3,7 +3,6 @@ title: The model can only propose
 description: Green Loom reads lab reports with a language model. How I designed the reader so a wrong value can’t arrive looking right.
 date: 2026-12-20
 image: /assets/og/green-loom.jpg
-draft: true
 ---
 
 A lab report is the reason a hemp product can be sold. It says which batch was tested, when, and how much THC it holds. When [Green Loom](/work/green-loom/) turns that report into a listing, the store is making a claim to its customers. So the question I started with wasn’t “how accurate is the model?” It was “what happens when it’s wrong?”
@@ -37,6 +36,6 @@ If any check fails, the field is marked for review, with a sentence saying what 
 
 ## What’s next
 
-Next I’m scoring it on 20 published lab reports: flower, concentrates, gummies and syrups. A person fills in the answer key by hand, because a model’s reading can’t grade a model. After that comes the part staff will see: a panel beside the report where they can ask why a value was flagged.
+Next I’m running it on real reports from flower, concentrates and gummies, and putting the review screen in front of the people who will use it.
 
-I’ll post the results here, including the ones that don’t look good.
+I’ll write up what it gets wrong, too.
