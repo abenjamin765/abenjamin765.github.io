@@ -19,6 +19,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, so each page's last-modified date is real
       - name: Stage public files
         # docs/ is internal critique, audit and planning material, not linked from the
         # current site, so it shouldn't be publicly reachable just because it's in the repo.
@@ -27,6 +29,8 @@ jobs:
             --exclude '/.git*' --exclude /stage --exclude node_modules \
             --exclude /.agents --exclude /.claude --exclude '*.md' --exclude /docs --exclude /scripts \
             ./ _site/ && touch _site/.nojekyll
+      - name: Stamp last-modified dates in the sitemap and structured data
+        run: node scripts/stamp-dates.mjs _site
       - name: Bundle each page's stylesheets into one file
         run: node scripts/bundle-css.mjs _site
       - uses: actions/configure-pages@v5
