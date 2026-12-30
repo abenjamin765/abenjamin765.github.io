@@ -77,7 +77,7 @@ h2 + .lead { margin-top: clamp(16px, 1.5vw, 22px); }
 .tile .stage { margin-top: auto; transition: scale .9s var(--ease); transform-origin: 50% 0; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .tile:hover .stage, .tile:hover > img { scale: 1.015; } }
 .tile > img { width: 100%; margin-top: auto; transition: scale .9s var(--ease); transform-origin: 50% 0; }
-.tile.dark { background: #191214; color: #fff; }
+.tile.dark { background: #000; color: #fff; }
 .dark .lead { color: #b5b3b8; }
 
 /* Case story: one spread, one thought */
