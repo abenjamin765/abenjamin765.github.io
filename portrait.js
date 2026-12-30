@@ -7,9 +7,6 @@ function showEntry() {
   entry.querySelector("summary").focus({ preventScroll: true });
 }
 window.addEventListener("hashchange", showEntry);
-document.querySelector(".roster").addEventListener("click", (event) => {
-  if (event.currentTarget.hash === location.hash) showEntry();
-});
 
 // Visible career examples share one playback queue with the expandable story.
 showEntry();
