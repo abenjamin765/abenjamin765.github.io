@@ -164,6 +164,36 @@
   margin-top: 4px;
 }
 
+.cv h4 {
+  margin: 16px 0 0;
+  font-size: 15px;
+  font-weight: 640;
+  color: var(--sub);
+}
+.cv h4 + ul {
+  margin-top: 6px;
+}
+.cv-page {
+  width: min(100% - 48px, 1080px);
+  margin-inline: auto;
+  padding-top: clamp(40px, 5vw, 80px);
+}
+.cv-get {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+.cv-get .go {
+  margin: 0;
+}
+.cv-page .cv,
+.cv-page {
+  --ink: #161617;
+  --sub: #66666b;
+  --rule: #e3e3e6;
+}
+
 /* Earlier roles: one line each */
 .cv-body .cv-earlier {
   margin-top: 0;
@@ -259,7 +289,7 @@
    Full measure keeps the résumé to two Letter pages and avoids grid fragmentation. */
 @page {
   size: Letter;
-  margin: 0.6in 0.7in 0.55in;
+  margin: 0.5in 0.65in 0.45in;
 }
 @media print {
   .cv-print {
@@ -272,8 +302,8 @@
   .cv {
     max-width: none;
     padding: 0;
-    font-size: 10pt;
-    line-height: 1.38;
+    font-size: 9.6pt;
+    line-height: 1.34;
     letter-spacing: 0;
     color: #1e1d19;
   }
@@ -319,7 +349,7 @@
   .cv-job,
   .cv-brief {
     display: block;
-    padding: 7.5pt 0 8pt;
+    padding: 6pt 0 6.5pt;
   }
   .cv-brief {
     padding: 4pt 0 4.5pt;
@@ -358,8 +388,8 @@
   .cv-brief .cv-scope,
   .cv-end p {
     max-width: none;
-    font-size: 10pt;
-    line-height: 1.38;
+    font-size: 9.6pt;
+    line-height: 1.34;
   }
   .cv-scope {
     font-weight: 460;
@@ -367,9 +397,20 @@
     break-inside: avoid;
     break-after: avoid;
   }
-  .cv-body ul {
+  .cv h4 {
+    margin: 3.5pt 0 0;
+    font-size: 8.8pt;
+    break-after: avoid;
+  }
+  .cv-get,
+  .bar,
+  .end {
+    display: none;
+  }
+  .cv-body ul,
+  .cv h4 + ul {
     max-width: none;
-    margin-top: 3.5pt;
+    margin-top: 1.5pt;
   }
   .cv-body li {
     padding-left: 0.95em;
