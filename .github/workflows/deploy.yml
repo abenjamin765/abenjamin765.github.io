@@ -35,6 +35,8 @@ jobs:
         run: node scripts/build-writing.mjs _site
       - name: Bundle each page's stylesheets into one file
         run: node scripts/bundle-css.mjs _site
+      - name: Redirect links from the previous site
+        run: node scripts/build-redirects.mjs _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
