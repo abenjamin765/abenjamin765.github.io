@@ -180,6 +180,8 @@ h4 {
 #home-depot  { --mark-h: 30px; }
 #snap        { --mark-h: 21px; }
 #amazon      { --mark-h: 27px; --mark-drop: 5px; } /* smile hangs below the baseline */
+#hp          { --mark-h: 27px; }
+#att         { --mark-h: 24px; }
 #work :is(.entry, .feature-row) .firm {
   display: flex;
   flex-direction: column;
