@@ -266,7 +266,7 @@
   .ship-scale { display: none; }
 }
 
-/* Amazon: annotated email and newsletter format ------------------------ */
+/* Amazon: annotated claim email and newsletter issue ------------------------ */
 .v-email.annotated { display: grid; grid-template-columns: minmax(0, 600px) minmax(200px, 280px); gap: clamp(20px, 3vw, 44px); justify-content: center; align-items: center; }
 .mail-design .pin, .mail-notes li::before {
   display: inline-grid; place-items: center; flex: none;
@@ -280,19 +280,40 @@
 .mail-notes li { counter-increment: n; display: grid; grid-template-columns: 22px 1fr; gap: 2px 12px; }
 .mail-notes li::before { content: counter(n); grid-row: span 2; }
 .mail-notes b { color: #1e1d19; font-size: 15px; }
-.nl-issue { margin: 0; }
-.nl-issue > strong { display: block; margin: 6% 0 5%; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -.05em; }
-.nl-sections { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 0 !important; align-items: stretch !important; border-top: 1px solid rgb(255 255 255 / .2); }
-.nl-sections .nl-sec { padding: 20px 20px 0 0; }
-.nl-sections .nl-sec + .nl-sec { padding-left: 20px; border-left: 1px solid rgb(255 255 255 / .2); }
-.nl-sections small { color: #ffb446; font: 600 12px/1 DM, Arial, sans-serif; letter-spacing: .08em; }
-.nl-sections b { display: block; margin: 8px 0 4px; font-size: 18px; letter-spacing: -.02em; }
-.nl-sections p { margin: 0; font-size: 14px; line-height: 1.45; color: rgb(255 255 255 / .72); letter-spacing: 0; }
+.v-issue .issue { width: 100%; margin: 0; padding: clamp(18px, 4%, 30px); display: grid; gap: 10px; border-radius: 10px; background: #2f3b46; color: #fff; box-shadow: var(--shade); text-align: left; font: 15px/1.5 DM, Arial, sans-serif; letter-spacing: 0; }
+.issue > div { position: relative; }
+.issue p { margin: 0; }
+.issue strong { display: block; font-weight: 500; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.2; letter-spacing: -.025em; }
+.issue-head { padding: 0 6px 12px; }
+.issue-head > div { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+.issue-head > div b { font-size: 24px; letter-spacing: -.05em; }
+.issue-head small { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.issue-head p { max-width: 24em; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.35; letter-spacing: -.015em; }
+.issue-head p b { display: block; margin-bottom: 6px; font-size: 14px; letter-spacing: 0; }
+.issue-head i { font-style: normal; color: #ffb446; }
+.issue-card { background: #fff; color: #2b3640; }
+.issue-card img { display: block; width: 100%; height: auto; }
+.issue-card > div { padding: 20px 22px; display: grid; gap: 8px; }
+.issue-card em { font-style: normal; color: #0b5cab; }
+.issue-card small { font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.issue-card.advice { border-top: 6px solid #ffa41c; }
+.issue-ask { padding: 20px 22px; background: #485764; display: grid; gap: 8px; justify-items: start; }
+.issue-ask i { margin-top: 6px; padding: 7px 16px; background: #ffa41c; color: #1e1d19; font-style: normal; font-size: 14px; }
+.issue .pin { position: absolute; z-index: 1; top: 18px; left: calc(-1 * clamp(18px, 4%, 30px) - 11px); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #d5001f; color: #fff; font: 700 12px/1 DM, Arial, sans-serif; box-shadow: 0 0 0 3px #eaedf1; }
+.issue-head .pin { top: 4px; }
+.trials { margin-top: clamp(28px, 4vw, 52px); }
+.trials h3 { margin: 0 0 18px; font-size: clamp(20px, 1.9vw, 26px); letter-spacing: -.03em; }
+.trials dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(20px, 3vw, 44px); margin: 0; }
+.trials dl > div { padding-top: 14px; border-top: 1px solid var(--rule); }
+.trials dt { font-weight: 650; }
+.trials dd { margin: 6px 0 0; color: var(--sub); }
 @media (max-width: 900px) {
   .v-email.annotated { grid-template-columns: minmax(0, 1fr); }
   .mail-design .pin { left: auto; right: 0; }
-  .nl-sections { grid-template-columns: 1fr; }
-  .nl-sections .nl-sec + .nl-sec { padding-left: 0; border-left: 0; }
+  .trials dl { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .issue .pin { left: -21px; }
 }
 
 /* Annotated screens ---------------------------------------------------- */
