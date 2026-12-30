@@ -20,11 +20,13 @@ ul { list-style: none; }
 .switch .sh-switch { zoom: 3.1; }
 .check .sh-checkbox { zoom: 4.6; }
 .button .sh-button { zoom: 1.5; }
-.badges .sh-avatar-stack { zoom: 1.9; }
+.badges .sh-avatar-stack { zoom: 1.65; --overlap: .07; }
+/* initials stay in the middle of the disc; the overlap is small enough that the bite never reaches them */
+.badges .sh-avatar-stack > .sh-avatar:not(:first-child) { padding-inline-start: 0; }
 
 /* player: the cover is the tile */
 .player { align-items: end; padding: clamp(12px, 1.4vw, 20px); }
-.player .art { position: absolute; inset: 0; background: url(art/low-tide-choir.webp) 50% 100% / 124%; transition: opacity .3s; }
+.player .art { position: absolute; inset: 0; background: url(art/slack-water.webp) 50% 0 / cover; transition: opacity .3s; }
 .deck { position: relative; width: 100%; padding: clamp(16px, 1.7vw, 24px) clamp(18px, 1.9vw, 28px) clamp(14px, 1.4vw, 20px); }
 .now { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
 .now h3 { font-size: clamp(20px, 1.9vw, 26px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
@@ -49,14 +51,19 @@ ul { list-style: none; }
 .settings .sh-slider { display: block; width: 100%; }
 .settings .sh-slider + label { margin-top: 18px; }
 
-.people .sh-surface { width: calc(100% - 40px); padding: 10px; }
-.people .sh-radio-option { min-height: 76px; }
+.people .sh-surface { width: calc(100% - 28px); padding: 8px; }
+.people .sh-radio-option { min-height: 60px; padding-inline: 22px; }
+/* a name and its title are one thing, so they sit together */
+.sh-radio-text { line-height: 1.25; } .sh-radio-hint { margin-top: 0; line-height: 1.25; }
+[data-language="lucent"] .people .sh-radio-hint { font-weight: 450; }
+/* initials are centered on their capitals, not on the line box */
+.sh-avatar > b { display: block; font-weight: inherit; line-height: 1; text-box: trim-both cap alphabetic; }
 @media (min-width: 981px) and (max-width: 1240px) {
   .bento { grid-auto-rows: 244px; }
   .bento .button .sh-button { zoom: 1.25; }
   .menu .sh-menu { zoom: 1; width: calc(100% - 28px); min-width: 0; }
   .people .sh-surface { width: calc(100% - 20px); padding: 6px; }
-  .people .sh-radio-option { padding-inline: 8px; column-gap: 8px; font-size: 14px; letter-spacing: -.02em; }
+  .people .sh-radio-option { padding-inline: 14px; column-gap: 8px; font-size: 14px; letter-spacing: -.02em; }
 }
 .list .sh-list { width: calc(100% - clamp(28px, 4vw, 64px)); }
 
@@ -70,7 +77,7 @@ ul { list-style: none; }
   .switch .sh-switch { zoom: 2.3; }
   .check .sh-checkbox { zoom: 3.6; }
   .button .sh-button { zoom: 1; }
-  .badges .sh-avatar-stack { zoom: 1.35; }
+  .badges .sh-avatar-stack { zoom: 1.12; }
   .bento > .menu, .bento > .people { grid-column: span 2; grid-row: auto; height: auto; padding-block: 32px; }
   .bento > .settings, .bento > .dialog { grid-column: span 2; grid-row: auto; padding-block: 28px; }
   .bento > .list { grid-row: auto; padding-block: 24px; }
@@ -79,6 +86,7 @@ ul { list-style: none; }
   .people .sh-surface { width: min(100% - 32px, 340px); }
   .dialog .sh-dialog, .settings .sh-surface { max-width: 320px; }
   .list .sh-avatar { display: none; }
+  .bento .list .sh-list-trail { margin-inline-end: 0; }
 }
 
 /* ── Lucent: glass needs something to show ── */
@@ -86,7 +94,7 @@ ul { list-style: none; }
 [data-language="lucent"] .tile { box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .14); }
 [data-language="lucent"] .switch { --ground: radial-gradient(90% 80% at 12% 0%, #ff9a4d, transparent 60%), radial-gradient(100% 100% at 100% 100%, #ff2f7e, transparent 62%), #5b1ec9; }
 [data-language="lucent"] .button { --ground: radial-gradient(110% 100% at 100% 0%, #37d6c4, transparent 58%), radial-gradient(90% 90% at 0% 100%, #2a3cff, transparent 65%), #062a4a; }
-[data-language="lucent"] .menu { --ground: url(art/sodium.webp) 50% 60% / cover; }
+[data-language="lucent"] .menu { --ground: linear-gradient(rgb(6 8 24 / .35), rgb(6 8 24 / .1)), url(art/sodium.webp) 50% 60% / cover; }
 [data-language="lucent"] .badges { --ground: radial-gradient(100% 90% at 80% 110%, #ff7a3d, transparent 60%), radial-gradient(80% 80% at 0% 0%, #6a2bd9, transparent 60%), #1a0b3a; }
 [data-language="lucent"] .check { --ground: radial-gradient(100% 100% at 100% 0%, #b7f56a, transparent 55%), radial-gradient(90% 90% at 0% 100%, #0d8a8a, transparent 65%), #06382f; }
 [data-language="lucent"] .settings { --ground: radial-gradient(90% 90% at 0% 0%, #ffb36b, transparent 55%), radial-gradient(100% 100% at 100% 100%, #b3246e, transparent 65%), #3a0f4a; }
@@ -123,3 +131,15 @@ ul { list-style: none; }
 
 /* the destructive button is the one red thing in every language */
 .dialog .sh-button[data-variant="danger"] { background: #d92d2a; color: #fff; }
+
+/* side padding is about twice the top and bottom */
+.menu .sh-menu [role^="menuitem"] { padding-inline: 1rem; } .menu .sh-menu [role="separator"] { margin-inline: 1rem; }
+[data-language="graphic"] .menu .sh-menu [role="separator"] { margin-inline: 0; }
+
+/* Tactile stands its controls on a ledge, so a label centered on the face alone looks high */
+[data-language="tactile"] .sh-button > * { position: relative; top: 1px; }
+[data-language="tactile"] .sh-segmented [role="radio"] { padding-top: 2px; }
+.dialog .sh-button > span { display: block; line-height: 1; text-box: trim-both cap alphabetic; }
+.bento .list .sh-list-row { padding-inline: 20px; } .bento .list .sh-list-trail:last-child { margin-inline-end: 0; }
+[data-language="graphic"] .badges .sh-avatar-stack > .sh-avatar:not(:first-child) { margin-inline-start: 4px; mask: none; }
+[data-language="graphic"] .badges .sh-avatar-more:not(:first-child)::after { inset-inline-start: 0; }
