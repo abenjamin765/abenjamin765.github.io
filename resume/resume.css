@@ -59,7 +59,7 @@
   font-size: clamp(40px, 7.2vw, 104px);
   font-weight: 660;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.028em;
   text-indent: -0.035em; /* the big letters line up with the small ones below */
 }
 .cv .cv-role {
@@ -86,7 +86,7 @@
   font-size: clamp(26px, 2.5vw, 36px);
   font-weight: 650;
   line-height: 1.1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.028em;
 }
 .cv-job {
   padding: 30px 0 38px;
@@ -251,7 +251,7 @@
   .cv :is(h1, .cv-role) {
     font-size: 33pt;
     line-height: 32pt;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.028em;
   }
   .cv-contact {
     font-size: 8.2pt;
