@@ -47,6 +47,7 @@ if (ways) {
     if (target !== pct) pct.value = tidy(cut / base * 100);
     if (target !== off) off.value = tidy(cut);
     if (target !== now) now.value = tidy(base - cut);
+    for (const i of [pct, off, now]) i.parentElement.dataset.v = i.value || "0"; // the hidden copy sets the width
   });
 }
 
