@@ -2,7 +2,7 @@
    Without JavaScript the stops are plain headings and paragraphs. */
 .story{--hd:#f96302;--deep:#c73e00}
 .stop{padding:12vh 24px;text-align:center}
-.bar.over>a{white-space:nowrap}.stop.step h2{text-align:center}
+.bar.over>a{white-space:nowrap}.stop.step{display:block}
 .stop h1,.stop h2{font-size:var(--title);font-weight:650;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
 .stop p{max-width:32em;margin:18px auto 0;font-size:var(--lead);line-height:1.4;text-wrap:balance}
 .js .bar.over{position:absolute;z-index:3;top:0;left:0;right:0}
