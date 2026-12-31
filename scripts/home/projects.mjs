@@ -71,6 +71,20 @@ const sxList = (n) => `<div class="sx-pl ${n}" data-s="${n}"><div class="cov" da
 const sxSay = (n, words) => `<p class="sx-say s-${n}">${words.map((w, i) => (w === "/" ? "<br>" : `<span data-s="${n}w${i}">${w}</span>`)).join(" ")}</p>`;
 const sxStage = `<div class="sx"><div class="paper" data-s="paper"></div>${sxSay("a", ["Play", "that song", "/", "from", "last night."])}${sxList("wire")}${sxList("real")}<div class="beam" data-s="beam"></div><div class="art" data-s="art"><i data-s="pic"></i></div><div class="deck sx-g" data-s="deck"><p><span>Slack Water<small>Maren Østby</small></span></p><i class="k1">${sxSkip(1)}</i><i class="k2">${sxSkip()}</i>${sxBar(.38, "deck")}<div class="tm"><span>1:24</span><span>−2:18</span></div></div><div class="chip" data-s="chip"><i data-s="chipBg"></i><b data-s="chipW">Play</b><span data-s="chipI">${sxPlay}</span></div>${sxSay("b", ["Ask", "Priya", "to", "/", "draw the box."])}${sxSay("c", ["Dim", "the lights", "/", "at ten."])}${sxGrid}</div>`;
 const sxOut = `${sxObj}<div class="sx-pop" data-s="popT">${sxTask("p")}</div><div class="sx-pop" data-s="popL">${sxSwitch("p")}${sxLight("p")}</div>`;
+// Off the shelf. Six ideas stand on two shelves; one comes down and becomes a sketch, a prototype, code and a product.
+// The sketch, the prototype and the product share one set of positions, so each tap keeps the drawing and changes what it's made of
+const UM_VASE = "M75 70C75 104 70 122 52 134C40 141 32 144 32 156C32 186 46 212 58 228C66 234 98 234 106 228C118 210 128 184 128 156C128 144 120 141 108 134C90 122 86 104 86 70Z";
+const UM_IDEAS = ["Find it in the aisle", "Match paint from a photo", "How much mulch?", "Plan my deck", "Fix a leaky faucet", "Text me when it’s ready"];
+const umNote = (n) => `<div class="um-note n${n}"><span>${UM_IDEAS[n]}</span></div>`;
+const umTeam = '<span class="um-team"><i></i><i></i></span>';
+const umApp = (k = "") => `<div class="um-app"><div class="um-pic" data-u="${k}pic"><img src="/assets/cards/vase.webp" alt="" width="164" height="328" draggable="false"><i class="um-dot" data-u="${k}dot"></i></div><b class="um-bar"><span class="t">Match a color</span></b><div class="um-sheet" data-u="${k}sheet"><p><i></i><span><b>Honey Jar</b>Interior paint</span></p><span class="b"><span class="t">Mix this color</span></span></div></div>`;
+const umLine = (d, n) => `<path data-u="sk${n}" pathLength="1" d="${d}"/>`;
+const umSketch = `<div class="um-paper" data-u="paper"><div class="um-half" data-u="half"></div><div class="um-half low" data-u="low"><i data-u="shade"></i></div><p data-u="idea">${UM_IDEAS[1]}</p><p class="small" data-u="title">Match a color</p><svg viewBox="0 0 164 328">${["M50 216C40 200 32 180 32 156C32 144 40 141 52 134C70 122 75 104 75 70L86 70C86 104 90 122 108 134C120 141 128 144 128 156C128 182 122 201 113 216", "M11 217C50 214 110 219 153 216", "M15 231C28 229 42 231 55 230C56 244 54 257 55 270C42 271 28 269 15 271C14 257 16 244 15 231ZM16 243 27 231M15 257 42 231M18 269 54 235M33 270 55 249", "M68 243C80 239 92 246 122 242M68 259C80 256 90 261 108 258", "M13 283C55 280 110 284 151 282C153 293 150 304 151 314C110 317 55 313 13 315C12 304 14 293 13 283ZM52 299C64 293 76 304 88 298C96 294 104 302 112 298"].map(umLine).join("")}</svg></div>`;
+const umProto = `<div class="um-proto" data-u="proto"><b class="um-bar"><span class="t">Match a color</span></b><svg viewBox="0 0 164 328"><path d="${UM_VASE}"/></svg><div class="um-sheet"><p><i></i><span><b></b><em></em></span></p><span class="b"></span></div></div>`;
+const umCode = `<div class="um-code" data-u="code"><b>${["match.js"]}</b><pre>${["<i>onTap</i>((spot) => {", "  <u>const</u> color =", "    photo.<i>at</i>(spot);", "", "  <u>const</u> paint =", "    <i>nearest</i>(color);", "", "  sheet.<i>show</i>(paint);", "});"].map((l) => `<span>${l || " "}</span>`).join("")}</pre></div>`;
+const umCur = (k, name) => `<i class="cur um-cur ${k}" data-u="${k}">${k === "mentor" ? img("cap.svg", "", 28, 16) : ""}<b><span class="t">${name}</span></b></i>`;
+const umShelf = `<div class="um"><div class="um-board"></div><div class="um-board b2"></div>${UM_IDEAS.map((_, n) => `<div class="um-slot s${n}" data-u="slot${n}">${n === 1 ? `<div data-u="src">${umNote(n)}</div><div class="um-fin" data-u="fin">${umApp("f")}</div>` : umNote(n)}<i class="um-dust" data-u="dust${n}"></i><div data-u="team${n}">${umTeam}</div></div>`).join("")}</div>`;
+const umOut = `<div class="um-puff">${Array.from({ length: 34 }, (_, n) => `<i data-u="mote${n}"></i>`).join("")}</div><div class="um-big" data-u="big">${umSketch}${umProto}${umCode}<div class="um-real" data-u="real">${umApp()}</div></div>${umCur("mentor", "Mentor")}${umCur("intern", "Intern")}${umCur("buyer", "Customer")}`;
 export const PROJECTS = [
   { id: "home-depot", brand: "The Home Depot", title: "Order Up", role: "Staff UX Designer", tint: "#ff8f52", chip: "#c73e00", ink: "#b83a00",
     hook: "I helped change who could approve a markdown and designed a new three‑step workflow that reached 2,300 stores.", read: live + "order-up/",
@@ -106,6 +120,16 @@ export const PROJECTS = [
       { h: "So employers copied it.", p: "Now one opening had two posts, and another team was trying to find and merge the copies.", big: 1 },
       { h: "Refresh the original instead.", p: "But only with something new, so a fresh date means something to job seekers.", v: employer },
       { h: "Six months free. <br>Then part of Sponsored Jobs.", p: "Employers told us it saved them from posting all over again.", big: 1 }] },
+  { id: "mentoring", brand: "The Home Depot", title: "UX MEOW", role: "Staff UX Designer", tint: "#ff8f52", chip: "#c73e00", ink: "#b83a00",
+    hook: "I co‑founded a mentoring program where new leaders took ideas off the shelf. It grew from 6 teams to 16.", read: "/work/practice/",
+    back: img("hat.svg", "hat", 150, 69),
+    shot: umShelf,
+    out: umOut,
+    slides: [
+      { h: "Good ideas. <br>No time.", p: "They sat on a shelf, waiting for someone to pick them up.", v: `<div class="um-row">${[0, 1, 2].map(umNote).join("")}</div>` },
+      { h: "“Show me where you got stuck.”", p: "We taught mentors to ask about the work itself, not just “Any questions?”", big: 1 },
+      { h: "An idea, all the way to a customer.", p: "Each team could take theirs from a sketch to working code, then try it with real people.", v: `<div class="um-show">${umApp("v")}</div>` },
+      { h: "6 teams <br>became 16.", p: "Three people moved into full‑time UX roles. Former mentors kept it running after I left.", big: 1 }] },
   { id: "amazon", brand: "Amazon", title: "A-to-z claims", role: "UX Designer II", tint: "#ffb648", chip: "#232f3e", ink: "#8f5200",
     hook: "I reviewed 250 support contacts and proposed a policy that settles small first claims faster.", read: live + "first-claim/",
     back: "",

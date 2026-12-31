@@ -13,11 +13,12 @@ const icon = {
   show: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 3.5h15M4 3.5v9h12v-9M10 12.5V14M7 17l3-3 3 3"/></svg>',
 };
 
-// The sketches behind the first six cards: project, files, extra class, width / height of the left and right drawings
+// The sketches behind the main cards: project, files, extra class, width / height of the left and right drawings
 const SKETCHES = [
   ["home-depot", "shelf", "shelves", "690/1624", "624/1624"],
   ["renaissance", "room", "room", "890/1624", "844/1624"],
   ["indeed", "office", "room office", "890/1624", "844/1624"],
+  ["mentoring", "shelf", "shelves", "690/1624", "624/1624"], // the store shelves again, until this card has its own drawing
   ["amazon", "ware", "room ware", "953/1624", "953/1624"],
   ["green-loom", "shop", "room shop", "833/1437", "833/1437"],
   ["shapes", "system", "room system", "685/1500", "685/1500"],
