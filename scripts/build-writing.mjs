@@ -136,6 +136,7 @@ const NEXT = arrow("ic-next", '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>');
 const UP = arrow("ic-up", '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>');
 const PREV = arrow("ic-prev", '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>');
 const TOP = arrow("ic-arrow-up", '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>');
+// The menu only gains a Writing link once there are three posts to read.
 const WRITING_LINK = `<a href="/writing/">Writing</a>`;
 
 function page({ title, description, url, image, type, data, body }) {
@@ -155,7 +156,7 @@ function page({ title, description, url, image, type, data, body }) {
 <link rel="stylesheet" href="/details.css">
 <link rel="stylesheet" href="/polish.css">
 <link rel="stylesheet" href="/writing.css">
-${ld(data)}</head><body class="writing" id="top"><a class="skip" href="#main">Skip to content</a><header class="wrap site-head"><a class="name" href="/"><img alt="" height="56" src="/assets/aaron-avatar.webp" width="56"/>Aaron Benjamin</a><nav aria-label="Main"><a href="/#work">Career</a><a href="/#leadership">Leadership</a><a href="/#independent">Independent</a><a href="/writing/" aria-current="page">Writing</a><a href="/about/">About</a><a href="/resume/">Résumé</a></nav><a class="contact" href="mailto:hello@aaronbenjamin.design">Get in touch ${NEXT}</a></header><main id="main">${body}</main><footer class="wrap" id="contact"><h2>Let’s talk<span>.</span></h2><a href="mailto:hello@aaronbenjamin.design">hello@aaronbenjamin.design ${UP}</a><a href="https://www.linkedin.com/in/aaronbenjamindesign/">LinkedIn ${UP}</a><a href="/writing/feed.xml">RSS ${UP}</a><a href="#top">Back to top ${TOP}</a></footer></body></html>
+${ld(data)}</head><body class="writing" id="top"><a class="skip" href="#main">Skip to content</a><header class="wrap site-head"><a class="name" href="/"><img alt="" height="56" src="/assets/aaron-avatar.webp" width="56"/>Aaron Benjamin</a><nav aria-label="Main"><a href="/#work">Work</a><a href="/work/practice/">Leadership</a><a href="/work/shapes/">Independent</a><a href="/writing/" aria-current="page">Writing</a><a href="/about/">About</a><a href="/resume/">Résumé</a></nav><a class="contact" href="mailto:hello@aaronbenjamin.design">Get in touch ${NEXT}</a></header><main id="main">${body}</main><footer class="wrap" id="contact"><h2>Let’s talk<span>.</span></h2><a href="mailto:hello@aaronbenjamin.design">hello@aaronbenjamin.design ${UP}</a><a href="https://www.linkedin.com/in/aaronbenjamindesign/">LinkedIn ${UP}</a><a href="/writing/feed.xml">RSS ${UP}</a><a href="#top">Back to top ${TOP}</a></footer></body></html>
 `;
 }
 
@@ -239,7 +240,7 @@ let linked = 0;
 for (const file of htmlFiles(out)) {
   if (file.startsWith(dir)) continue;
   const html = readFileSync(file, "utf8");
-  const next = html.replace(/(<nav aria-label="Main">[\s\S]*?)(<a href="\/about\/")/, (m, a, b) => (a.includes('href="/writing/"') ? m : `${a}${WRITING_LINK}${b}`));
+  const next = posts.length < 3 ? html : html.replace(/(<nav aria-label="Main">[\s\S]*?)(<a href="\/about\/")/, (m, a, b) => (a.includes('href="/writing/"') ? m : `${a}${WRITING_LINK}${b}`));
   if (next !== html) { writeFileSync(file, next); linked++; }
 }
 console.log(`build-writing: added sitemap entries and a Writing nav link to ${linked} pages`);
