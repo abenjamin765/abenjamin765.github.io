@@ -36,7 +36,7 @@ const card = (p, i) => `<article class="card${p.only ? " extra" : ""}${i === 0 ?
 <div class="face"><div class="in">
 <div class="visual" aria-hidden="true"><div class="shot"><div class="zoom">${lazy(p, p.shot)}</div></div><div class="zoom out">${p.out}</div></div>
 <div class="copy"><small>${p.brand} / ${p.role}</small><h2>${p.hook}</h2></div>
-<div class="acts"><a class="btn" href="${p.read}" draggable="false">${icon.read}<span class="t">Read case study</span><span class="sr">: ${p.title}</span></a>${p.slides ? `<button class="btn" type="button" data-show>${icon.show}<span class="t">View slideshow</span><span class="sr">: ${p.title}</span></button>` : ""}</div>
+<div class="acts"><a class="btn" href="${p.read}" draggable="false">${icon.read}<span class="t">Read case study</span><span class="sr">: ${p.title}</span></a>${p.show ? `<a class="btn" href="${p.show}" draggable="false">${icon.show}<span class="t">View slideshow</span><span class="sr">: ${p.title}</span></a>` : p.slides ? `<button class="btn" type="button" data-show>${icon.show}<span class="t">View slideshow</span><span class="sr">: ${p.title}</span></button>` : ""}</div>
 </div></div>${p.slides ? `\n<template>${slides(p)}</template>` : ""}</article>`;
 
 let html = readFileSync(page, "utf8");

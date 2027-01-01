@@ -91,11 +91,7 @@ export const PROJECTS = [
     back: img("hat.svg", "hat", 150, 69),
     shot: `<div class="order"><h5>Order 2047<span class="total">Total ${roll("$430.00", "$440.00")}</span></h5>${line(img("hue.webp", "", 38, 54), "1001534130", "<b>Philips</b> Hue Smart Wireless Light Bulb", "<b>$50.00</b>", `<small class="qty">Qty ${roll("5", "6")}</small>`)}<div class="note">${line(img("hue.webp", "", 38, 54), "1001534130", "<b>Philips</b> Hue Smart Wireless Light Bulb", "<s>$50.00</s> <b>$40.00</b>", "<em>$10.00 discount <br>(Damaged)</em>")}</div><div class="after">${line(img("speaker.webp", "", 21, 54), "302570861", "<b>iLive</b> Portable Wireless Speaker", "<b>$30.00</b>", "<small>Qty 1</small>")}${line(img("ring.webp", "", 27, 54), "1002584379", "<b>Ring</b> Wireless Video Doorbell 2", "<b>$100.00</b>", "<small>Qty 1</small>")}${line(img("led.webp", "", 38, 41), "1004202519", "<b>EcoSmart</b> Soft White LED Light Bulb", "<b>$10.00</b>", "<small>Qty 1</small>")}</div></div>`,
     out: menu + markdown + '<i class="cur"></i>',
-    slides: [
-      { h: "Six bulbs. <br>One is damaged.", p: "The customer still wants all six.", v: `<div class="six">${Array(6).fill(img("led.webp", "", 140, 150)).join("")}</div>` },
-      { h: "Fixing one price took seven steps.", v: `<ol class="seven">${["Print the order", "Cancel it", "Switch apps", "Scan the receipt", "Build it all again", "Take $10 off", "Finish the sale"].map((s) => `<li>${s}</li>`).join("")}</ol>` },
-      { h: "Now it takes three.", p: "Pick the item. Say what it’s worth. Apply.", v: markdown },
-      { h: "2,300 stores.", p: "It started as a 90-day pilot in 50 of them.", big: 1 }] },
+    show: live + "order-up/slides/" },
   { id: "renaissance", brand: "Renaissance", title: "Assignments", role: "Senior UX Designer", tint: "#41bfb2", chip: "#0f6f69", ink: "#0f6f69",
     hook: "I connected assignments from three classroom products and put the students who need help first.", read: live + "assignments/",
     back: "",
