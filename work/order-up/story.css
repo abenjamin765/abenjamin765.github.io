@@ -8,6 +8,7 @@
 .stop p{max-width:32em;margin:18px auto 0;font-size:var(--lead);line-height:1.4;text-wrap:balance}
 .js .bar.over{position:absolute;z-index:3;top:0;left:0;right:0}
 .js{scroll-snap-type:y mandatory}.js.moving{scroll-snap-type:none}
+.js .end{scroll-snap-align:end}
 .js .after{scroll-snap-align:start;position:relative;background:#fff}
 .js .story{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}.js .stops{grid-area:1/1;padding-bottom:calc(100lvh - 100svh)}.nb{white-space:nowrap}
 .js .stop{height:100svh;padding:0;scroll-snap-align:start}
