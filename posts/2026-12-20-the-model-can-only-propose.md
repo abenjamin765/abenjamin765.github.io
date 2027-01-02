@@ -5,17 +5,17 @@ date: 2026-12-20
 image: /assets/og/green-loom.jpg
 ---
 
-A lab report is the reason a hemp product can be sold. It says which batch was tested, when, and how much THC it holds. When [Green Loom](/work/green-loom/) turns that report into a listing, the store is making a claim to its customers. So the question I started with wasn’t “how accurate is the model?” It was “what happens when it’s wrong?”
+A lab report is the reason a hemp product can be sold. It says which batch was tested, when, and how much THC it holds. When [Green Loom](/work/green-loom/) turns that report into a listing, the store is making a claim to its customers. So before asking how accurate the model is, I wanted to ask a different question: what happens when it’s wrong?
 
-## Wrong and sure is the dangerous case.
+## The dangerous mistake is the one that looks right.
 
 Every value the model reads goes to a person before it’s used. That person will catch anything the software tells them to look at. What they can miss, late on a long shift, is a wrong value that arrives looking right.
 
-So the number I care about most isn’t accuracy. It’s confident errors: values that are wrong or made up and weren’t flagged. The goal is zero. A value the model leaves blank costs someone a minute of typing. A wrong value marked as certain can end up on a shelf.
+So the number I care about most is confident errors: values that are wrong or made up and weren’t flagged. The goal is zero. A value the model leaves blank costs someone a minute of typing. A wrong value marked as certain can end up on a shelf.
 
-## Show your work, then get checked.
+## The model quotes its source, and the software checks it.
 
-The model doesn’t just return a value. For each field it returns the page, the words it read the value from, and, if it wasn’t sure, one sentence saying why: “Two batch numbers are printed; this one is under Sample.” That sentence is written for the person reviewing, not as a confidence score.
+For each field, the model returns the value, the page, the words it read the value from and (if it wasn’t sure) one sentence saying why: “Two batch numbers are printed; this one is under Sample.” That sentence is written for the person reviewing, not as a confidence score.
 
 Then the software checks the model, the same way a careful colleague would.
 
