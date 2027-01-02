@@ -143,7 +143,7 @@ export const PROJECTS = [
     out: backRoom + '<i class="cur"></i>',
     slides: [
       { h: "We started with a storefront.", p: "We ended up building the back room, too.", v: backRoom },
-      { h: "One record, from lab to checkout.", p: "The work changes hands, and the product record goes with it.", big: 1 },
+      { h: "One record, from lab to checkout.", p: "The work changes hands, and the product record follows.", big: 1 },
       { h: "Trouble goes to the top.", v: trouble },
       { h: "Five stores run on it.", p: "Online, at the counter and at a kiosk.", big: 1 }] },
   { id: "shapes", brand: "Shapes", title: "Design language", role: "Creator", tint: "#a98bff", chip: "#5a35c9", ink: "#5a35c9",
