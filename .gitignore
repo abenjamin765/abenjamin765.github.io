@@ -10,3 +10,9 @@ stage/shots/
 
 # Local preview output of scripts/build-writing.mjs (built from posts/ on deploy)
 writing/
+
+# Working files from the design and writing skills in .claude/skills
+.first-reader/
+**/.impeccable/*
+!/.impeccable/config.json
+__pycache__/
