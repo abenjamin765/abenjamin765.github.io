@@ -13,7 +13,7 @@ site="$(mktemp -d)"
 
 rsync -a \
   --exclude '/.git*' --exclude /stage --exclude node_modules \
-  --exclude /.agents --exclude /.claude --exclude '*.md' --exclude /docs --exclude /scripts --exclude /posts --exclude /writing \
+  --exclude /.agents --exclude /.claude --exclude /.impeccable --exclude '*.md' --exclude /docs --exclude /scripts --exclude /posts --exclude /writing \
   ./ "$site/"
 node scripts/stamp-dates.mjs "$site"
 node scripts/build-writing.mjs "$site"
